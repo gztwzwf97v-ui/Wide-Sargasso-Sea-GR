@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wide Sargasso Sea — Έγγραφο για την Εύη</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap');
+:root{--ink:#0A0805;--page:#E8DCC2;--madder:#8B2418;--ochre:#B8853A;--balm:#D4A574;--ash:#8C8378;--sage:#6B7458;--bone:#EDE2CC;--linen:#D4C5A4;--rust:#6E2818;--gilt:#B89540;--indigo:#2A3552;--moss:#5C6645;--cream:#F0E5CD;--ghost:#C0B499;--skin:#C29670;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{background-color:var(--ink);color:var(--page);font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.8;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;mix-blend-mode:overlay;}
+.thread-mark{position:fixed;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--madder) 22%,var(--ochre) 50%,var(--balm) 78%,transparent);z-index:100;opacity:0.6;}
+.page{max-width:840px;margin:0 auto;padding:90px 44px 140px;}
+.masthead{border-top:1px solid var(--madder);padding-top:52px;margin-bottom:72px;animation:rise 1.2s ease both;}
+.date-line{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;color:var(--ash);margin-bottom:28px;text-transform:uppercase;}
+.stamp{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--madder);margin-bottom:32px;display:flex;gap:24px;flex-wrap:wrap;}
+.doc-title{font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:400;line-height:1.05;letter-spacing:-0.01em;color:var(--cream);}
+.doc-title em{font-style:italic;color:var(--linen);}
+.doc-meta{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ash);margin-top:26px;line-height:1.85;}
+.rule-short{width:44px;height:1px;background:var(--ochre);margin:36px 0;}
+.intro{margin-bottom:56px;animation:rise 1.1s 0.15s ease both;}
+.to-line{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--madder);margin-bottom:22px;}
+.intro p{font-size:1.2rem;line-height:1.94;color:var(--ghost);max-width:680px;}
+.intro p+p{margin-top:1.15em;}
+.intro strong{font-weight:600;color:var(--cream);font-style:italic;}
+.intro em{font-style:italic;color:var(--linen);}
+.opening-principle{margin:36px 0 0;padding:22px 28px;border-left:2px solid var(--ochre);background:rgba(184,133,58,0.05);}
+.opening-principle .label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ochre);margin-bottom:10px;}
+.opening-principle p{font-size:1.05rem;line-height:1.84;color:var(--cream);font-style:italic;}
+.opening-principle p strong{font-style:normal;color:var(--cream);}
+.greek-note{margin:36px 0 56px;padding:22px 28px;border-left:2px solid var(--moss);background:rgba(92,102,69,0.06);animation:rise 1.1s 0.18s ease both;}
+.greek-note .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--moss);margin-bottom:12px;}
+.greek-note p{font-size:1rem;line-height:1.84;color:var(--ghost);font-style:italic;}
+.bradford-note{margin:0 0 56px;padding:24px 30px;border:1px solid rgba(45,56,80,0.4);border-left:2px solid var(--indigo);background:rgba(45,56,80,0.06);animation:rise 1.1s 0.2s ease both;}
+.bradford-note .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:14px;}
+.bradford-note p{font-size:1.04rem;line-height:1.86;color:var(--ghost);}
+.bradford-note p+p{margin-top:0.9em;}
+.bradford-note strong{color:var(--cream);font-weight:600;}
+.bradford-note em{color:var(--linen);font-style:italic;}
+.premise{border-left:3px solid var(--madder);border-top:1px solid rgba(139,36,24,0.3);border-bottom:1px solid rgba(139,36,24,0.3);padding:34px 38px;margin:0 0 56px;background:rgba(139,36,24,0.06);animation:rise 1.1s 0.25s ease both;}
+.premise .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--madder);margin-bottom:18px;}
+.premise p{font-size:1.14rem;line-height:1.92;color:var(--cream);font-style:italic;max-width:660px;}
+.premise p+p{margin-top:1em;}
+.premise strong{font-weight:600;font-style:normal;color:var(--cream);}
+.windward-orient{margin-bottom:72px;padding:28px 32px;border:1px solid rgba(184,149,64,0.3);border-left:2px solid var(--gilt);background:rgba(184,149,64,0.03);animation:rise 1.1s 0.27s ease both;}
+.windward-orient .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gilt);margin-bottom:14px;}
+.windward-orient p{font-size:1.05rem;line-height:1.88;color:var(--ghost);}
+.windward-orient p+p{margin-top:0.9em;}
+.windward-orient strong{color:var(--cream);font-weight:600;}
+.foundations{margin-bottom:80px;animation:rise 1.1s 0.3s ease both;}
+.foundations h3{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--madder);margin-bottom:22px;}
+.foundations p{font-size:1.12rem;line-height:1.94;color:var(--ghost);max-width:680px;}
+.foundations p+p{margin-top:1.05em;}
+.foundations strong{color:var(--cream);font-weight:600;}
+.foundations em{font-style:italic;color:var(--linen);}
+.foundations-note{margin-top:28px;padding:18px 24px;border-left:2px solid var(--moss);background:rgba(92,102,69,0.07);}
+.foundations-note p{font-size:1.02rem;color:var(--ghost);font-style:italic;line-height:1.82;}
+.disposition{margin-top:36px;padding:24px 28px;border:1px dashed rgba(184,133,58,0.4);background:rgba(184,133,58,0.04);}
+.disposition .box-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ochre);margin-bottom:14px;}
+.disposition p{font-size:1.06rem;color:var(--ghost);line-height:1.84;}
+.disposition p+p{margin-top:0.9em;}
+.disposition strong{color:var(--cream);font-weight:600;}
+.disposition em{color:var(--linen);font-style:italic;}
+.divider{margin:56px 0;display:flex;align-items:center;gap:18px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(143,132,116,0.18);}
+.divider-mark{font-family:'JetBrains Mono',monospace;font-size:0.54rem;letter-spacing:0.22em;color:var(--ash);text-transform:uppercase;white-space:nowrap;}
+.section{margin-bottom:80px;animation:rise 1s ease both;}
+.section-header{margin-bottom:28px;}
+.section-number{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--madder);letter-spacing:0.18em;display:block;margin-bottom:4px;}
+.section-title{font-size:1.95rem;font-weight:500;color:var(--cream);line-height:1.15;}
+.section-title em{font-style:italic;color:var(--linen);font-weight:400;}
+.section-sub{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;color:var(--ash);text-transform:uppercase;margin-top:8px;display:block;}
+.section-body{font-size:1.12rem;line-height:1.94;color:var(--ghost);max-width:680px;}
+.section-body p+p{margin-top:1.05em;}
+.section-body strong{font-weight:600;color:var(--cream);}
+.section-body em{font-style:italic;}
+.section-body a{color:var(--gilt);text-decoration:none;border-bottom:1px solid rgba(184,149,64,0.3);transition:border-color 0.2s ease;}
+.section-body a:hover{border-color:var(--gilt);}
+.threads{margin-top:22px;list-style:none;padding-left:0;}
+.threads li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid rgba(143,132,116,0.12);font-size:1.06rem;color:var(--ghost);line-height:1.78;}
+.threads li::before{content:'/';color:var(--madder);flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;margin-top:4px;opacity:0.85;}
+.threads li strong{color:var(--cream);font-weight:600;}
+.threads li em{color:var(--linen);}
+.threads li a{color:var(--gilt);text-decoration:none;border-bottom:1px solid rgba(184,149,64,0.3);}
+.threads li a:hover{border-color:var(--gilt);}
+.score{margin-top:22px;}
+.score-row{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(143,132,116,0.12);align-items:baseline;}
+.score-row .scene{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--madder);text-transform:uppercase;}
+.score-row .beat{font-size:1.04rem;line-height:1.76;color:var(--ghost);}
+.score-row .beat strong{color:var(--cream);font-weight:600;}
+.score-row .beat em{color:var(--linen);}
+@media (max-width:600px){.score-row{grid-template-columns:1fr;gap:6px;}}
+.script-note{margin-top:18px;padding:14px 20px;border-left:2px solid rgba(139,36,24,0.45);background:rgba(139,36,24,0.05);}
+.script-note p{font-family:'JetBrains Mono',monospace;font-size:0.66rem;line-height:1.7;color:var(--ash);letter-spacing:0.04em;}
+.script-note p strong{color:var(--madder);font-weight:500;}
+.script-note p+p{margin-top:0.7em;}
+.zomb-note{margin-top:24px;padding:20px 26px;border:1px solid rgba(45,56,80,0.4);border-left:2px solid var(--indigo);background:rgba(45,56,80,0.05);}
+.zomb-note .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:12px;}
+.zomb-note p{font-size:1rem;line-height:1.82;color:var(--ghost);font-style:italic;}
+.zomb-note strong{color:var(--cream);font-style:normal;}
+.provocation-box{margin-top:22px;padding:24px 28px;border:1px dashed rgba(184,149,64,0.4);background:rgba(184,149,64,0.035);}
+.provocation-box .box-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gilt);margin-bottom:14px;}
+.provocation-box p{font-size:1.02rem;color:var(--ghost);line-height:1.84;font-style:italic;}
+.provocation-box p+p{margin-top:0.9em;}
+.provocation-box strong{color:var(--cream);font-style:normal;}
+.registers-mini{margin-top:14px;padding-top:14px;border-top:1px dotted rgba(184,149,64,0.3);}
+.registers-mini p{font-size:0.95rem;font-style:normal;color:var(--linen);line-height:1.74;}
+.registers-mini p strong{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ochre);font-weight:500;font-style:normal;display:inline-block;min-width:100px;margin-right:6px;}
+.section-christophine{border:1px solid rgba(184,149,64,0.35);border-left:3px solid var(--gilt);padding:36px 38px;margin-bottom:72px;background:rgba(184,149,64,0.04);}
+.section-christophine .section-number{color:var(--gilt);}
+.section-atlantians{border:1px solid rgba(45,56,80,0.45);border-left:3px solid var(--indigo);padding:36px 38px;margin-bottom:72px;background:rgba(45,56,80,0.06);}
+.section-atlantians .section-number{color:var(--indigo);}
+.section-fire{border:1px solid rgba(110,40,24,0.4);border-left:3px solid var(--rust);padding:36px 38px;margin-bottom:72px;background:rgba(110,40,24,0.05);}
+.section-fire .section-number{color:var(--rust);}
+.section-careful{border:1px solid rgba(143,132,116,0.3);border-left:3px solid var(--ash);padding:36px 38px;margin-bottom:72px;background:rgba(143,132,116,0.04);}
+.section-careful .section-number{color:var(--ash);}
+.system-block{margin-top:22px;padding:22px 26px;border-left:2px solid var(--sage);background:rgba(107,116,88,0.05);}
+.system-block .system-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:12px;display:block;}
+.system-block p{font-size:1.02rem;color:var(--ghost);line-height:1.82;}
+.system-block p+p{margin-top:0.7em;}
+.system-block strong{color:var(--cream);}
+.system-block em{color:var(--linen);font-style:italic;}
+.companion-grid{margin-top:24px;}
+.companion-row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(143,132,116,0.14);align-items:baseline;}
+.companion-row .who{font-family:'JetBrains Mono',monospace;font-size:0.66rem;letter-spacing:0.16em;color:var(--madder);text-transform:uppercase;}
+.companion-row .what{font-size:1.02rem;color:var(--ghost);line-height:1.74;}
+.companion-row .what a{color:var(--gilt);text-decoration:none;border-bottom:1px solid rgba(184,149,64,0.3);}
+@media (max-width:600px){.companion-row{grid-template-columns:1fr;gap:4px;}}
+.heading-mini{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--madder);margin-top:48px;margin-bottom:18px;}
+.closing{margin-top:88px;padding-top:44px;border-top:1px solid rgba(139,36,24,0.35);}
+.closing p{font-size:1.16rem;font-style:italic;color:var(--ghost);line-height:1.96;max-width:660px;}
+.closing p+p{margin-top:1.2em;}
+.closing strong{color:var(--cream);font-style:normal;font-weight:600;}
+.sign{margin-top:52px;}
+.sign .name{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--cream);font-weight:500;}
+.sign .date{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.16em;color:var(--ash);margin-top:6px;}
+@keyframes rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media (max-width:600px){.page{padding:48px 22px 100px;}.doc-title{font-size:2.3rem;}.section-christophine,.section-atlantians,.section-fire,.section-careful{padding:24px 22px;}}
+</style>
+</head>
+<body>
+<div class="thread-mark"></div>
+<div class="page">
+
+<header class="masthead">
+<p class="date-line">Δευτέρα 18 Μαΐου 2026</p>
+<div class="stamp"><span>Έγγραφο Προσανατολισμού</span><span>BEDROCK</span><span>Εμπιστευτικό</span><span>Προετοιμασία / Draft 3 / 2026</span></div>
+<h1 class="doc-title"><em>Wide Sargasso Sea</em></h1>
+<p class="doc-meta">Ταινία μεγάλου μήκους &nbsp;/&nbsp; Σε προετοιμασία<br>Γραμμένη και Σκηνοθετημένη από την Jenn Nkiru<br>Έγγραφο Προσανατολισμού για την Εύη Ζαφειροπούλου, Σχεδιάστρια Μαλλιών και Μακιγιάζ</p>
+<div class="rule-short"></div>
+</header>
+
+<div class="intro">
+<p class="to-line">Για: την Εύη</p>
+<p>Εύη. Καλώς ήρθες. Αυτό το έγγραφο είναι ένα σημείο εκκίνησης, όχι μια οδηγία. Είναι η αρχή μιας συζήτησης, όχι το πλαίσιο μιας εντολής. Εδώ καταγράφω την αρχιτεκτονική του τρόπου με τον οποίο σκέφτομαι την ταινία αυτή τη στιγμή, ώστε όταν καθίσουμε μαζί στην προετοιμασία, να ξεκινήσουμε από ένα κοινό σημείο αντί να χτίσουμε ένα από το μηδέν.</p>
+<p>Είναι σκόπιμα ευρύ. Σκέφτομαι αυτό το έγγραφο ως το <strong>BEDROCK</strong> της κοσμοθεωρίας της ταινίας, το μέρος όπου θα ήθελα όλοι μας να μπορούμε να επιστρέφουμε σαν σημείο αναφοράς, η εργαζόμενη πηγή από την οποία πηγάζουν όλα τα υπόλοιπα. Από τη δική μου πλευρά, αυτό είναι το θεμέλιο από το οποίο σκέφτομαι. Από τη δική σου πλευρά, θα ήθελα να το θεωρήσεις την αρχή του δικού σου θεμελίου για το έργο, πέρα από την έρευνα που ήδη κάνεις. Οτιδήποτε συζητάμε από κοντά είναι ουσιαστικά μια επέκταση αυτού που ήδη ζει σε αυτές τις σελίδες. <strong>Μπορείς να το μοιραστείς ελεύθερα με ολόκληρο το τμήμα σου, και με την επικεφαλής μαλλιών μόλις την επιβεβαιώσουμε και ενσωματωθεί στην ομάδα.</strong> Όσο μεγαλύτερη η ομάδα που το έχει διαβάσει, τόσο πιο εναρμονισμένος ο κόσμος που χτίζουμε.</p>
+<p>Σκέψου αυτό ως <em>την πρώτη μου σκέψη ανοιχτά καταγεγραμμένη</em>, με βιβλιογραφία και αναφορές μαζί.</p>
+<p>Δύο πράγματα να πω εξαρχής, γιατί και τα δύο θα πρέπει να χρωματίσουν όσα ακολουθούν. Το πρώτο είναι ότι η ταινία κρατάει <strong>δύο οπτικές γωνίες, του Ρότσεστερ και της Αντουανέτ</strong>. Ο κόσμος φαίνεται διαφορετικός από την καθεμία. Η Καραϊβική του Ρότσεστερ είναι πυκνή, εχθρική, ιδρωμένη, παρακολουθούμενη. Η Καραϊβική της Αντουανέτ είναι σε αρμονία μαζί της, ζεστή, γόνιμη, αντικαθρεφτίζουσα. Ίδιες τοποθεσίες, μερικές φορές ίδια σώματα, αλλά μια διαφορετική βιωμένη ζωή μέσα τους. Το κοινό πρέπει να μπορεί να διαβάσει σε ποιον κόσμο βρισκόμαστε κάθε στιγμή. Κράτα αυτό στις επιλογές σου για μαλλιά και μακιγιάζ καθ' όλη τη διάρκεια.</p>
+<p>Το δεύτερο είναι ότι <strong>τίποτα σε αυτή την ταινία δεν πρέπει ποτέ να αισθάνεται απολύτως πλήρες, ολοκληρωμένο ή τετελεσμένο</strong>. Έχουμε να κάνουμε με συστήματα, ανθρώπους και τόπους που δεν είναι ποτέ απολύτως κανένα από αυτά. Πάντα υπάρχει κάτι ημιτελές, κάτι που στρίβει, κάτι που φτιάχνεται ή ξεφτίζει. Μετάφερε αυτό στο σώμα. Μια γραμμή μαλλιών που δεν έχει σταθεροποιηθεί εντελώς. Μια ερυθρότητα που δεν έχει κρυώσει πλήρως. Ένα σημάδι μισοεπουλωμένο, μισοφρέσκο. Ο κόσμος αυτής της ταινίας αντιστέκεται στην ολοκλήρωση, και το σώμα θα πρέπει να αντιστέκεται κι αυτό.</p>
+<p>Ένα τελευταίο πράγμα πριν περάσουμε στο πλαίσιο. Ο διευθυντής φωτογραφίας της ταινίας είναι ο <strong>Μπενουά Σολέρ</strong>, ένας καλλιτέχνης με τον οποίο συνεργάζομαι εδώ και καιρό και ένα εξαιρετικό μάτι στο φως, στο κάδρο, στην υφή, στον τόνο. Εσύ και ο Μπενουά δεν έχετε δουλέψει ακόμη μαζί, και δεν έχω ανακοινώσει επίσημα τη συμμετοχή του στην ευρύτερη ομάδα, οπότε σε παρακαλώ κράτα το αυτό ως εσωτερική σημείωση προς το παρόν. Θα είναι στενός συνεργάτης στη οπτική ζωή του HMUA, ιδιαίτερα στο πώς το δέρμα, τα μαλλιά, ο ιδρώτας, το αίμα, η μπογιά και τα βαμμένα σώματα των Ατλαντίων καταγράφονται στον φακό του.</p>
+<div class="opening-principle">
+<p class="label">Μια Αρχή Εκκίνησης</p>
+<p><strong>Το σώμα πρέπει πάντα να αποκαλύπτει αυτό που ο διάλογος δεν μπορεί.</strong> Τα μαλλιά και το μακιγιάζ σε αυτή την ταινία δεν είναι φινίρισμα. Είναι μαρτυρία. Του κλίματος, της αφής, του πνεύματος, της κατοχής, του υπολείμματος, της γνώσης και της άρνησης. Πάντα νατουραλιστικά. Η ομορφιά βρίσκεται στη λεπτότητα. Χτίζουμε έναν κόσμο μαλλιών και δέρματος, δεν τα στυλάρουμε για περιοδικό.</p>
+</div>
+</div>
+
+<div class="bradford-note">
+<p class="box-label">Μια Σημείωση Εξαρχής / Το Δοκιμαστήριο</p>
+<p><strong>Τίποτα δεν είναι αληθινό ή οριστικό μέχρι να το έχουμε δοκιμάσει μέσα από τον φακό του Μπενουά.</strong> Το δέρμα δεν θα διαβάζεται το ίδιο στο εργαστήριό σου όπως στην εικόνα του. Το λευκό που φοράει η Αντουανέτ κάτω από τον ήλιο της Καραϊβικής δεν είναι το λευκό που φοράει κάτω από το κόκκινο φως της φωτιάς. Το μπλε-μαύρο στα σώματα των Ατλαντίων δεν είναι το χρώμα που αναμειγνύεις στο τρέιλερ, είναι το χρώμα που βρίσκει ο Μπενουά στο grade. Η φωτεινότητα της Κριστοφίν, η ερυθρότητα του Ρότσεστερ, η μάσκα χώματος στη Σκηνή 78, τα δεύτερα βλέφαρα, η ερυθρότητα στον καρπό μετά το σχοινί, το κρύο μπλε των χειλιών στη σοφίτα, καθένα από αυτά πρέπει να προσγειωθεί στην εικόνα του, όχι μόνο σε ένα μοντέλο.</p>
+<p>Σχεδίασε να <em>δοκιμάζεις στην κάμερα νωρίς</em>. Πολλοί τόνοι δέρματος, πολλές υγρότητες, πολλοί κόσμοι φωτός. Φτιάξε το ημερολόγιο δοκιμών στην κάμερα μαζί με τον Μπενουά και εμένα ως αδιαπραγμάτευτο κομμάτι της προετοιμασίας. <strong>Το μακιγιάζ δοκιμασμένο σε απομόνωση θα μας παραπλανήσει.</strong> Το μακιγιάζ δοκιμασμένο κάτω από τις πραγματικές γλώσσες φωτός της ταινίας θα μας πει την αλήθεια. Αυτή η σημείωση καθορίζει σχεδόν κάθε ενότητα που ακολουθεί.</p>
+</div>
+
+<div class="greek-note">
+<p class="box-label">English version</p>
+<p>Evi, the English version of this document is available alongside this Greek one, so you can read both texts side by side. This Greek version is faithful in content to the English, stylistically adapted to read naturally in your first language. Where international technical terms appear (BEDROCK, HMUA, mise en scène, POV), they have been kept in their original form as terms that travel.</p>
+</div>
+
+<div class="premise">
+<p class="box-label">Η Ταινία / Κεντρική Πρόταση</p>
+<p>Αυτή είναι μια διασκευή του μυθιστορήματος <strong>Wide Sargasso Sea της Jean Rhys</strong>, που εκδόθηκε το 1966, εξήντα χρόνια πίσω μας τώρα. Η Rhys το έγραψε ως αντίλογο στο Jane Eyre της Charlotte Brontë, αποκαθιστώντας την εσωτερικότητα και την συγγραφική φωνή στη γυναίκα που η Brontë είχε κλειδώσει στη σοφίτα: η Αντουανέτ Κόσγουεϊ, Κρεολή, Τζαμαϊκανή, αποστερημένη, αποκαλούμενη τρελή. Η Rhys την έγραψε ξανά στην ύπαρξη.</p>
+<p>Το Wide Sargasso Sea έχει διασκευαστεί στο παρελθόν, αλλά ποτέ μέσα από μια σύγχρονη κινηματογραφική γλώσσα που πραγματώνει πλήρως την κλίμακα, την ψυχολογία και την πολιτική απήχηση της παρέμβασης της Rhys. Εκείνες οι προηγούμενες εκδοχές προσέγγισαν το κείμενο ως λογοτεχνική μετάφραση. Αυτή η ταινία το προσεγγίζει ως <em>επανενεργοποίηση</em>. Η διασκευή μου δεν αντιμετωπίζει το μυθιστόρημα ως πολιτιστική κληρονομιά, αλλά ως <strong>ζωντανή αρχιτεκτονική</strong>, μια ιστορία που μιλάει άμεσα στο πώς η εξουσία, η ταυτότητα και η κληρονομιά εξακολουθούν να διαμορφώνουν το παρόν.</p>
+<p>Είναι ταινία εποχής, αλλά ταινία που υιοθετεί μια νέα προσέγγιση στην ίδια την εποχή. Ο ήχος είναι αχρονολογικός, χειρονομεί σε όλους τους χρόνους. Ο διάλογος μοιάζει σαν τώρα. Οι οπτικές αναφορές καταρρίπτουν δεκαετίες και αιώνες σκόπιμα. Η ταινία είναι ριζωμένη στα χρόνια μετά τον Νόμο Χειραφέτησης του 1833 και απολύτως ζωντανή στο τωρινό. Το παρελθόν, το παρόν και το μέλλον δεν είναι διαδοχικά εδώ. Μιλάνε διαρκώς το ένα στο άλλο. Αυτό δεν είναι μια επανάληψη όσων έχουν γίνει πριν. Είναι ένας επανακαθορισμός.</p>
+<p>Ο κόσμος της Αντουανέτ είναι κατά κύριο λόγο Τζαμαϊκανός. Η Κριστοφίν και η Αννέτ μεταφέρουν τη Γαλλόφωνη Κρεολική κουλτούρα στην καρδιά της ιστορίας. Ο μήνας του μέλιτος στο Γκρανμπουά επεκτείνει τη γεωγραφία στα Νησιά Ουίντγουορντ. Η Αγγλία είναι το ψυχρό λευκό τέλος, μέχρι που δεν είναι. Η ταινία ανοίγει με φωτιά και τελειώνει με ένα γέλιο πάνω από μια καθαρή θάλασσα. <strong>Η Αντουανέτ πετάει σπίτι.</strong> Αυτό που συμβαίνει ανάμεσα σε αυτές τις δύο στιγμές είναι το επιχείρημα αυτής της ταινίας για τη γνώση, την εξουσία, την αντίληψη και το τι σημαίνει να είσαι ελεύθερος.</p>
+</div>
+
+<div class="windward-orient">
+<p class="box-label">Ένας Σύντομος Προσανατολισμός / Τζαμάικα και Νησιά Ουίντγουορντ</p>
+<p>Η ταινία κινείται ανάμεσα στην <strong>Τζαμάικα</strong> (από όπου κατάγεται η Αντουανέτ, όπου εκτυλίσσεται η παιδική της ηλικία στο <strong>Κουλιμπρί</strong>) και τα <strong>Νησιά Ουίντγουορντ</strong> (όπου διαδραματίζεται ο μήνας του μέλιτος στο <strong>Γκρανμπουά</strong>). Αξίζει να γνωρίζεις τη διαφορά, γιατί έχουν διαφορετικές σωματικές ζωές που τα μαλλιά και το μακιγιάζ πρέπει να τιμήσουν.</p>
+<p>Η Τζαμάικα είναι κατά κύριο λόγο ένας Αγγλόφωνος Κρεολικός κόσμος. Τα Νησιά Ουίντγουορντ είναι μια μικτή Αγγλόφωνη και Γαλλόφωνη Κρεολική περιοχή. Η Μαρτινίκα είναι πλήρως γαλλική. Η Δομινίκα και η Αγία Λουκία είναι επίσημα αγγλόφωνες, αλλά κουβαλούν βαθιά Γαλλική Κρεολική κληρονομιά στη γλώσσα, το φαγητό, τη μουσική και τον υλικό πολιτισμό. Ο Άγιος Βικέντιος, οι Γρεναδίνες και η Γρενάδα είναι αγγλόφωνες με γαλλικά και ιθαγενή Καραϊβικά ίχνη. Το χωριό "Massacre" στη Σκηνή 5 βρίσκεται ιστορικά στη Δομινίκα. <strong>Η Κριστοφίν μιλάει Γαλλική Κρεολική και κουβαλάει αυτή τη γλωσσική και πολιτισμική κληρονομιά μαζί της στο Γκρανμπουά</strong>, σε στρώσεις, κρατώντας και τις δύο αποικιακές κληρονομιές και αρνούμενη να αναχθεί σε καμία από τις δύο. Η Αννέτ κουβαλάει τη δική της Γαλλόφωνη Κρεολική κληρονομιά μέσα από την παιδική ηλικία της Αντουανέτ στο Κουλιμπρί, αλλά δεν ταξιδεύει στο τμήμα του μήνα του μέλιτος στο Γκρανμπουά.</p>
+<p>Για τον σχεδιασμό σου: το δέρμα και τα μαλλιά στην Τζαμάικα δεν είναι το δέρμα και τα μαλλιά στα Νησιά Ουίντγουορντ. Η Καραϊβική δεν είναι ένας ενιαίος τόπος. Όπου το σενάριο τοποθετείται στην Τζαμάικα, κράτα τη γραμμή της Τζαμαϊκανής Κρεολικής περιποίησης, των παραδόσεων μαλλιών και της παρουσίασης. Όπου τοποθετείται στα Νησιά Ουίντγουορντ, άφησε το Γαλλικό Κρεολικό στρώμα να αναπνεύσει μέσα από το μαντήλι κεφαλιού <em>tête calendée</em> της Κριστοφίν, την Μαρτινικανή κληρονομιά της Αννέτ, και το ευρύτερο σωματικό λεξιλόγιο της Γαλλόφωνης Καραϊβικής. Το ευρύτερο νοικοκυριό και ο χωριάτικος πληθυσμός εκτείνονται και στις δύο κληρονομιές και σε άλλες, συμπεριλαμβανομένων των Καραϊβικών, Αραουάκ και Ταΐνο υπολειμμάτων που η ταινία κρατάει στο μυαλό της για αρκετούς χαρακτήρες. <strong>Διάβασε αυτή τη γεωγραφία ως χάρτη σώματος. Το δέρμα και τα μαλλιά σε αυτή την ταινία ταξιδεύουν. Έτσι και οι σημασίες τους.</strong></p>
+</div>
+
+<div class="foundations">
+<h3>Θεμέλια / Τα Τρία Επίπεδα και τα Τέσσερα Στοιχεία</h3>
+<p>Τρία επίπεδα διατρέχουν κάθε σκηνή αυτής της ταινίας, και πρέπει να διατρέχουν κάθε επιλογή που κάνεις πάνω σε ένα σώμα. Αποτελούν τη θεμελιώδη βάση γνώσης για τη συνεργασία μας, και θέλω να είναι ενεργά σε κάθε απόφαση HMUA, όχι μόνο να αναφερθούν εξαρχής.</p>
+<p><strong>Υλικό.</strong> Το ίδιο το σώμα. Δέρμα, μαλλιά, ιδρώτας, αίμα, λάδι, χώμα, αλάτι, μπογιά, σκόνη. Το γεγονός αυτού που βλέπει η κάμερα στην επιφάνεια.</p>
+<p><strong>Πνευματικό.</strong> Αυτό που το σώμα κρατάει πέρα από την επιφάνειά του. Προστασία, έκθεση, αξιοπρέπεια, άρνηση, τελετουργία, κατοχή, οικειότητα, πένθος. Η δουλειά που κάνει η επιφάνεια στην εσωτερική ζωή του φορέα και στη βιωμένη ατμόσφαιρα του δωματίου.</p>
+<p><strong>Προγονικό.</strong> Η γενεαλογία που κουβαλάει το σώμα. Τα χέρια που έπλεξαν αυτά τα μαλλιά πριν. Οι γιαγιάδες των οποίων το δέρμα κρατούσε τη ζέστη με τον ίδιο τρόπο. Οι εμπορικές διαδρομές που έφεραν τον χρυσό στους λοβούς, το λουλάκι στο ύφασμα, το roucou στο σώμα. <em>Προγονικό εδώ σημαίνει παρελθόν και μέλλον ταυτόχρονα.</em> Το τύμπανο είναι το πρώτο τηλέφωνο. Μια ουλή μπορεί να μιλήσει μπροστά όσο και πίσω. Τα σημάδια που κάνουμε στους ηθοποιούς μας κουβαλάνε τις κληρονομιές τους και απλώνονται προς αυτό που έρχεται.</p>
+<p>Η πειθαρχία που θα ήθελα να κρατήσεις σε κάθε απόφαση είναι να τη δοκιμάζεις απέναντι και στα τρία. <strong>Τι κάνει αυτό υλικά. Τι κρατάει πνευματικά. Τι κουβαλάει προγονικά.</strong> Αν ένα σημάδι δεν δουλεύει σε τουλάχιστον ένα επίπεδο, σκέψου να το αντικαταστήσεις με κάτι που δουλεύει. Αν ένα σημάδι δουλεύει και στα τρία, έχεις βρει το κέντρο του σώματος.</p>
+<p>Παράλληλα με τα τρία επίπεδα, τα <strong>τέσσερα στοιχεία</strong> λειτουργούν καθ' όλη τη διάρκεια της ταινίας. <em>Νερό, φωτιά, αέρας, γη.</em> Λειτουργικά, όχι συμβολικά. Νερό είναι η πισίνα, η βροχή, ο ιδρώτας, το ποτάμι για το πλύσιμο των λινών, η υποβρύχια κραυγή, τα δάκρυα, η ίδια η Σαργασσική Θάλασσα. Φωτιά είναι το κάψιμο στο Κουλιμπρί και στο Θόρνφιλντ, το κερί, το δέντρο φλαμπουαγιάν στο τέλος, οι σκόροι που πέφτουν στη φλόγα, ο ήλιος που δεν λυπάται. Αέρας είναι ο άνεμος στα μαλλιά της Αννέτ στη βεράντα, η αναπνοή μέσα από τα κορσετωμένα πλευρά του Ρότσεστερ, η κρατημένη υποβρύχια ανάσα, ο άνεμος που σηκώνει τα μαλλιά της Αντουανέτ στις επάλξεις. Γη είναι η λάσπη στο πόδι, το χώμα κάτω από το νύχι, η μάσκα χώματος στο πρόσωπο του Ρότσεστερ, το μονοπάτι μέσα από το χωριό, η γη που δέχεται το σώμα. Το HMUA συνομιλεί και με τα τέσσερα. <strong>Το σώμα είναι ο πιο άμεσος τόπος όπου τα στοιχεία αφήνουν τα ίχνη τους.</strong></p>
+<div class="foundations-note">
+<p>Αν σε βοηθάει να σκέφτεσαι αυτά τα επίπεδα μουσικά: το υλικό είναι το τύμπανο, το πνευματικό είναι το μπάσο, το προγονικό είναι η φωνή που διασχίζει γενιές. Η ταινία είναι η παρτιτούρα που δημιουργούν μαζί. Το σώμα κάθεται μέσα σε αυτή την παρτιτούρα, ποτέ πάνω της και ποτέ κάτω της.</p>
+</div>
+<div class="disposition">
+<p class="box-label">Η Διάθεση / Χτίσιμο Κόσμου, Όχι Editorial</p>
+<p>Μια τελευταία σημείωση προσανατολισμού πριν ξεκινήσουν οι ενότητες. <strong>Τα μαλλιά και το μακιγιάζ σε αυτή την ταινία δεν είναι "ομορφιά" με την editorial έννοια.</strong> Είναι δέρμα, μαλλιά, ζέστη, ιδρώτας, ζημιά, συγκράτηση, κατοχή, κλίμα, φωνή και εσωτερική κατάσταση καθιστάμενα ορατά στο σώμα. Χτίζουμε ένα σώμα-κόσμο, δεν στυλάρουμε ένα σώμα για φωτογραφία.</p>
+<p>Το πλαίσιο που θα ήθελα να κρατήσεις είναι <strong>πάντα νατουραλιστικό, εκτός κι αν αναφέρεται διαφορετικά</strong>. Το κοινό πρέπει να νιώθει τον καιρό, τη δουλειά, τη νύχτα χωρίς ύπνο, την ημέρα χωρίς νερό, το χέρι της μητέρας που μόλις βούρτσισε αυτά τα μαλλιά, το στόμα του εραστή που μόλις φίλησε αυτόν τον λαιμό. <em>Η ομορφιά βρίσκεται στη λεπτότητα.</em> Η πιο δυνατή σημείωση HMUA είναι συχνά αυτή που κανείς δεν καταγράφει συνειδητά και όλοι πιστεύουν ασυνείδητα.</p>
+<p>Όπου παρεκκλίνουμε από τον νατουραλισμό, παρεκκλίνουμε με πρόθεση. <strong>Οι Ατλάντιοι.</strong> Η μάσκα χώματος. Το κόκκινο φως που τυλίγει την Αντουανέτ. Τα δεύτερα βλέφαρα. Η λευκή σκόνη μετά το φίλτρο. Οι χρωματικές μεταμορφώσεις της σκηνής της φωτιάς. Αυτές είναι <em>φορτισμένες έξοδοι από τον νατουραλισμό</em>, σχεδιασμένες και κερδισμένες. Παντού αλλού, το σώμα βρίσκεται στην υπηρεσία της αλήθειας, όχι μιας εμφάνισης.</p>
+</div>
+</div>
+
+<div class="divider"><span class="divider-mark">Ενότητες 01 — 21</span></div>
+
+<!-- ΕΝΟΤΗΤΑ 01 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">01</span>
+<h2 class="section-title">Η Αχρονολογική Προσέγγιση / <em>Εποχή Τιμημένη, Εποχή Σπρωγμένη</em></h2>
+<span class="section-sub">Ο χρόνος ριζωμένος, ο χρόνος ελεύθερος. Και στο δέρμα και στα μαλλιά.</span>
+</div>
+<div class="section-body">
+<p>Η ταινία είναι ριζωμένη στην εποχή της. Το Καραϊβικό μέρος βρίσκεται στα χρόνια αμέσως μετά τον Νόμο Χειραφέτησης του 1833, το Αγγλικό μέρος μερικά χρόνια αργότερα στη δεκαετία του 1840. Οι γλώσσες περιποίησης, οι παραδόσεις των μαλλιών, το καλλυντικό λεξιλόγιο, οι σωματικές τελετουργίες, όλα προέρχονται από αυτή την ιστορική ζώνη. Δεν φτιάχνουμε μια φαντασίωση για το παρελθόν. Φτιάχνουμε μια ταινία μέσα του.</p>
+<p>Και. Η ταινία ακολουθεί επίσης μια <strong>αχρονολογική προσέγγιση</strong>, με την οποία εννοώ ότι είναι πρόθυμη να αντλήσει από πηγές και ιδέες που βρίσκονται εκτός εποχής όταν αυτό βαθαίνει το επιχείρημα. Μια παράδοση μαλλιών που αντηχεί από έναν άλλο αιώνα. Μια αναφορά περιποίησης από ένα άλλο διασπορικό συμφραζόμενο. Ένας τρόπος να κρατάς το πρόσωπο που ήρθε αργότερα, ή νωρίτερα, ή από κάπου εντελώς αλλού. Ο αναχρονισμός εδώ δεν είναι αμέλεια, είναι μοντάζ. <em>Δεν χρησιμοποιείται για να σπάσει την εποχή, αλλά για να τη φορτίσει.</em></p>
+<p>Αυτό ισχύει ιδιαίτερα για τα <strong>μαλλιά</strong>. Οι παραδόσεις πλεξίματος της Καραϊβικής δεν ξεκίνησαν το 1833, και δεν τελείωσαν το 1840. Πηγαίνουν προς τα πίσω διασχίζοντας το Πέρασμα της Μέσης μέχρι τη Δυτική Αφρική και προς τα εμπρός μέσω της διασποράς στο παρόν μας. <strong>Τα μαλλιά της Χίλντα και της Αμελί, για παράδειγμα, μπορούν να καθίσουν σε μια αχρονολογική παράδοση πλεξίματος</strong> που είναι ειλικρινής για την εποχή επειδή είναι παλαιότερη από την εποχή και ζει ακόμη και σήμερα. Τιμούμε τα μαλλιά τους αρνούμενοι να τα περιορίσουμε στην εμφανισιακή "1830ς" εικόνα του πώς ήταν τα μαλλιά των Μαύρων Καραϊβίων γυναικών. <em>Το πλέξιμό τους είναι παλαιότερο από την αυτοκρατορία και θα την επιβιώσει.</em></p>
+<p>Αυτό που <strong>αφαιρείται</strong> είναι εξίσου σημαντικό με αυτό που κρατιέται. Δεν θέλω ένα βαρύ Καραϊβικό look. Θέλω την εποχή ριζωμένη με πειθαρχία, μια λιγότερη πινελιά από την αναμενόμενη, το πιο καθαρό δέρμα, την απουσία ενός πράγματος που το κοινό αναζητά και δεν το βρίσκει. Η αφαίρεση ως επιχείρημα. Το Καραϊβικό μέρος πρέπει να μοιάζει <strong>λιτό, μελετημένο, να ανασαίνει</strong>. Το Αγγλικό μέρος, όταν φτάσουμε εκεί, πρέπει να μοιάζει το αντίθετο: κολλαρισμένο, πλεγμένο σε πλεξούδες, συγκρατημένο, το σώμα μιας χώρας που εξακολουθεί να φοράει την καταπίεσή της.</p>
+<p>Αυτός είναι ο άξονας HMUA μιας ευρύτερης αρχής σχεδιασμού στην ταινία: <strong>Καραϊβικός μινιμαλισμός / Αγγλικός μαξιμαλισμός</strong>, αλλά εκφρασμένος διαφορετικά από ό,τι στο κοστούμι ή στον σχεδιασμό. Εδώ ζει ως <em>ανοιχτό vs κλειστό</em>, <em>φωτεινό vs γκριζαρισμένο</em>, <em>ρέον vs πλεγμένο</em>, <em>λαδωμένο vs ξερό</em>. Διάβασε δίπλα στο έγγραφο της Νόρα και στο έγγραφο της Όλα στον ίδιο άξονα, όπου κάνουν την παράλληλη δουλειά με δωμάτια και ύφασμα. Όλοι μας κάνουμε το ίδιο επιχείρημα σε διαφορετικές επιφάνειες.</p>
+<div class="script-note"><p><strong>Από το σενάριο:</strong> Εποχή 1830ς έως 1840ς. Η Καραϊβική πράξη εκτείνεται από την άφιξη του Ρότσεστερ στο Γκρανμπουά (Σκηνές 4 έως 87) μέχρι την επιστροφή στην Αγγλία (Σκηνές 88 έως 89). Το Θόρνφιλντ ξεκινά στη Σκηνή 90. Η ταινία κλείνει με την Αντουανέτ να πετάει σπίτι.</p></div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 02 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">02</span>
+<h2 class="section-title">Το Σωματικό Επιχείρημα / <em>Καραϊβικό Σώμα, Αγγλικό Σώμα</em></h2>
+<span class="section-sub">Ίδια ανατομία. Διαφορετικοί κόσμοι. Διαφορετικές επιφάνειες.</span>
+</div>
+<div class="section-body">
+<p>Το HMUA σε αυτή την ταινία είναι ο πιο άμεσος μεταφραστής του σωματικού επιχειρήματος. <strong>Το Καραϊβικό σώμα και το Αγγλικό σώμα δεν είναι το ίδιο σώμα στους αντίστοιχους χώρους τους, αν και ανατομικά είναι το ίδιο σώμα.</strong> Αναπνέουν διαφορετικά. Ιδρώνουν διαφορετικά. Κοκκινίζουν διαφορετικά. Είναι ντυμένα διαφορετικά και φοράνε αυτό που τα ντύνει διαφορετικά. Ένα σώμα συντίθεται από το πού βρίσκεται. Το δέρμα πάνω του συνθέτει το πώς μπορεί να βρίσκεται εκεί.</p>
+<p>Η ζέστη είναι σχεδιαστής HMUA εδώ. Έτσι και η υγρασία. Έτσι και το αλάτι, ο ήλιος, η μούχλα, η λάσπη, η βροχή, ο ιδρώτας, η οικειότητα, το φως της φωτιάς, η Αγγλική κρύα. Το δέρμα είναι ζωντανό. Ροδίζει στο μάγουλο. Σκουραίνει στη γραμμή των μαλλιών. Χάνει υγρασία στο χείλος. Κρουσταλιάζει ελαφρώς με αλάτι στον κρόταφο. Κουβαλάει την ημέρα πάνω του. Ένα πρόσωπο που έχει ζήσει ένα Καραϊβικό απόγευμα δεν είναι το ίδιο πρόσωπο που ξεκίνησε το απόγευμα, ακόμη κι αν κανένα μακιγιάζ δεν έχει αλλάξει.</p>
+<p>Το <strong>Αγγλικό σώμα σε ένα Καραϊβικό περιβάλλον</strong> είναι ένα από τα κεντρικά σωματικά πειράματα της ταινίας. Όλο το HMUA τόξο του Ρότσεστερ είναι μια μακριά απάντηση στην ερώτηση τι κάνει το κλίμα σε ένα σώμα που έφτασε ντυμένο για ένα διαφορετικό. Η ερυθρότητα. Ο ιδρώτας. Ο πυρετός. Το χώμα. Το ξεκαθάρισμα στα άκρα. <em>Η Καραϊβική δεν μένει έξω του. Μπαίνει μέσα του.</em></p>
+<p>Το <strong>Καραϊβικό σώμα σε ένα Αγγλικό περιβάλλον</strong> είναι το αντίστροφο, και το βλέπουμε στην τελική κίνηση της ταινίας. Η Αντουανέτ στην άμαξα του Θόρνφιλντ, η Αντουανέτ στη σοφίτα. <strong>Τι σημαίνει για ένα σώμα διαμορφωμένο από το Καραϊβικό φως, το Καραϊβικό φαγητό, την Καραϊβική αφή, να κλειστεί μέσα σε Αγγλικό μαλλί και Αγγλική ταπετσαρία.</strong> Το δέρμα γκριζάρει. Τα χείλη χάνουν χρώμα. Τα μαλλιά πέφτουν. Η λάμψη που κουβαλάει από την παιδική ηλικία αφαιρείται από αυτήν από μια χώρα που δεν έχει χρήση γι' αυτή.</p>
+<p>Μερικές πρακτικές ερωτήσεις να κρατάς καθώς δουλεύεις. <strong>Ποιος ιδρώνει;</strong> <strong>Ποιος είναι φωτεινός;</strong> <strong>Ποιος γκριζάρει από το περιβάλλον του;</strong> <strong>Ποιον τρέφει αυτό;</strong> Ο Ρότσεστερ ιδρώνει, και ο ιδρώτας του είναι προδοσία. Η υγρότητα της Αντουανέτ είναι περιβαλλοντικός συντονισμός. Η Κριστοφίν, ο Μπατίστ, η Χίλντα και κάπως η Αμελί είναι <strong>φωτεινοί</strong>, δέρμα που απορροφά το φως, που δεν καταρρέει σε ιδρώτα, επειδή η ζέστη ανήκει στον κόσμο τους. <em>Η διαφορά ανάμεσα στον ιδρώτα ως προδοσία και τον ιδρώτα ως περιβάλλον είναι μία από τις πιο σημαντικές διακρίσεις που θα κάνουμε μαζί.</em></p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 03 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">03</span>
+<h2 class="section-title">Χρώμα, Φυλή, Ορατότητα, Υπόλειμμα / <em>Η Επιφάνεια του Σώματος ως Επιχείρημα</em></h2>
+<span class="section-sub">Κορεσμός, απουσία, ζέστη, και αυτό που μένει πίσω στο δέρμα και τα μαλλιά</span>
+</div>
+<div class="section-body">
+<p>Αυτή η ενότητα αντλείται απευθείας από το brief οπτικής έρευνας που οδηγεί ο Ντάρολ, όπου είναι ένα από τα κεντρικά οργανωτικά πλαίσια της εικόνας της ταινίας. Το προωθώ εδώ μέσα από έναν φακό HMUA ώστε να μπορείς να κρατήσεις το ίδιο επιχείρημα από τη δική σου πλευρά. <strong>Το χρώμα, η φυλή, η ορατότητα και το υπόλειμμα ζουν πρώτα στο σώμα.</strong> Πριν είναι στο δωμάτιο, είναι στο δέρμα. Πριν είναι στο κάδρο, είναι στα μαλλιά. Οι αποφάσεις σου είναι ο πιο άμεσος τόπος αυτής της δουλειάς και ο πιο άμεσος τόπος της πιθανής αποτυχίας της αν δεν είμαστε προσεκτικοί.</p>
+<p><strong>Κορεσμός.</strong> Η ταινία κρατάει έναν χρωματικό άξονα που εκτείνεται από το κόκκινο του αίματος και του τραπεζομάντηλου, μέσα από το καφέ της μάσκας χώματος, μέχρι το φασματικό λευκό της φωτιάς, στο βαθύ πορτοκαλί φεγγάρι στο τέλος. Στο σώμα, αυτό σημαίνει να αναρωτιόμαστε πώς διαβάζεται το δέρμα <em>κάτω από</em> κορεσμένο φως, όχι μόνο κάτω από το φως της ημέρας. Το λευκό νυχτικό της Αντουανέτ παίρνει κόκκινο φως και το δέρμα της παίρνει κόκκινο φως μαζί του. Το πρόσωπο του Ρότσεστερ κάτω από κερί, λάμπα, ήλιο, φωτιά, σκιά σοφίτας, θερμική απεικόνιση, πέντε διαφορετικά πρόσωπα. Ο κορεσμός δεν είναι μόνο ερώτημα grade. Είναι πρώτα ερώτημα δέρματος.</p>
+<p><strong>Απουσία.</strong> Αυτό που <em>δεν</em> είναι στο σώμα είναι εξίσου σημαντικό με αυτό που είναι. Το πρόσωπο που έχει χάσει χρώμα. Τα μαλλιά που έχουν χάσει λάμψη. Τα χείλη που έχουν χάσει υγρασία. Η ρόδινη χροιά που έφυγε από ένα μάγουλο που τη κρατούσε. Το δέρμα της Αντουανέτ στη σοφίτα πρέπει να μοιάζει σαν σώμα που έχει <em>στραγγιστεί</em>, όχι σαν σώμα που έχει μακιγιαριστεί για να φαίνεται χλωμό. Υπάρχει σημαντική διαφορά ανάμεσα στην απουσία και την απουσία-στυλαρισμένη-ως-παρουσία. Κυνηγάμε την πρώτη.</p>
+<p><strong>Ζέστη.</strong> Η θερμοκρασία του σώματος μέσα στο κάδρο. Θερμική μπορεί να είναι κυριολεκτική (η στιγμή θερμικής κάμερας στη Σκηνή 37, η λευκή σιλουέτα του Ρότσεστερ στη Σκηνή 103) και μπορεί να γίνει αισθητή. Το δέρμα της Κριστοφίν κρατάει τη ζέστη χωρίς να σπάει. Το δέρμα του Ρότσεστερ σπάει. Το δέρμα της Αντουανέτ κινείται μέσα στη ζέστη ως άπταιστος ντόπιος. <em>Η ζέστη ως επίπεδο στο οποίο το σώμα είτε ανήκει είτε όχι.</em></p>
+<p><strong>Υπόλειμμα.</strong> Αυτό που μένει πίσω αφού το γεγονός έχει περάσει. Η Ενότητα 04 το προχωράει παραπέρα. Το βασικό εδώ είναι ότι το σώμα είναι ο τόπος όπου η ιστορία της ταινίας συνεχίζει να καταγράφεται: στο αλάτι στον κρόταφο, στο χώμα κάτω από το νύχι, στην ερυθρότητα στο πίσω μέρος του λαιμού όπου καθόταν το μαντήλι, στο μισοεπουλωμένο σημάδι στον καρπό όπου ήταν το σχοινί. Το σώμα θυμάται αυτό που ο διάλογος ξεχνάει.</p>
+
+<p style="margin-top:24px;">Τώρα στο νήμα της φυλετικής ταξινομίας, που είναι ένα από τα βαρύτερα φορτία που θα κουβαλήσεις. <strong>Η ταινία χρησιμοποιεί τη λευκότητα, τη Μαυρότητα, την καστανότητα και κάθε διαβάθμιση ανάμεσά τους ως υλικό.</strong> Το ύφασμα έχει την ταξινομία λευκών του (η αρχή του πάντα-λευκού στην Αντουανέτ, βλ. το έγγραφο της Όλα, Πρόκληση Πρώτη). Το σώμα έχει την ταξινομία αποχρώσεων δέρματος, και αυτή η ταξινομία κάνει δουλειά-επιχείρημα σε κάθε σκηνή.</p>
+<p>Κρατημένη πάντα μέσα στο δωμάτιο μαζί μας: η πιο ρητή χρωματική στιγμή του σεναρίου, <strong>"Λευκό δέρμα, Μαύρη μάσκα"</strong> στη Σκηνή 78. Ο Ρότσεστερ σκάβει στο δάσος, ο ιδρώτας κυλάει, το χώμα κολλάει στο πρόσωπό του, μέχρι που το χώμα έχει κάνει μια μάσκα. <em>Ο τίτλος του Frantz Fanon αντιστρέφεται στην εικόνα.</em> Ο λευκός άνδρας του οποίου η εσωτερικότητα έχει αποικιστεί από το αποικιακό έργο που ήρθε να επιτελέσει, για λίγο, φοράει το ορατό σημάδι αυτού που αρνείται να γνωρίζει για τον εαυτό του. Το μακιγιάζ εδώ είναι όλο το επιχείρημα. Δεν τον στυλάρουμε. <strong>Αποκαλύπτουμε αυτό που του έχει κάνει η χώρα στο ίδιο του το πρόσωπο.</strong></p>
+<p>Κρατημένη δίπλα σε αυτό: <strong>η φωτεινότητα της Κριστοφίν</strong>. Η Μαύρη γυναίκα στη μετα-χειραφετική Καραϊβική της οποίας το δέρμα κρατάει το φως, της οποίας η παρουσία δεν μπορεί να της αφαιρεθεί από το αποικιακό βλέμμα. <em>Όπου το δέρμα του Ρότσεστερ φυλετικοποιείται από αυτό που του έχει επιβληθεί, το δέρμα της Κριστοφίν είναι κυρίαρχο από αυτό που έρχεται μέσα από αυτό.</em> Οι δύο γραμματικές διαφωνούν σε όλη την ταινία και εσύ κρατάς και τις δύο.</p>
+<p>Κρατημένη δίπλα σε αυτό: <strong>η αμφισβητούμενη χρωματική θέση της Αντουανέτ</strong>. Κρεολή, λευκόδερμη κατά κατηγορία, αποκαλούμενη με ονόματα από τα παιδιά της απελευθερωμένης κοινότητας στο Κουλιμπρί που δεν τη βλέπουν δική τους και δεν τη βλέπουν ούτε των αποικιστών, αντιληπτή ως πιο φαρδιά χαρακτηριστικά από τον Ρότσεστερ στη Σκηνή 70 μόλις ο ρατσισμός του αναλάβει το μάτι του. <em>Γύρω στην εποχή της χειραφέτησης στην Τζαμάικα στη δεκαετία του 1830, υπήρχε ένα ιδιαίτερα σύνθετο και κατακερματισμένο σύστημα φυλετικής ταξινόμησης</em>, με πολλές συχνά επικαλυπτόμενες κατηγορίες που χρησιμοποιούνταν για να διαφοροποιήσουν τους ανθρώπους με βάση την απόχρωση του δέρματος, την Αφρικανική καταγωγή και τη νομική κατάσταση. Η Αντουανέτ κάθεται μέσα σε αυτό το σύστημα χωρίς σταθερή θέση, μη διεκδικούμενη πλήρως από καμία κατηγορία, σημαδεμένη από όλες τους. Η ταινία μετακινεί τη χρωματική της αναγνωσιμότητα γύρω της ανάλογα με ποιανού το βλέμμα τη διαβάζει. <em>Το δέρμα της δεν αλλάζει. Το μάτι του θεατή εξαναγκάζεται.</em> Βλ. Ενότητα 06 για το νήμα, συμπεριλαμβανομένης της αντιληπτικής μετατόπισης στη Σκηνή 70.</p>
+<p>Κρατημένη δίπλα σε αυτό: <strong>οι Καραϊβικοί χαρακτήρες με ανοιχτότερο δέρμα</strong>. Ο Ντάνιελ είναι αυτό που στις Δυτικές Ινδίες λέγεται <strong>κόκκινο δέρμα</strong>, φλογερά κοκκινωπά μαλλιά, με φακίδες, ανοιχτόδερμος, το σώμα παγιδευμένο στη ζέστη μέσα στο σφραγισμένο δωμάτιό του να επιχειρηματολογεί ορατά με τη φανέλα του ενάντια στα ροδίζοντα χέρια του. Το Κυριακάτικο πρόσωπό του και το σπιτικό πρόσωπό του είναι δύο διαφορετικές χρωματικές θέσεις στο ίδιο δέρμα. Θα το δουλέψουμε με προσοχή.</p>
+<p>Και κρατημένο δίπλα σε όλα αυτά: οι <strong>Ατλάντιοι</strong>, που είναι ζωγραφισμένοι σε ένα επίπεδο που δεν είναι καθόλου νατουραλιστικό και που επιχειρηματολογεί ακριβώς ενάντια στη φυλετική ταξινομία μιλώντας από κάτω της. Ο βαθύς ωκεανός γενόμενος σάρκα. Βλ. Ενότητα 11.</p>
+<p>Η επικεφαλίδα αυτής της ενότητας: <strong>οι αποφάσεις χρώματος στα σώματα σε αυτή την ταινία είναι βαριές.</strong> Δεν είναι "ταίριασμα τόνου δέρματος." Είναι πολιτικές, προγονικές, αντιληπτικές, κλιματικές και θεολογικές με τη σειρά. Δοκίμασέ τες όλες στον φακό του Μπενουά. Πέρασέ τες μαζί μου πριν τις κλειδώσεις. Χτίζουμε ένα χρωματικό λεξιλόγιο σωμάτων με τον ίδιο τρόπο που η Όλα χτίζει ένα χρωματικό λεξιλόγιο υφάσματος. Τα δύο λεξιλόγια πρέπει να ομοιοκαταληκτούν.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 04 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">04</span>
+<h2 class="section-title">Τι Μένει και Τι Λείπει / <em>Το Δέρμα ως Αρχείο, Το Σώμα ως Τόπος του ΧΑΜΕΝΟΥ</em></h2>
+<span class="section-sub">Δύο μισά του ίδιου ενστίκτου. Το σώμα κρατάει τη βαθμολογία.</span>
+</div>
+<div class="section-body">
+<p>Αυτή είναι μία από τις βαθύτερες γραμμές σχεδιασμού στην ταινία για το HMUA, και μία από τις πιο δυνατές πειθαρχίες που θα ήθελα να πάρεις στη δουλειά σου. Το σώμα είναι το μέρος όπου η ταινία αφήνει ίχνη. Και <em>αυτό που μένει</em> και <em>αυτό που έχει αφαιρεθεί</em>. Δύο γραμματικές δουλεύουν ταυτόχρονα στην ίδια επιφάνεια.</p>
+
+<p style="margin-top:24px;"><strong>Δέρμα ως αρχείο, υπόλειμμα στο σώμα.</strong> Το brief του Ντάρολ ορίζει το υπόλειμμα ως αυτό που το χρώμα, η μνήμη, το πνεύμα, το συναίσθημα, οι πρόγονοι και οι διαγραμμένες ιστορίες αφήνουν πίσω. Μέσα από το HMUA, αυτό γίνεται μια μακρά εργαζόμενη λίστα σημαδιών που κουβαλάει το σώμα αφού το γεγονός έχει περάσει. Το σώμα ως σελίδα στην οποία η ημέρα συνεχίζει να γράφει.</p>
+<ul class="threads">
+<li><strong>Ιδρώτας μετά τον φόβο.</strong> Διαφορετικός από τον ιδρώτα μετά τη δουλειά ή το σεξ. Κρύος στο πίσω μέρος του λαιμού, σταγονωτός στο πάνω χείλος, λεπτότερος σε υφή. Ο Ρότσεστερ μετά την επίσκεψη στον Ντάνιελ.</li>
+<li><strong>Αλάτι μετά τη θάλασσα ή μετά τα δάκρυα.</strong> Το αποξηραμένο μονοπάτι στον κρόταφο, η λευκή κρούστα στη γραμμή των βλεφαρίδων, το ελαφρύ τράβηγμα στο δέρμα όπου το αλάτι έχει σφίξει. Η Κριστοφίν μετά την τελετουργία στο ποτάμι. Η Αντουανέτ μετά τα δάκρυα.</li>
+<li><strong>Σκόνη μετά την τελετουργία.</strong> Η λευκή σκόνη στο δάπεδο του υπνοδωματίου στη Σκηνή 64 που μεταφέρεται στα γυμνά πέλματα του Ρότσεστερ, στις παλάμες του, στο εσωτερικό των καρπών του. Η σκόνη που λευκαίνει την κατσαρίδα. Πατάει μέσα της. Έρχεται μαζί του.</li>
+<li><strong>Στάχτη μετά τη φωτιά.</strong> Το άνοιγμα στο Κουλιμπρί. Τα χέρια της Αννέτ μετά τη φωτιά. Το λεπτό γκρι φιλμ στη γραμμή των μαλλιών οποιουδήποτε διέσχισε ξανά μέσα από τον καπνό.</li>
+<li><strong>Ερυθρότητα μετά τη συγκράτηση.</strong> Τα σημάδια που αφήνει το σχοινί στους καρπούς της Αντουανέτ στη Σκηνή 99 αφού το κάψει για να ελευθερωθεί. Η ρόδινη απόχρωση στο πίσω μέρος του λαιμού του Ρότσεστερ όπου το μαντήλι έχει τραβηχτεί πολύ σφιχτά για πολύ ώρα. Το αχνό γραμμικό σημάδι που αφήνει η άκρη ενός κορσέ σε έναν θώρακα για ώρες μετά το ξελύσιμό του.</li>
+<li><strong>Χώμα κάτω από τα νύχια.</strong> Της Νεαρής Αντουανέτ μετά τη Σκηνή 47. Του Ρότσεστερ μετά τη Σκηνή 78. Το χώμα δεν είναι πάντα ορατό με την πρώτη ματιά αλλά η κάμερα θα το βρει.</li>
+<li><strong>Αίμα στεγνωμένο πολύ ώρα.</strong> Το καφέ, όχι το κόκκινο. Το αίμα της Αντουανέτ στο ίδιο το πρόσωπό της μετά την πέτρα της Τία στη Σκηνή 58. Τα δαγκώματα στον βραχίονα του Ρότσεστερ μετά τη Σκηνή 70.</li>
+<li><strong>Μαλλιά που κουβαλάνε το σχήμα του χεριού κάποιου άλλου.</strong> Όπου η Κριστοφίν μόλις τα βούρτσισε, όπου η Αμελί μόλις τα τράβηξε, όπου ο άνεμος τα σήκωσε, όπου ένα υγρό μαξιλάρι ισιώνει τη μία πλευρά τους. Τα μαλλιά κρατάνε την αφή.</li>
+<li><strong>Δέρμα που θυμάται τη ζέστη ώρες αφότου έχει φύγει ο ήλιος.</strong> Η αχνή ζεστή ερυθρότητα ακόμη ορατή στο πρόσωπο ώρες μετά το ηλιοβασίλεμα. Η Αντουανέτ στη δροσιά του βραδιού κουβαλάει ακόμη την ημέρα.</li>
+<li><strong>Το σημάδι που έχει μισοεπουλωθεί.</strong> Η αχνή παλαιότερη γραμμή αυτοτραυματισμού στον καρπό που δεν είναι πια φρέσκια και δεν έχει ακόμη χαθεί. Το επουλωμένο κόψιμο στην παλάμη της Αντουανέτ από τη Σκηνή 44 ακόμη αχνά αναγνώσιμο σε close-up αργότερα στην ταινία.</li>
+</ul>
+
+<p class="heading-mini" style="margin-top:48px;">Το Σώμα ως Τόπος του ΧΑΜΕΝΟΥ (THE MISSING)</p>
+<p>Τώρα το αντίστροφο. Το brief του Ντάρολ ονομάζει το <strong>THE MISSING</strong> ως τη διατύπωση του Arthur Jafa για την μη μετρήσιμη αποικιακή απώλεια, σε συνεργασία με τη δική μου έννοια της <strong>Κοσμικής Αρχαιολογίας</strong>: την πρακτική της εργασίας με αυτή την απουσία, της ανασκαφής αυτού που έχει διαγραφεί, και της εύρεσής του ακόμη ενεργού στο υπόλειμμα. Το THE MISSING δεν ζει μόνο στον ήχο, στην εικόνα ή στο αρχείο. <em>Ζει και στο σώμα.</em> Αυτό που έχει στραγγιστεί από το σώμα είναι μερικές φορές πιο δυνατό από αυτό που έχει προστεθεί.</p>
+<ul class="threads">
+<li><strong>Ύπνος που λείπει από το πρόσωπο.</strong> Το σκούρο κάτω από το μάτι, ο ελαφρός τρόμος του βλεφάρου, η αργοπορία του βλέμματος. Η Αντουανέτ στο δεύτερο μισό του Καραϊβικού μέρους. Ο Ρότσεστερ μετά τη Σκηνή 64.</li>
+<li><strong>Ζεστασιά που λείπει από την Αντουανέτ στην Αγγλία.</strong> Όχι στυλαρισμένη-χλωμή. <em>Στραγγισμένη.</em> Το σώμα μιας γυναίκας της οποίας το κλίμα έχει αφαιρεθεί από αυτήν.</li>
+<li><strong>Υγρασία που λείπει από τα χείλη στη σοφίτα.</strong> Σκασμένα, ξεθωριασμένα, η ελαφρή φολίδα στη γωνία. Χείλη μπλε από το κρύο (Σκηνή 93). Το νερό του σώματος έχει αφαιρεθεί.</li>
+<li><strong>Εαυτότητα που λείπει όταν ο Ρότσεστερ τη φωνάζει Μπέρθα.</strong> Το πρόσωπο που δεν απευθύνεται πια. Τα φώτα που σβήνουν πίσω από τα μάτια για μια στιγμή. Ο τρόπος που κάθονται τα μαλλιά όταν η γυναίκα που τα φοράει έχει μετονομαστεί.</li>
+<li><strong>Χρώμα που λείπει από το πρόσωπο μετά το τραύμα.</strong> Η Αννέτ μετά το Κουλιμπρί. Η Αντουανέτ μετά τη Σκηνή 64. Ο Πιέρ καθ' όλη τη διάρκεια, αλλά ιδιαίτερα το μικρό εύθραυστο σώμα του σε οποιαδήποτε σκηνή.</li>
+<li><strong>Φωνή που λείπει από το στόμα όταν η ομιλία είναι αδύνατη.</strong> Το στόμα που ανοίγει ελαφρώς και κλείνει. Ο ξερός λαιμός. Ο τρόπος που σφίγγεται η κάτω γνάθος. Ο Ρότσεστερ στο σπίτι του Ντάνιελ. Η Αντουανέτ στη σοφίτα καθώς πλησιάζει ο Ρίτσαρντ Μέισον.</li>
+<li><strong>Ζωή που λείπει από την Αννέτ μετά το Κουλιμπρί.</strong> Μία από τις πιο εικαστικές περιπτώσεις του THE MISSING στην ταινία. Μια γυναίκα της οποίας η εσωτερικότητα έχει αφαιρεθεί στην ίδια φωτιά που πήρε τον γιο της και το σπίτι της. Τα μαλλιά, το πρόσωπο, τα μάτια κουβαλάνε όλα την απουσία.</li>
+</ul>
+<p style="margin-top:24px;">Αυτές οι δύο γραμματικές, αυτό που μένει και αυτό που λείπει, πρέπει να ταξιδεύουν μαζί στη σκέψη σου. Μερικές φορές η πιο δυνατή σημείωση HMUA είναι αυτό που έχει αθόρυβα αφαιρεθεί. Μερικές φορές είναι αυτό που έχει αθόρυβα αφεθεί πίσω. Όπως και να 'χει, <strong>το σώμα κρατάει τη βαθμολογία</strong>. Το δέρμα είναι αρχείο. Το δέρμα είναι και αφαίρεση. Και τα δύο είναι νοημοσύνη.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 05 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">05</span>
+<h2 class="section-title">Κωδικοποίηση / <em>Έξι Υλικές Προκλήσεις</em></h2>
+<span class="section-sub">Θεωρητικές ιδέες μεταφερμένες σε δέρμα και μαλλιά. Η μέθοδος, μετά τα παραδείγματα.</span>
+</div>
+<div class="section-body">
+<p>Μία από τις κεντρικές αρχές του πώς φτιάχνεται αυτή η ταινία είναι η <strong>κωδικοποίηση θεωρητικών ιδεών σε υλικές αποφάσεις</strong>. Δεν δηλώνουμε τα θέματά μας. Τα καταγράφουμε στα σώματα. Το κοινό πρέπει να νιώθει το επιχείρημα πριν το καταλάβει. Το HMUA, καθώς κάθεται πάνω στο ίδιο το δέρμα του ηθοποιού, είναι ο πιο άμεσος τόπος αυτής της δουλειάς.</p>
+<p>Αυτό που ακολουθεί είναι <strong>έξι επεξεργασμένες προκλήσεις</strong>. Καθεμία είναι ένα σημείο εκκίνησης. Είναι εδώ για να σου δείξουν πώς σκέφτομαι αυτή την πρακτική, ώστε να την επεκτείνεις, να την πιέσεις πιο πέρα, και να φέρεις πίσω τις δικές σου. Η μέθοδος έχει μεγαλύτερη σημασία από οποιοδήποτε μεμονωμένο παράδειγμα.</p>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Πρώτη / Η Φυλετική Ταξινομία του Δέρματος και το Πάντα-Λευκό Φόντο</p>
+<p>Η Αντουανέτ φοράει λευκό σε όλη την ταινία. <em>Πάντα.</em> Τα υλικά μετατοπίζονται, οι κοπές μετατοπίζονται, αλλά το χρώμα μένει. Κάθε λευκό που φοράει κάθεται σε μια διαφορετική θέση στη φυλετική ταξινομία των λευκών που η Όλα παρακολουθεί μέσα από το ύφασμα (βλ. την Πρόκληση Πρώτη της). <strong>Η δουλειά σου είναι να κάνεις το δέρμα της να συμμετέχει σε αυτή την ταξινομία.</strong> Τι κάνει το δέρμα της απέναντι στο τραγανό επιβεβλημένο λευκό της παράνυμφης έναντι του ηλιο-κιτρινισμένου Καραϊβικού λευκού έναντι του δανεικού από την Τία στιγματισμένου λευκού έναντι του φασματικού φωτιάς-τυλιγμένου λευκού στο τέλος. Το ίδιο δέρμα κάτω από πέντε διαφορετικά λευκά είναι πέντε διαφορετικά επιχειρήματα για το ποια της επιτρέπεται να είναι, ποια την κάνουν να είναι, και ποια επιλέγει να είναι. Το λευκό είναι το φόντο. <strong>Το δέρμα της είναι το επιχείρημα.</strong></p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> τόνος, υποτόνος, φινίρισμα, λάμψη, η ρόδινη απόχρωση ή η ζεστασιά ή η ωχρότητα που το λευκό του υφάσματος τραβάει μπροστά. <strong>Πνευματικό</strong> ο τρόπος που το σώμα κρατιέται μέσα σε μια επιβεβλημένη λευκότητα έναντι του τρόπου που κρατιέται μέσα σε μια επιλεγμένη λευκότητα. <strong>Προγονικό</strong> η μακρά ιστορία του "λευκού" ως κατηγορίας στην οποία επιτάχθηκαν σώματα να εκτελέσουν, και το μελλοντικό επίπεδο για το τι μπορεί να σημαίνει να διαλυθεί αυτή η κατηγορία σε φως στο τέλος.</p>
+</div>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Δεύτερη / Τα Μαλλιά ως Κληρονομιά</p>
+<p><strong>Τα μαλλιά είναι το πιο άμεσο προγονικό υλικό που κουβαλάει το σώμα.</strong> Τα μαλλιά της Αννέτ που πετάνε πίσω της στον άνεμο στη βεράντα στη Σκηνή 47 είναι η προοικονομία των μαλλιών της Αντουανέτ στις επάλξεις στη Σκηνή 103. Οι "δύο πλεξούδες, η μία μακρύτερη από την άλλη" της Αννέτ στο flashback της φυλάκισής της (Σκηνή 59) επαναλαμβάνονται από τις δύο πλεξούδες της Αντουανέτ στη σοφίτα (Σκηνή 94), η μία μακρύτερη από την άλλη. Τα μαλλιά της κόρης είναι ντυμένα από τη χειρονομία της μητέρας πριν θυμηθεί τη χειρονομία της μητέρας. <em>Τα μαλλιά κρατάνε την πατριαρχική γραμμή και τη μητριαρχική γραμμή ταυτόχρονα.</em> Η Κριστοφίν βουρτσίζει τα μαλλιά της Νεαρής Αντουανέτ στη Σκηνή 49 με ζωηρό θυμό και πολιτική γνώση. Η Αμελί τραβάει τα μαλλιά της Αντουανέτ δυνατά στη Σκηνή 28. Ο Ρότσεστερ τραβάει το λευκό σεντόνι πάνω από το πρόσωπο της Αντουανέτ στη Σκηνή 64. <strong>Τα μαλλιά είναι η επιφάνεια όπου η φροντίδα, η επιθετικότητα, η οικειότητα, η κατοχή και η κληρονομιά συναντιούνται πιο άμεσα.</strong> Παρακολούθησε τις χειρονομίες που κουβαλάνε τα μαλλιά, όχι μόνο τα σχήματα που παίρνουν.</p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> υφή, μήκος, βάρος, λάμψη, λάδι, νερό, ο τρόπος που τα μαλλιά παίρνουν τον άνεμο. <strong>Πνευματικό</strong> τα μαλλιά ως το μέρος του σώματος που πιο ορατά κρατάει την αφή. <strong>Προγονικό</strong> παραδόσεις πλεξίματος παλαιότερες από την αυτοκρατορία, το βούρτσισμα που έχουν κάνει μητέρες και γιαγιάδες για πάντα, και τα μελλοντικά μαλλιά που θα ζήσουν μετά από αυτή την ιστορία.</p>
+</div>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Τρίτη / Οι Φωτεινοί και οι Ιδρωμένοι</p>
+<p>Δύο γραμματικές δέρματος διατρέχουν αυτή την ταινία και διαφωνούν μεταξύ τους. <strong>Οι Φωτεινοί</strong>: δέρμα που απορροφά το φως και το επιστρέφει. Η Κριστοφίν, ο Μπατίστ, η Χίλντα, και κάπως η Αμελί. Η ζέστη ανήκει στον κόσμο τους. Μπορεί να ιδρώνουν, αλλά δεν τους ξεφτίζει ο ιδρώτας. Η ζέστη δεν τους νικάει. Τα σώματά τους <em>ανήκουν</em> στο κλίμα. <strong>Οι Ιδρωμένοι</strong>: δέρμα που προδίδεται από το κλίμα στο οποίο βρίσκεται. Ο Ρότσεστερ σε όλο το Καραϊβικό μέρος. Το Αγγλικό προσωπικό στο Θόρνφιλντ σε κοντινή απόσταση από τη βρωμιά στη σοφίτα. Το σώμα στο οποίο το περιβάλλον δουλεύει παρά τη θέλησή του. <em>Ιδρώτας ως ανήκειν έναντι ιδρώτας ως προδοσία.</em> Η ίδια υγρότητα δεν διαβάζεται το ίδιο. Χτίσε τις δύο γραμματικές συνειδητά. Η απορρόφηση φωτός είναι ερώτημα μακιγιάζ. Η λάμψη είναι ερώτημα μακιγιάζ. Το πού τελειώνει η μία και αρχίζει η άλλη είναι μία από τις πιο ακριβείς ρυθμίσεις που θα κάνεις.</p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> λάδι, ενυδάτωση, φινίρισμα, υποτόνος, το παιχνίδι του highlight σε διαφορετικούς τόνους δέρματος κάτω από διαφορετικά φώτα. <strong>Πνευματικό</strong> το σώμα που ανήκει εκεί που βρίσκεται έναντι του σώματος που δεν ανήκει. <strong>Προγονικό</strong> η μακρά κληρονομιά των σωμάτων που έμαθαν να ζουν με τον ήλιο, και η συντομότερη ιστορία των σωμάτων που έφτασαν ντυμένα για αλλού.</p>
+</div>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Τέταρτη / Το Σώμα Φορεμένο Μέσα Του έναντι του Σώματος Επιβεβλημένου Πάνω Του</p>
+<p>Υπάρχει βαθιά διαφορά ανάμεσα σε <strong>ένα σώμα που έχει φορεθεί μέσα στο δέρμα του</strong>, ένα σώμα που έχει ζήσει τον εαυτό του για χρόνια, που έχει μάθει τον καιρό του, που κρατάει την περιποίησή του ως δεύτερη φύση, και σε <strong>ένα σώμα που έχει επιβληθεί από μια εξωτερική διάταξη</strong>, ένα σώμα που συγκρατείται σε ένα σχήμα που δεν έχει επιλέξει. Το σώμα της Κριστοφίν είναι φορεμένο μέσα του. Το σώμα του Ρότσεστερ μέσα στα Αγγλικά του στρώματα κατά την άφιξη είναι επιβεβλημένο. Το σώμα της Αντουανέτ μέσα στο φόρεμα παράνυμφης είναι επιβεβλημένο, το σώμα της μέσα στο μαντήλι κεφαλιού που δένει η ίδια στη Σκηνή 82 είναι φορεμένο μέσα της. <em>Παρακολούθησε σε ποια κατάσταση βρίσκεται κάθε χαρακτήρας σε κάθε σημείο.</em> Η μετατόπιση από τη μία στην άλλη είναι μερικές φορές ολόκληρο το τόξο.</p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> η ελαφρά φθορά της αυτογνωσίας, η στιλπνότητα του να κρατιέσαι από εξωτερική εντολή. <strong>Πνευματικό</strong> η σχέση του σώματος με την ίδια του την επιφάνεια ως συμφωνία ή ως επιβολή. <strong>Προγονικό</strong> παραδόσεις περιποίησης κληρονομημένες και αυτο-συγγραμμένες έναντι παραδόσεων περιποίησης που εκδίδονται από έξω.</p>
+</div>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Πέμπτη / Το Αχρονολογικό Σώμα — Ομορφιά Εποχής και Μαλλιά Σπρωγμένα</p>
+<p>Η ακρίβεια εποχής μπορεί να είναι παγίδα. Δεν φτιάχνουμε μια αναπαράσταση της δεκαετίας του 1830/40. <strong>Φτιάχνουμε μια ταινία μέσα σε αυτή την εποχή που γνωρίζει όλα όσα έχουν συμβεί από τότε.</strong> Η αχρονολογική λογική που διατρέχει το ύφασμα, τον ήχο και τον διάλογο διατρέχει και το σώμα. Χρησιμοποίησε περιποίηση εποχής όπου βαθαίνει την αλήθεια και απομακρύνσου από αυτήν όπου θα ισοπέδωνε την αλήθεια. <em>Τα μαλλιά είναι ένας από τους πιο καθαρούς τόπους αυτού.</em> Οι παραδόσεις πλεξίματος της Χίλντα και της Αμελί είναι παλαιότερες από το 1840 και ακόμα ζωντανές το 2026. Τίμησέ τες ως συνεχιζόμενες παραδόσεις, όχι ως κοστούμι εποχής. Το μαντήλι κεφαλιού <em>tête calendée</em> της Κριστοφίν είναι Γαλλο-Καραϊβική παράδοση αιώνων και έχει εξασκηθεί συνεχώς. Τα μαλλιά της Αννέτ και της Αντουανέτ κάθονται μέσα στο Ευρωπαϊκό λεξιλόγιο της δεκαετίας του 1830/40 αλλά δεν πρέπει να αισθάνονται ταριχευμένα από αυτό. <strong>Η ομορφιά εποχής σπρωγμένη είναι η ομορφιά εποχής γενόμενη αληθινή.</strong> Χρησιμοποίησε σύγχρονη τεχνική για να προσγειώσεις την αλήθεια εποχής. Αφαίρεσε αντί να προσθέσεις. Στηρίξου σε ό,τι είναι παλαιότερο από την εποχή (οι Αφρικανικές και Καραϊβικές γραμμές πλεξίματος, η χρυσοτεχνία Akan από όπου προέρχονται τα σκουλαρίκια) και σε ό,τι μιλάει τώρα (το σώμα μιας ηθοποιού του 21ου αιώνα που κατοικεί την εσωτερικότητα μιας γυναίκας της δεκαετίας του 1830).</p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> καλλυντικά και περιποίηση με γνώση εποχής, αχρονολογικές παραδόσεις μαλλιών, σύγχρονη τεχνική αναπτυγμένη με φειδώ. <strong>Πνευματικό</strong> το σώμα που είναι μέσα στον χρόνο του και έξω από αυτόν ταυτόχρονα. <strong>Προγονικό</strong> οι βαθιές παραδόσεις που προηγούνται της εποχής και η σύγχρονη νοημοσύνη που έπεται.</p>
+</div>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Πρόκληση Έκτη / Το Σώμα ως Σημαδεμένη Επιφάνεια — Ουλές, Ετικέτες, Υπολείμματα</p>
+<p>Το σώμα σε αυτή την ταινία είναι <strong>μια σημαδεμένη επιφάνεια</strong>. Η Ενότητα 04 το προχωράει παραπέρα ως πειθαρχία, εδώ κάθεται ως πρόκληση καθαυτή. <em>Αυτό που το σώμα έχει κουβαλήσει φαίνεται στο σώμα.</em> Ουλές (οι κηλοειδείς ουλές του Μπατίστ ως μαρτυρία παλαιότερων φρικαλεοτήτων, οι αχνές παλαιότερες επουλωμένες γραμμές της Αντουανέτ, τα εγκαύματα της Αννέτ από το Κουλιμπρί). Ετικέτες (τα χρωματικά και ταξικά σημάδια που έχουν πιεστεί πάνω σε ένα σώμα και που το σώμα συνεχίζει να φοράει, οι φακίδες του κόκκινου-δέρματος Ντάνιελ ως κατηγορία που η κοινωνία του διαβάζει πάνω του, η Κρεολική θέση της Αντουανέτ ως κάτι που το δέρμα της αναγκάζεται να εκτελέσει). Υπολείμματα (το χώμα κάτω από το νύχι, το αλάτι στον κρόταφο, η μάσκα χώματος, η ερυθρότητα όπου καθόταν ένα μαντήλι, το βραχιόλι του σχοινιού σε έναν καρπό). <strong>Το σώμα κουβαλάει την ημέρα, τη χρονιά και την κληρονομιά.</strong> Κράτα το αυτό ελαφρά εδώ ως πρόκληση, η βαθύτερη εργαζόμενη λίστα ζει στην Ενότητα 04 και η δουλειά αυτοτραυματισμού ζει στην Ενότητα 10. Το νόημα της πρόκλησης είναι ότι <em>το σώμα δεν είναι λευκό μεταξύ σκηνών</em>. Έχει υπάρξει κάπου. Έχει αγγιχτεί. Έχει ταξινομηθεί. Έχει πληγωθεί και έχει επουλωθεί. Τα σημάδια είναι γλώσσα. Διάβασέ τα ως γλώσσα και αντιμετώπισέ τα ανάλογα.</p>
+<div class="registers-mini">
+<p><strong>Υλικό</strong> ιστός ουλής, χρωστική, υπόλειμμα, φακίδες, κηλοειδές, ξεθωριασμένο σημάδι, έγκαυμα, κάλος. <strong>Πνευματικό</strong> το σώμα που έχει κουβαλήσει κάτι και αρνείται να το ξεχάσει, το σώμα ως σελίδα όπου ο κόσμος έχει συνεχίσει να γράφει. <strong>Προγονικό</strong> σημάδια που ταξιδεύουν διασχίζοντας γενιές, ουλές που δείχνουν ιστορίες μεγαλύτερες από το άτομο, ταξινομήσεις που ξεκίνησαν πριν γεννηθεί ο χαρακτήρας και θα τελειώσουν μετά.</p>
+</div>
+</div>
+
+<p style="margin-top:32px;">Αυτά είναι έξι σημεία εκκίνησης. Χτίσε τα δικά σου. Η μέθοδος είναι το νόημα. Η κωδικοποίηση θεωρίας σε σώμα είναι μία από τις κεντρικές αρχές του πώς φτιάχνεται αυτή η ταινία, και θα βρεις κωδικοποιήσεις που δεν έχω δει ακόμη.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 06 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">06</span>
+<h2 class="section-title">Αντουανέτ / <em>Δέρμα, Μαλλιά, Επιδερμίδα — Ένα Νήμα</em></h2>
+<span class="section-sub">Παρακολουθούμενη ομορφιά, περιβαλλοντική αρμονία, πληγωμένο παιδί, ερωτικό κατώφλι, παρανοημένη "τρέλα", απογυμνωμένη-κρύα-εγκλεισμένη, ελευθερωμένη μέσα στη φωτιά</span>
+</div>
+<div class="section-body">
+<p>Το τόξο που κρατάει το σώμα της Αντουανέτ είναι <strong>παρακολουθούμενη ομορφιά → περιβαλλοντική αρμονία → πληγωμένο παιδί / αρχείο σώματος → ερωτικό κατώφλι → παρανοημένη "τρέλα" → απογυμνωμένη, κρύα, εγκλεισμένη → ελευθερωμένη μέσα στη φωτιά</strong>. Κρατημένος μέσα σε αυτό το τόξο, ως η θεμελιώδης χρωματική αρχή της επιφάνειάς της, είναι ο κανόνας ότι το δέρμα της βρίσκεται σε <strong>φυσική αρμονία</strong> με τον κόσμο μέσα στον οποίο μεγάλωσε. Λίγα προβλήματα δέρματος. Καμία έξαρση. Το σώμα σε ρυθμό με το τοπίο, όχι σε σύγκρουση μαζί του. Μέχρι την Αγγλία.</p>
+
+<p style="margin-top:18px;"><strong>Το τόξο επιδερμίδας — γεγονός προγραμματισμού γυρισμάτων.</strong> Γυρίζουμε το <strong>Αγγλικό τέλος πρώτα</strong>, ενώ είμαστε φυσικά στην Αγγλία, και γυρίζουμε το <strong>Καραϊβικό μέρος μετά</strong>, στα Μπαρμπάντος. Αυτό σημαίνει ότι η ηθοποιός μας θα είναι μαζί μας στην Αγγλία στην αρχή, πιο χλωμή και πιο κρύα στο σώμα, και στα Μπαρμπάντος αργότερα, πιο ζεστή και πιο ηλιοκαμένη. <em>Η φυσική μετατόπιση χαρτογραφείται σχεδόν ακριβώς πάνω στο αφηγηματικό τόξο.</em> Η δουλειά μας είναι να την παρακολουθήσουμε και να την χαρτογραφήσουμε σκόπιμα. Φτιάξε έναν χάρτη συνέχειας της επιδερμίδας της σε όλο το σενάριο (κάθε σκηνή, με σημειώσεις HMUA για το τι θα προσθέσουμε ή θα αφαιρέσουμε από τη φυσική της κατάσταση για να προσγειώσουμε κάθε σκηνή στο σωστό σημείο του τόξου). <strong>Εξίσου, αυτό πρέπει να γίνεται για κάθε χαρακτήρα του οποίου το ταξίδι διασχίζει τη γεωγραφία.</strong> Ο Ρότσεστερ, η Κριστοφίν, ο Μπατίστ, η Αμελί, η Χίλντα, ο Ντάνιελ, όλοι έχουν έναν ελαφρώς διαφορετικό χάρτη, και κάθε χάρτης έχει σημασία.</p>
+
+<p style="margin-top:18px;">Η παρακάτω παρτιτούρα κρατάει τα κύρια HMUA σημεία με τη σειρά του σεναρίου. Η πλήρης λίστα φορτισμένων στιγμών του σεναρίου είναι μεγαλύτερη, αυτό είναι το νήμα για τον πρωταγωνιστικό ρόλο.</p>
+
+<div class="score">
+<div class="score-row"><div class="scene">Σκηνή 4</div><div class="beat">Άμαξα προς το σπίτι του μήνα του μέλιτος. <strong>Παρακολουθούμενη ομορφιά.</strong> Καπέλο, λευκό φόρεμα που πέφτει από τον ώμο, συνειδητοποιημένη ότι την κοιτάει ο Ρότσεστερ. Δέρμα να λάμπει, μαλλιά απαλά κρατημένα αλλά ήδη ανταποκρινόμενα στον αέρα γύρω της. Χείλη με δικό τους χρώμα, όχι μακιγιαρισμένα. <em>Η εικόνα "αντικείμενο", αλλά ήδη αθόρυβα λέει μια άλλη ιστορία μέσα από τον ώμο.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 6</div><div class="beat">Ορεινό χωριό. <strong>Υγρά μαλλιά, βροχή στο δέρμα.</strong> Έχει μπει μέσα σε μία από τις καλύβες μιλώντας πατουά. Η βροχή ήταν πάνω της. Το λευκό της φόρεμα σέρνεται στην καφέ λάσπη. Το μαντήλι είναι από τον λαιμό του Ρότσεστερ, στον καρπό της. <em>Μαλλιά μούσκεμα. Δέρμα ζωντανό. Ομορφιά που γίνεται περιβαλλοντική.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνές 13–19</div><div class="beat">Πισίνα Γκρανμπουά, σεξ, η κρυμμένη πισίνα. <strong>Ερωτικό κατώφλι.</strong> Λάσπη, υγρό δέρμα, αναμαλλιάσματα, ιδρώτας από το παιχνίδι και από το σεξ. Μαλλιά λυτά. Σκηνή 18: <em>η Αντουανέτ γλείφει τον ιδρώτα από τον Ρότσεστερ "σαν σταγόνες νερού από ένα φύλλο."</em> Ο ιδρώτας γίνεται νερό γίνεται ερωτισμός γίνεται περιβάλλον. Το δέρμα σε πλήρη συζήτηση με τον τόπο.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 28</div><div class="beat">Η Αμελί φτιάχνει τα μαλλιά της Αντουανέτ. <strong>Μεγάλη στιγμή μαλλιών-ως-εξουσίας.</strong> Η Αμελί τραβάει δυνατά. Τα μαλλιά της Αντουανέτ είναι μισοτελειωμένα, ανασαίνει βαριά, η ψυχραιμία της ταραγμένη. Φροντίδα, επιθετικότητα, ταπείνωση, οικειότητα, κοινωνική ένταση, όλα συμβαίνουν μέσα από τα μαλλιά. <em>Αυτό είναι μαλλιά ως πολιτική πάνω σε ένα σώμα.</em> Το μισοτελειωμένο πρέπει να διαβάζεται με ακρίβεια. Όχι στυλιζαρισμένο. Πιασμένο στη μέση της πράξης.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 34</div><div class="beat">Πριν το φίλτρο. <strong>Η Αντουανέτ μέσα στο πουκάμισο του Ρότσεστερ, που το τραβάει πάνω από το κεφάλι της.</strong> Το πουκάμισο κρύβει το πρόσωπό της, χέρια σηκωμένα, καρποί δεμένοι από τα μανίκια. Παρακολούθησε το πρόσωπο που κρύβεται, τα μαλλιά, το εκτεθειμένο σώμα, την ευαλωτότητα, τον ερωτικό κίνδυνο και την εικονογραφία σχεδόν ζουρλομανδύα. <em>Το πρόσωπο κρυμμένο από τα ρούχα του εραστή, μια αθόρυβη προοικονομία του σεντονιού που θα τραβηχτεί πάνω από το πρόσωπό της αργότερα στη Σκηνή 64.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 44 (παιδική ηλικία)</div><div class="beat">Κήπος. Η βλάστηση γρατζουνάει και κόβει τα πόδια της. Σέρνει την παλάμη της κατά μήκος ενός κοφτερού φύλλου και κοιτάζει κάτω στο αίμα με ικανοποίηση. <strong>Πρώιμη στιγμή σήμανσης σώματος.</strong> Κοψίματα, γρατζουνιές, αίμα, μυστική αυτογνωσία. Το κόψιμο στην παλάμη είναι αυτό που η Κριστοφίν θεραπεύει στη Σκηνή 45, παρακολούθησέ το ως κομμάτι δέρματος που πάει από σπασμένο σε επουλωμένο σε (αχνά, πολύ αργότερα) αχνή ουλή.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 45 (παιδική ηλικία)</div><div class="beat">Η Κριστοφίν τρίβει βάμμα στο κόψιμο της Νεαρής Αντουανέτ και το κόψιμο <strong>εξαφανίζεται</strong>. <em>Μία από τις πιο καθαρές πνευματικές στιγμές HMUA στην ταινία.</em> Δέρμα ως τόπος φροντίδας, παρακείμενης σε Obeah θεραπείας, προστασίας, αφής, εξαφάνισης. Η μεταμόρφωση είναι μικρή αλλά απόλυτη. Σχεδίασε πώς γίνεται το κόψιμο και πώς αφαιρείται σε ένα κάδρο ή μια μικρή ακολουθία, συντόνισε με VFX αν χρειαστεί, αλλά η πρακτική εκδοχή μπορεί να είναι η πιο αληθινή.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 47 (παιδική ηλικία)</div><div class="beat"><strong>Η Νεαρή Αντουανέτ μέσα στο λεκιασμένο σκισμένο φόρεμα της Τία.</strong> Μαλλιά μούσκεμα, πόδια καφέ από λάσπη, πρόσωπο ταραγμένο. Το λεκιασμένο φόρεμα της Τία κουβαλάει πάνω στο σώμα της το χρώμα μιας ζωής ενός άλλου παιδιού. Τα υγρά μαλλιά, τα λασπωμένα πόδια, το ταραγμένο πρόσωπο σχηματίζουν μια ενιαία εικόνα αμφισβητούμενης ταυτότητας. Δέρμα ζεστό και ζωντανό, αυτό είναι το παιδί ακόμα σε αρμονία με το κλίμα πριν από όλα όσα έρχονται.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 49 (παιδική ηλικία)</div><div class="beat">Η Κριστοφίν βουρτσίζει τα μαλλιά της Νεαρής Αντουανέτ, ζωηρά και θυμωμένα. <strong>Βούρτσισμα μαλλιών ως αγάπη, απογοήτευση, προειδοποίηση, πόνος και πολιτική γνώση.</strong> Η Αντουανέτ προετοιμάζεται για το τράβηγμα. Το βούρτσισμα μιλάει. Τα μαλλιά είναι η επιφάνεια πάνω στην οποία δίνεται η πολιτική μόρφωση. <em>Τα βουρτσισμένα μαλλιά στο τέλος της σκηνής πρέπει να φαίνονται και φροντισμένα και ελαφρώς τιμωρητικά.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 50 (παιδική ηλικία)</div><div class="beat"><strong>Η Νεαρή Αντουανέτ πιέζει τα νύχια της μέσα στον πήχη της.</strong> Μια μικρή αλλά σημαντική στιγμή αυτο-σήμανσης. Όχι βαρύχερη, αλλά αξίζει να κρατηθεί ως μέρος της σωματικής γλώσσας της αγωνίας της Αντουανέτ, και το πρώιμο σπόρι των σημαδιών στα πόδια που θα αποκαλύψει η Κριστοφίν στη Σκηνή 79. <em>Ελαφρά.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 55 (παιδική ηλικία)</div><div class="beat"><strong>Η ομοιοκαταληξία Αννέτ και Κόρης του Μυλωνά.</strong> Τα "μακριά σκούρα μαλλιά, μεγάλα κρίκοι σκουλαρίκια" της Αννέτ κάθονται απέναντι από τον πίνακα της Κόρης του Μυλωνά: ανοιχτά καστανά μαλλιά, μπλε μάτια, φόρεμα που πέφτει από τον ώμο. Η Νεαρή Αντουανέτ στρίβει μια τούφα από τα δικά της μαλλιά και κατεβάζει τον ώμο της. Μιμείται τη ζωγραφισμένη κοπέλα. <em>Μαλλιά / ταυτότητα / μίμηση.</em> Βλ. επίσης Σκηνή 90, όπου ο πίνακας γίνεται η Τζέιν Έιρ στη ζωή. Η Κόρη του Μυλωνά είναι πίνακας (δούλεψε σε συντονισμό με το brief του πίνακα, που μάλλον το έχουμε ήδη), και τα μαλλιά, η παλέτα και η συγκράτηση της Τζέιν Έιρ πρέπει να ευθυγραμμίζονται με αυτόν τον πίνακα.</div></div>
+<div class="score-row"><div class="scene">Σκηνές 56–58 (φωτιά στο Κουλιμπρί)</div><div class="beat">Μία από τις μεγαλύτερες HMUA ακολουθίες στην ταινία. <strong>Τα μαλλιά και τα χέρια της Αννέτ καμένα.</strong> Η Αννέτ αργότερα γονατιστή στη λάσπη με το λευκό νυχτικό της, "τα μαλλιά της άγρια," να κλαίει και να ουρλιάζει και να μουρμουρίζει. <strong>Το αίμα της Νεαρής Αντουανέτ που τρέχει στο πρόσωπό της μετά την πέτρα της Τία</strong> στη στιγμή του βράχου-αίμα. Η Τία απέναντί της να κλαίει, το ίδιο της το χέρι στα δάκρυά της. Τα δύο κορίτσια καθρέφτης, και τα δύο αγγίζουν τα ίδια τους τα πρόσωπα (αίμα και δάκρυα). <em>Αυτή είναι η θεμελιώδης εικόνα καθρεφτισμένων σωμάτων της ταινίας.</em> Κράτα τα δύο κορίτσια σε χρωματικό και σωματικό διάλογο: το αίμα της Αντουανέτ, τα δάκρυα της Τία, και τα δύο υγρά, και τα δύο να τρέχουν στα πρόσωπα, και τα δύο κρατημένα με το χέρι. Κράτα και τα δύο πρόσωπα με ίση φροντίδα. Ο ήχος ρουφιέται από τη σκηνή, τα σώματα μιλάνε.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 70</div><div class="beat">Ο καβγάς Ρότσεστερ / Αντουανέτ. Μία από τις μεγαλύτερες στιγμές σωματικής αλήθειας. <strong>Από τη δική του POV:</strong> τα μαλλιά της στο πρόσωπό της, δόντια που γυμνώνονται, ιδρώτας να στάζει, σημάδια από δαγκώματα στον βραχίονα του Ρότσεστερ, αίμα, ζεστές κοκκινισμένες παλάμες. <strong>Μετά η δική της POV διορθώνει την εικόνα:</strong> τα μαλλιά της δεν είναι στο πρόσωπό της, τα δόντια δεν γυμνώνονται, υπερασπίζεται τον εαυτό της. <em>Η POV αλλάζει το σώμα.</em> Σχεδίασε δύο περάσματα της ίδιας σκηνής. <strong>Κρατημένο μέσα σε αυτό είναι επίσης η αντίληψη του Ρότσεστερ για τα "πιο φαρδιά χαρακτηριστικά" της Αντουανέτ</strong>, πρόσωπο που σκουραίνει, χείλη πιο γεμάτα, μύτη πιο φαρδιά. Η επικοινωνία αυτού είναι λεπτή. Το πρόσωπο της ηθοποιού δεν αλλάζει. <em>Το μάτι του θεατή αναγκάζεται να την αντιληφθεί διαφορετικά επειδή ο Ρότσεστερ την αντιλαμβάνεται.</em> Το ένστικτό μου είναι ότι η μετατόπιση κουβαλιέται κυρίως από τον φωτισμό και το κάδρο, με το HMUA να συνεισφέρει μια πολύ διακριτική ζεστή σκιά στον κρόταφο και μια ελαφριά ματ απόχρωση στη γραμμή των χειλιών. <strong>Δοκίμασε το διεξοδικά. Πρέπει να είμαστε ακριβείς και πρέπει να είμαστε ευγενικοί.</strong></div></div>
+<div class="score-row"><div class="scene">Σκηνή 71</div><div class="beat">Η Κριστοφίν κρατάει την Αντουανέτ μετά τον καβγά. Την κουνάει, της τραγουδάει. Η Αντουανέτ θάβεται μέσα στον ήχο και τη μυρωδιά της Κριστοφίν. <em>Λιγότερο μακιγιάζ, περισσότερο αισθητηριακό σώμα-κόσμος.</em> Μυρωδιά, δάκρυα, ιδρώτας, παρηγοριά, επαφή δέρματος. Το μετά-καβγά HMUA κρατάει: ένα πρόσωπο που μόλις ειδώθηκε λανθασμένα, τώρα κρατημένο σωστά. Αχνή ερυθρότητα που ξεθωριάζει. Βλεφαρίδες υγρές.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 79</div><div class="beat">Η Κριστοφίν σηκώνει απότομα τη φούστα της Αντουανέτ. <strong>Μακριές λευκές φρέσκες γραμμές τρέχουν κατά μήκος του μηρού της.</strong> Τα σημάδια. Αντιμετώπισέ τα ελαφρά και με ακρίβεια (βλ. Ενότητα 10). Μια ιδιωτική πληγή, ένα αρχείο σώματος. Η Κριστοφίν είναι η μόνη που της επιτρέπεται να τα δει στην ταινία. Τα δείχνουμε μία φορά. Η αξιοπρέπεια του δείγματος είναι όλο το νόημα.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 82</div><div class="beat">Υπνοδωμάτιο. <strong>Η Αντουανέτ δένει ένα απλό μαντήλι γύρω από τα μαλλιά της. Ήρεμη, ακριβής. Σαν να προετοιμάζεται για κάτι.</strong> Η πρώτη επιλογή μαλλιών που υπογράφει η ίδια πλήρως. Μαλλιά κρατημένα από το δικό της χέρι. Η απλότητα είναι η αυτοκατοχή. Σώμα φορεμένο μέσα του.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 89</div><div class="beat">Άμαξα της επιστροφής στην Αγγλία. <strong>Το τόξο επιδερμίδας μετατοπίζεται.</strong> Φεύγει από την Καραϊβική με την οποία ήταν σε φυσική αρμονία. Το δέρμα αρχίζει να χάνει την περιβαλλοντική του εφαρμογή ακόμα και πριν αλλάξει το κλίμα γύρω της. Μαλλιά πιο απλά από ό,τι στο Γκρανμπουά, μαζεμένα για το ταξίδι. <em>Το σώμα μιας γυναίκας που μεταφέρεται από τη μία χώρα στην άλλη.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 90</div><div class="beat">Άφιξη στο Θόρνφιλντ. Η πόρτα χτυπάει στο πρόσωπό της. <strong>Ξεκίνα τη λογική της Αγγλίας στο σώμα της εδώ.</strong> Δέρμα πιο κρύο, λιγότερη λάμψη, η αρχή της θεσμικής συγκράτησης. Τα μαλλιά κρατημένα κάτω από ένα απλό ταξιδιωτικό σκουφί ή πιασμένα ψηλά, η ελευθερία των Καραϊβικών μαλλιών έχει ήδη φύγει.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 93</div><div class="beat">Σοφίτα. <strong>Λευκή από το κρύο, χείλη μπλε. Καραϊβικό σώμα μέσα στην Αγγλική κρύα.</strong> Το σάλι τοποθετείται γύρω της, αμέσως τινάζεται. <em>Μεγάλη περιβαλλοντική μετατόπιση HMUA.</em> Η ωχρότητα εδώ δεν είναι στυλαρισμένη-χλωμή. Είναι στραγγισμένη. THE MISSING στο πρόσωπό της: ζεστασιά, υγρασία, λάμψη.</div></div>
+<div class="score-row"><div class="scene">Σκηνές 94–95</div><div class="beat">Σοφίτα. <strong>Μαλλιά δεμένα σε δύο πλεξούδες, η μία μακρύτερη από την άλλη</strong> (η ομοιοκαταληξία με την Αννέτ από τη φυλάκισή της στη Σκηνή 59). Χλωμή, εμφανώς αδύνατη, τη ταΐζουν με τη βία. Το κουτάλι ανάμεσα στα χείλη της. Καφέ ζωμός πιτσιλισμένος στη λευκή ποδιά της Γκρέις. <em>Σκληρά, μη ρομαντικά, σωματικά, θεσμικά.</em> Οι πλεξούδες είναι μια δήλωση μαλλιών που κλείνει τον μητρικό-θυγατρικό κύκλο. Χείλη ξερά, μάτια άδεια, δέρμα σαν χαρτί.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 96</div><div class="beat">Σκηνή τριψίματος περιττωμάτων. <strong>Η Αντουανέτ κρατάει την αξιοπρέπεια</strong> ενώ οι υπηρέτριες αηδιάζουν και τρίβουν. <em>Απόφυγε να κάνεις αυτό μια εικόνα "βρώμας τρελής".</em> Η αντίθεση είναι η σωματική εξευτελιστικότητα γύρω της έναντι μιας εσωτερικής αξιοπρέπειας που παραμένει ακέραιη στο πρόσωπό της. Μαλλιά ακόμα στις πλεξούδες, μάτια καρφωμένα στο ψηλό παράθυρο, δέρμα να διατηρεί την αθόρυβη άρνησή του.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 97</div><div class="beat">Επίσκεψη Ρίτσαρντ Μέισον. <strong>Επώδυνα αδύνατη και εύθραυστη.</strong> Δέρμα λεπτό σαν χαρτί, χείλη ελαφρώς ανοιχτά με την αναπνοή, μαλλιά πεσμένα. Μετά βρίσκει εσωτερική δύναμη και επιτίθεται στον Ρίτσαρντ, και μέχρι να την τραβήξει η Γκρέις, υπάρχει αίμα. <em>Ευθραυστότητα σε δύναμη μέσα σε μία σκηνή.</em> Το αίμα εδώ ζει στο πρόσωπό της, στο πρόσωπό του και στο τραπέζι.</div></div>
+<div class="score-row"><div class="scene">Σκηνές 99–103</div><div class="beat"><strong>Τελική σοφίτα / σχοινί / νυχτικό / φωτιά.</strong> Λευκό νυχτικό, χέρια δεμένα με σχοινί. Περπατάει την περίμετρο. Καίει το σχοινί πάνω από το κερί. Οι καρποί κουβαλάνε σημάδια σχοινιού μετά, παρακολούθησε αυτά ως υπόλειμμα (Ενότητα 04). Περπατάει μέσα από το φως του κεριού στον διάδρομο, στην τραπεζαρία, στις σκάλες. <strong>Το πορφυρό φως την τυλίγει.</strong> Το πρόσωπο τρεμοπαίζει ανάμεσα σε κόκκινο και πορτοκαλί. Το κρύο μπλε της σοφίτας αντικαθίσταται από την ερυθρότητα της φωτιάς. <em>Το δέρμα της παίρνει το χρώμα της φωτιάς.</em> Τα χείλη επιτέλους ξαναχρωματίζονται από το χρωματικό φως. Το στραγγισμένο σώμα γεμίζει με φως.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 103</div><div class="beat">Επάλξεις. <strong>Μαλλιά να πετάνε πίσω της στον άνεμο.</strong> Lady Liberty. Το σώμα γίνεται ουρανός. Πρόσωπο φωτισμένο από τη φωτιά και το βαθύ πορτοκαλί φεγγάρι. <em>Αυτή είναι η τελική HMUA ηρωική εικόνα, όχι τρέλα, όχι θάνατος, αλλά απελευθέρωση.</em> Τα μαλλιά που πετάνε είναι η κληρονομιά των μαλλιών της Αννέτ που πετάγονταν πίσω της στη βεράντα στην παιδική ηλικία (Σκηνή 47). Η μητρική γραμμή κλείνει. <strong>Η πτήση είναι μητέρα και κόρη ταυτόχρονα.</strong> Πηδάει. Πετάει σπίτι.</div></div>
+</div>
+
+<p style="margin-top:24px;">Το τόξο είναι ντυμένη-μέσα, μετά ντυμένη-από, μετά επιλεγμένη, μετά απογυμνωμένη, μετά φως. Το δέρμα κινείται από λάμψη σε αρμονία σε πληγή σε κατώφλι σε διπλωμένο βλέμμα σε στράγγισμα σε φως φωτιάς σε πτήση. <em>Το σώμα κρατάει τη βαθμολογία.</em></p>
+
+<div class="zomb-note">
+<p class="box-label">Μια Σύντομη Σημείωση για τη Ζομποποίηση</p>
+<p>Ένα πλαίσιο που αναπτύσσω για αυτή την ταινία, το οποίο θα μοιραστώ σε πιο πλήρη μορφή μέσα από ένα επερχόμενο έγγραφο <strong>TRIBUTARIES</strong>, είναι η έννοια της <strong>ζομποποίησης</strong>: η αποικιακή διαδικασία με την οποία τα σώματα αδειάζουν από εαυτό και γεμίζουν ξανά με τις εντολές μιας άλλης τάξης. Το σώμα της Αντουανέτ είναι ένα επίπεδο αυτής, το σώμα του Ρότσεστερ είναι άλλο (βλ. Ενότητα 07). Για την Αντουανέτ, η ζομποποίηση είναι αυτό που της <em>γίνεται</em>, η μετονομασία σε Μπέρθα, η εγκλεισμοποίηση, η στράγγιση κλίματος, λάμψης και αυτο-αναγνώρισης. <em>Ο ρόλος του HMUA είναι να κάνει αυτό το άδειασμα ορατό χωρίς να την ισοπεδώσει σε μια εικόνα θύματος.</em> Η αξιοπρέπεια που κρατάει στη Σκηνή 96 είναι το κέντρο της αντίστασης. Το σώμα αδειάζει και το σώμα αρνείται να είναι άδειο. Και τα δύο συμβαίνουν στην ίδια επιφάνεια ταυτόχρονα.</p>
+</div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 07 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">07</span>
+<h2 class="section-title">Ρότσεστερ / <em>Ζέστη, Ιδρώτας, Νευρωτικός Μηχανισμός, Πυρετός, Μάσκα, Κορσές</em></h2>
+<span class="section-sub">Πυρετικός Άγγλος, βραχέως μαλακωμένος, προδομένος από τη ζέστη, μασκαρεμένος με χώμα, κορσετωμένος-καταρρευσμένος, επιστρέφει στην Αγγλική σκληρότητα</span>
+</div>
+<div class="section-body">
+<p>Το HMUA τόξο του Ρότσεστερ είναι <strong>η παρτιτούρα ενός Άγγλου που ξεντύνεται από μια χώρα, που αρνείται να το παραδεχτεί, που καταρρέει διασχίζοντας το ίδιο του το δέρμα, και που ξανασυναρμολογείται σε πιο κρύα Αγγλική σκληρότητα στο τέλος</strong>. Όπου το σώμα της Αντουανέτ είναι σε αρμονία με το κλίμα της, το σώμα του Ρότσεστερ είναι σε διαφωνία με το δικό του. <em>Ιδρώτας ως προδοσία, όχι ως ανήκειν.</em></p>
+
+<p style="margin-top:18px;">Μια εργαζόμενη βασική γραμμή για αυτόν μέσα στο Καραϊβικό μέρος: <strong>κοκκινισμένος από τη ζέστη, αχνά πυρετικός, με επαναλαμβανόμενες κρίσεις οξύ πυρετού</strong>. Η Σκηνή 3 τον εδραιώνει ξυπνώντας από ένα βίαιο πυρετικό όνειρο, πρόσωπο και μαλλιά καλυμμένα με ιδρώτα. <em>Κράτα αυτό ως τη βασική του κατάσταση</em>, όχι συνεχή πυρετό, αλλά ένα σώμα που ποτέ δεν καθίζει εντελώς. Ελαφρά ρόδινη απόχρωση στα ζυγωματικά, αχνή υγρασία στη γραμμή των μαλλιών, μάτια λίγο πολύ φωτεινά. Ακόμα κι όταν φαίνεται σύνθετος, υπάρχει ένα σώμα από κάτω που το δουλεύει η χώρα.</p>
+
+<p style="margin-top:18px;">Ένας συγκεκριμένος νευρωτικός μηχανισμός να παρακολουθήσεις: <strong>ο Ρότσεστερ τσιμπάει το δεξί του αντίχειρα με τον δείκτη του</strong>, αυξανόμενος σε σιωπηλή αναστάτωση. Ανατομικά αυτή είναι η <em>πλάγια πτύχωση του νυχιού</em>, το μαλακό δέρμα δίπλα στο νύχι. Η συνήθεια, όταν είναι ψυχαναγκαστική, ονομάζεται <em>δερματοφαγία</em>. Μπορούμε να δανειστούμε ελαφρά από το επίπεδο του <strong>Black Swan</strong>, της αγωνίας που αναδύεται μέσα από το δέρμα στα άκρα, την ελαφρά ερυθρότητα, την μισοδαγκωμένη επωνυχίδα, το μικρό μόνιμο σημείο ερεθισμού που δεν επουλώνεται. <em>Ελαφρά.</em> Όχι γκροτέσκο. Το τσίμπημα του αντίχειρα είναι ένας αθόρυβος σωματικός ρυθμός που βλέπουμε σε close-up, όχι ένα στοιχείο τρόμου. Η αγωνία του Ρότσεστερ ζει στα όρια του σώματός του πριν ζήσει στο πρόσωπό του.</p>
+
+<p style="margin-top:18px;">Μια πιθανή πρόσθετη γραμμή παρακολούθησης που μπορούμε να αποφασίσουμε μαζί στην προετοιμασία: <strong>ένα αχνό εξάνθημα στο λαιμό που αυξάνεται μέσα στο Καραϊβικό μέρος</strong>, όπου κάθεται το μαντήλι και όπου το κλίμα τον δουλεύει από πάνω. Μέχρι τη Σκηνή 75, όταν δένει ξανά το μαντήλι "το ίδιο μαντήλι λαιμού που φοράει ο πατέρας του", το εξάνθημα πρέπει να είναι αναγνώσιμο σε close-up, ένας μικρός χρόνιος ερεθισμός που το Αγγλικό του κοστούμι κάνει στο Καραϊβικά-δουλεμένο δέρμα του. <em>Κράτα αυτό ως πρόκληση σκέψης, φέρε το πίσω σε εμένα με τη δική σου ανάγνωση.</em></p>
+
+<div class="score">
+<div class="score-row"><div class="scene">Σκηνή 3</div><div class="beat"><strong>Άνοιγμα πυρετού.</strong> Ξυπνάει από βίαιο πυρετικό όνειρο. <em>Πρόσωπο και μαλλιά καλυμμένα με ιδρώτα.</em> Όραση θολή. Προσπαθεί να ισιώσει σε Αγγλική σύνθεση καθώς μπαίνει η υπηρέτρια. <strong>Το πρώτο κλειδί HMUA: το σώμα του προδίδεται ήδη από την Καραϊβική προτού φτάσει σε αυτή συνειδητά.</strong></div></div>
+<div class="score-row"><div class="scene">Σκηνή 4</div><div class="beat">Άμαξα. Κοιτάζει την Αντουανέτ. Σύνθετος, αλλά η ζέστη είναι ήδη στο κολάρο. Αχνός ιδρώτας στο πάνω χείλος. Ρόδινη απόχρωση στα ζυγωματικά. <em>Ακόμα το δημόσιο Αγγλικό πρόσωπο, αλλά το σώμα ψιθυρίζει από κάτω.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 6</div><div class="beat">Ορεινό χωριό. <strong>Χέρι κάτω από το κολάρο, μαντήλι ξεσφιγμένο.</strong> Η Αντουανέτ ξεδένει το μαντήλι από τον λαιμό του. Το σώμα ανοίγει βραχέως. Δέρμα πίσω από το μαντήλι ελαφρώς πιο κόκκινο από το υπόλοιπο πρόσωπο, πρώτο σημάδι του χρόνιου ερεθισμού που μπορεί να παρακολουθούμε.</div></div>
+<div class="score-row"><div class="scene">Σκηνές 13–19</div><div class="beat">Πισίνα, κρυμμένη πισίνα, σεξ, παφλασμοί. <strong>Βραχέως μαλακωμένος από την Καραϊβική φύση.</strong> Το σώμα που αφήνει τη χώρα να μπει για μια στιγμή. Μαλλιά υγρά, δέρμα να λάμπει αντί να ιδρώνει, βλεφαρίδες αιχμηρές από νερό. <em>Ένα από τα λίγα HMUA παράθυρα στα οποία ο Ρότσεστερ είναι φωτεινός, βραχέως, πριν κλείσει η υπόλοιπη ταινία αυτό το παράθυρο.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 31</div><div class="beat"><strong>Το παραισθησιογόνο-επίπεδο ταξίδι στο δάσος.</strong> Μια τεράστια στιγμή HMUA. Μπαίνει στο δάσος με πρόθεση. Συναντά ένα μικρό κορίτσι με λευκό φόρεμα που ουρλιάζει και τρέχει. Την ακολουθεί βραχέως, μετά σταματάει, κρατώντας ένα μπουκέτο πορτοκαλιά λουλούδια, ένας μακάβριος γαμπρός εγκαταλελειμμένος από τη νύφη του. Το δέρμα στην αλλοιωμένη κατάσταση πρέπει να διαβάζεται <strong>υγρό, ζεστό, διεσταλμένο, παράφωνο</strong>. Μάτια πολύ φωτεινά. Χείλη ελαφρώς ανοιχτά. Μικρή ερυθρότητα που ανεβαίνει στον λαιμό. Το σώμα σε μια κατάσταση οράματος όπου ο ιδρώτας δεν είναι πια περιβαλλοντικός και δεν είναι ακόμα πυρετικός, ένα τρίτο επίπεδο υγρότητας ειδικό για αυτή τη σκηνή. <em>Αυτό είναι το σώμα ανοιχτό στην αλλοίωση, που αρνείται να το παραδεχτεί.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 37</div><div class="beat"><strong>Το σπίτι του Ντάνιελ.</strong> Κουτί σφραγισμένης ζέστης, τραπεζομάντηλο κόκκινου αίματος. Ιδρώτας μέσα από το πουκάμισό του. Μάτια που προσαρμόζονται στο μισόφωτο. <strong>Το τσίμπημα του αντίχειρα ξεκινά εδώ στην περιγραφική πρόθεση του σεναρίου</strong>, σιωπηλή αναστάτωση ορατή στο δεξί χέρι, η πλάγια πτύχωση του νυχιού να κοκκινίζει. Το σώμα που έχει έρθει να ακούσει κάτι που δεν θέλει να ακούσει. Η βάση πυρετού γέρνει προς το οξύ.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 64</div><div class="beat"><strong>Μετά το φίλτρο.</strong> Ξερνάει βίαια. Πατάει μέσα από τη λευκή σκόνη στο πάτωμα, γυμνά πέλματα λευκασμένα. Βλέπει την κατσαρίδα λευκασμένη από την ίδια σκόνη. Καλύπτει το κοιμώμενο πρόσωπο της Αντουανέτ με το σεντόνι. <em>Απογυμνωμένος από κοινωνική πανοπλία και ωστόσο στο πιο σκληρό του.</em> HMUA: ωχρός και κολλώδης μετά τον εμετό, λευκή σκόνη σε χέρια, γόνατα, πέλματα. Μαλλιά υγρά και πιο κρύα. Η πυρετική ερυθρότητα αντικαθίσταται βραχέως από τη μετά-αρρώστια γκρίζα.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 70</div><div class="beat"><strong>Ο καβγάς.</strong> Σημάδια από δαγκώματα από την Αντουανέτ στον βραχίονά του. Αιματωμένες παλάμες (οι δικές του και οι δικές της). Ιδρώτας να στάζει. Μαλλιά στο μέτωπο. <em>Σχεδίασε δύο περάσματα</em> ευθυγραμμισμένα με τη διπλή POV της Αντουανέτ. Το σώμα του πρέπει να διαβάζεται το ίδιο και στα δύο περάσματα, το HMUA του είναι σταθερό, αλλά ο Μπενουά κι εσύ κι εγώ θα ρυθμίσουμε το κάδρο και το φως ώστε το ίδιο σώμα να διαβάζεται διαφορετικά. <strong>Η αλήθεια για τον Ρότσεστερ δεν εξαρτάται από ποιανού το βλέμμα είναι πάνω του, αυτό που αλλάζει είναι το βλέμμα.</strong></div></div>
+<div class="score-row"><div class="scene">Σκηνή 75</div><div class="beat">Δωμάτιο ντυσίματος. <strong>Ξανασυναρμολογείται.</strong> Δένει ξανά το μαντήλι, "το ίδιο μαντήλι λαιμού που φοράει ο πατέρας του, το ίδιο μαντήλι λαιμού που η Αντουανέτ είχε αφαιρέσει κάποτε." Ιδρώνει υπερβολικά. <em>Πιθανό εξάνθημα στον λαιμό αναγνώσιμο εδώ</em> αν έχουμε αποφασίσει να το παρακολουθούμε. Η πατριαρχική γραμμή τον τραβάει πίσω μέσα από τον λαιμό του.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 78</div><div class="beat"><strong>Μάσκα χώματος στο δάσος.</strong> Η μεγαλύτερη μεμονωμένη μεταμόρφωση HMUA στην ταινία για τον Ρότσεστερ. Μανιακή προσπάθεια. Ο ιδρώτας τρέχει από πάνω του, το πουκάμισο μουσκεμένο, πρόσωπο και βραχίονες υγρά από ιδρώτα. <em>Το χώμα κολλάει στο δέρμα και δημιουργεί τη μαύρη μάσκα. Λευκό δέρμα, Μαύρη μάσκα.</em> Η αναστροφή του Fanon σε εικόνα. Σχεδίασε το χτίσιμο αυτού με προσοχή με τον Μπενουά: η κάμερα ξεκινά στην πλάτη του, ο ιδρώτας μαζεύεται, το χώμα συσσωρεύεται, μόνο τότε φτάνει η κάμερα στο πρόσωπο. <strong>Η μάσκα πρέπει να είναι το συμπέρασμα μιας διαδικασίας, όχι ένα εφέ κοστουμιού.</strong> Πραγματικό χώμα ή πειστικά τέτοιο. Χτίσε μια ακολουθία καταστάσεων (καθαρός → υγρός → λασπωμένος στα χέρια και τους βραχίονες → λασπωμένος στο πρόσωπο → πλήρως μασκαρεμένος) και κάνε πρόβα την εφαρμογή. Τα χέρια έχουν σημασία όσο και το πρόσωπο εδώ, το χώμα μπαίνει μέσα του μέσα από τα χέρια του.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 81</div><div class="beat">Δωμάτιο ντυσίματος, μόνος. <strong>Δένει τον εαυτό του σε έναν αντρικό κορσέ.</strong> Προσπάθεια ορατή στους κροτάφους, ιδρώτας στη γραμμή των μαλλιών. Και τα δύο πόδια ακουμπισμένα στην τουαλέτα, τραβάει τα κορδόνια. Δοκιμάζει ένα γράμμα στον πατέρα του. Ένα τελευταίο τράβηγμα, δένει έναν σφιχτό φιόγκο. <em>Το πρόσωπό του σε αυτή τη στιγμή είναι μία από τις πιο αθόρυβα συγκλονιστικές εικόνες της ταινίας.</em></div></div>
+<div class="score-row"><div class="scene">Σκηνή 86</div><div class="beat"><strong>MASTER OF NONE.</strong> Κορσετωμένος κάτω από κολλαρισμένο πουκάμισο. Ιδρώτας εμφανίζεται στο μέτωπο και διαπερνά το πουκάμισο. Στόμα πολύ γεμάτο, φωνή πολύ δυνατή, γλώσσα έξω, μάγουλα να πετάγονται. Πολλαπλές φωνές μιλάνε μέσα από αυτόν. <em>Σώμα περιορισμένο από τον κορσέ, πρόσωπο που ξεφεύγει σε κάτι που δεν είναι πια εντελώς δικό του.</em> HMUA: ζέστη στο μέτωπο, υγρασία μέσα από το πουκάμισο, πιθανή ερυθρότητα θώρακα κάτω από τη δαντέλα. <strong>Κοκκινισμένες, τεταμένες αρθρώσεις</strong> καθώς χτυπάει τη γροθιά του στο τραπέζι, αρπάζει τα μαχαιροπίρουνα, πιέζει τις παλάμες του προς τα κάτω. Τα χέρια έχουν πιαστεί στην ίδια στενότητα που ο κορσές βάζει στα πλευρά του. <strong>Το πρόσωπο είναι σε ένα επίπεδο κατάρρευσης κωμικό και συντριπτικό ταυτόχρονα.</strong> Μάγουλα υψηλό χρώμα. Μάτια υγρά. Στόμα ευρύτερο από όσο μπορεί να αντέξει η Αγγλική ευπρέπεια. Τα μαλλιά αρχίζουν πειθαρχημένα και τελειώνουν αναμαλλιασμένα.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 89</div><div class="beat">Επιστροφή. Το χαστούκι του Μπατίστ. <strong>Το σώμα που επιστρέφει στην Αγγλική σκληρότητα.</strong> Ο ιδρώτας υποχωρεί. Η ρόδινη απόχρωση πιο κρύα. Τα μαλλιά πιο σφιχτά. <em>Η Καραϊβική κλείνεται στο σώμα του.</em> Αλλά το πρόσωπο που κλείνει δεν είναι το πρόσωπο που έφτασε, υπάρχει τώρα μια λεπτότητα γύρω από τα μάτια που δεν ήταν εκεί πριν.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 90 →</div><div class="beat">Θόρνφιλντ. <strong>Πλήρης Αγγλική σκληρότητα ξανασυναρμολογημένη.</strong> Δέρμα χλωμό, στεγνό, όχι πια κοκκινισμένο. Μαλλιά αγγιγμένα από γκρι (η Γκρέις λέει "υπάρχει γκρι στα μαλλιά του και δυστυχία στα μάτια του"). Ο πυρετός εκφράζεται τώρα ως χρόνια ξηρότητα, μια φθορά. <em>Το σώμα που γύρισε πίσω δεν είναι το σώμα που έφυγε.</em> Σχεδίασε το γκρι στους κροτάφους με προσοχή, μικρό, υποβλητικό.</div></div>
+<div class="score-row"><div class="scene">Σκηνή 103</div><div class="beat"><strong>Μέσα στη φωτιά.</strong> Βήχει, ξεφυσάει, φωνάζει Μπέρθα. Ο κορεσμός θερμικής κάμερας: γίνεται λευκή σιλουέτα ενάντια στο πιο σκούρο φόντο. Το πιο σκούρο φόντο γίνεται λευκό και τον καταπίνει. <em>Η τελευταία ανάγνωση του HMUA για αυτόν είναι ιδρώτας, αιθάλη, και ένα πρόσωπο που ξεφτίζει από τη ζέστη.</em> Εξαφανίζεται.</div></div>
+</div>
+
+<p style="margin-top:24px;">Το τόξο είναι πυρετικό, βραχέως ανοιγμένο, προδομένο από τη ζέστη, εμετός / ιδρώτας / ντροπή, μασκαρεμένο με χώμα, κορσετωμένη κατάρρευση, επιστροφή-Αγγλική-σκληρότητα, θερμική διαγραφή. <em>Το σώμα που ήταν Αγγλικό στην αρχή είναι μια απουσία στο τέλος.</em></p>
+
+<div class="zomb-note">
+<p class="box-label">Μια Σύντομη Σημείωση για τη Ζομποποίηση</p>
+<p>Το πλαίσιο TRIBUTARIES που αναπτύσσω βρίσκει την πιο καθαρή του περίπτωση στον Ρότσεστερ. Φτάνει ως άνδρας και, μέσα στο Καραϊβικό μέρος, αδειάζει από το ίδιο το έργο που ήρθε να επιτελέσει, μετά ξαναγεμίζει με δανεική σκληρότητα, δανεική γλώσσα και δανεική στάση. Ο κορσές που δένει στον εαυτό του στη Σκηνή 81 είναι η ορατή συσκευή αυτού του ξαναγεμίσματος. Η μάσκα χώματος στη Σκηνή 78 είναι η ορατή συσκευή του αδειάσματος, η Καραϊβική που μπαίνει μέσα του μέσα από τα ίδια του τα χέρια. <em>Η δουλειά του HMUA είναι να κάνει αυτή τη διαδικασία αναγνώσιμη στο πρόσωπό του και στα χέρια του χωρίς να την υπερβάλει.</em> Η Καραϊβική έχει μπει μέσα του. Δεν μπορεί να το παραδεχτεί. Το σώμα δείχνει αυτό που ο διάλογος αρνείται.</p>
+</div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 08 -->
+<div class="section section-christophine">
+<div class="section-header">
+<span class="section-number">08</span>
+<h2 class="section-title">Κριστοφίν / <em>Ψυχραιμία ως Δύναμη, Φωτεινότητα, Κληρονομιά Akan</em></h2>
+<span class="section-sub">Δέρμα που απορροφά το φως. Ένα σώμα οργανωμένο από τη γνώση.</span>
+</div>
+<div class="section-body">
+<p>Το σώμα της Κριστοφίν είναι μία από τις βαθύτερες ευκαιρίες σχεδιασμού στην ταινία, και μία από τις πιο εύκολες να ισοπεδωθεί αν δεν είμαστε προσεκτικοί. <strong>Δεν είναι αγροτική. Δεν είναι φολκλορική. Δεν είναι υπηρετικά κωδικοποιημένη. Είναι κυρίαρχη.</strong> Το δέρμα της είναι μέρος της δύναμής της. Η αυτο-παρουσίασή της είναι αυτό που δεν μπορεί να της ανήκει. Ο τρόπος που κρατάει το σώμα της είναι το επιχείρημα.</p>
+
+<p style="margin-top:18px;">Το πλαίσιο που θα ήθελα να κρατήσεις γι' αυτήν είναι <strong>πνευματικά σύνθετη, όχι κοσμητικά τέλεια</strong>. Η ομορφιά της δεν είναι χάρη. Είναι η ψυχραιμία ως δύναμη. <em>Πρέπει να μοιάζει με κάποιον της οποίας το σώμα είναι οργανωμένο από τη γνώση.</em> Δέρμα, μαλλιά, μαντήλι κεφαλιού, κοσμήματα, στόμα, χέρια, νύχια, στάση, όλα πρέπει να αισθάνονται σκόπιμα, όλα πρέπει να αισθάνονται αυτο-συγγραμμένα. Ακόμη και όταν είναι υγρή, εργαζόμενη, θυμωμένη, να θρηνεί, ή να φεύγει, δεν πρέπει να καταρρεύσει οπτικά.</p>
+
+<p style="margin-top:18px;">Η μοναδική πιο σημαντική διάκριση HMUA που θέλω να κάνω για εκείνη: <strong>το δέρμα της είναι φωτεινό, όχι ιδρωμένο</strong>. Δέρμα που απορροφά το φως. Δέρμα που το επιστρέφει. Η ζέστη ανήκει στον κόσμο της. Μπορεί να ιδρώνει, αλλά δεν φαίνεται <em>ξεφτισμένη</em> από τον ιδρώτα. <em>Η διαφορά ανάμεσα στον ιδρώτα ως προδοσία για τον Ρότσεστερ και τον ιδρώτα ως περιβάλλον για την Κριστοφίν είναι η διαφορά ανάμεσα σε δύο ολόκληρα σώματα.</em> Η ζέστη δεν τη νικάει. Η χώρα είναι δική της. Το φως είναι δικό της.</p>
+
+<p style="margin-top:18px;">Τρία επίπεδα, ρητά. Καθένα είναι ένα σημείο εκκίνησης. Πήγαινέ τα πιο πέρα.</p>
+
+<div class="registers-mini" style="margin-top:24px;border-top:none;padding-top:0;">
+<p><strong>Υλικό</strong> Φωτεινό δέρμα, όχι editorialised. Η απορρόφηση φωτός δοκιμασμένη κάτω από το φως του κεριού, τον Καραϊβικό ήλιο, την αντανάκλαση του νερού του ποταμού, το λαδερό φως της κουζίνας, και ειδικά τον φακό του Μπενουά. <strong>Μαντήλι κεφαλιού</strong> δεμένο επιμελώς, ψάξε τα ονομασμένα δεσίματα, ιδιαίτερα το <em>tête calendée</em> και το <em>foulard</em>, και αποφάσισε ποιο φοράει η Κριστοφίν. Μετάξι, μαδράς. <strong>Τα μαλλιά κάτω</strong> από το μαντήλι πρέπει να είναι περιποιημένα, λαδωμένα, πλεγμένα ή τυλιγμένα. <strong>Βαριά χρυσά σκουλαρίκια</strong>, κληρονομιά χρυσοτεχνίας Akan / Gold Coast. Λοβοί <em>ελαφρώς τεντωμένοι</em> από χρόνια βάρους. <strong>Χέρια</strong>, εργαζόμενα χέρια, αλλά φροντισμένα. Νύχια καθαρά και κοντά. Τα χέρια ενός θεραπευτή που γνωρίζει το εσωτερικό μιας κολοκύθας και το εξωτερικό μιας πληγής παιδιού. <strong>Στόμα</strong>, χρησιμοποιημένο. Μιλάει, τραγουδάει, προειδοποιεί, φιλάει την κορυφή του κεφαλιού της Αντουανέτ, ευλογεί, καταριέται.</p>
+<p style="margin-top:0.9em;"><strong>Πνευματικό</strong> Η ψυχραιμία ως δύναμη. Το σώμα κρατιέται. Το δέρμα κρατιέται. Το στόμα κρατιέται. <em>Ακόμη και στην πιο υγρή και πιο τελετουργική της στιγμή (η σκηνή στο ποτάμι, Σκηνή 76, λευκό sarong μέχρι τη μέση, αργό τελετουργικό πλύσιμο, μετά η υποβρύχια κραυγή), δεν είναι ξεφτισμένη.</em> Απελευθερώνεται στο νερό με τους δικούς της όρους. Ο ιδρώτας είναι περιβαλλοντικός. Τα δάκρυα, όταν έρχονται, είναι αξιοπρεπή. Η θλίψη, όταν έρχεται, κρατιέται. <em>Το σώμα είναι οργανωμένο από τη γνώση.</em></p>
+<p style="margin-top:0.9em;"><strong>Προγονικό</strong> Μαρτινικανή κληρονομιά, η πρακτική του <em>doudouisme</em> με την σύνθετη ιστορία της. Γαλλόφωνη Καραϊβική κομψότητα. Ιστορίες αφρικανικής διασπορικής ένδυσης και περιποίησης. Το μαντήλι κεφαλιού ως ήπειρος νοημάτων, με Δυτικοαφρικανικές, Σενεγαλέζικες, Γιορούμπα, Akan αντηχήσεις ανάλογα με το δέσιμο. Τα σκουλαρίκια ως χρυσοτεχνία Akan, χρυσός δουλεμένος με το χέρι, μεταφερμένος μέσα από το Πέρασμα της Μέσης ως μία από τις λίγες μορφές πλούτου που μπορούσαν να κρυφτούν, να λιωθούν, να αναμορφωθούν, να κρατηθούν. Χέρια που γνωρίζουν roucou και jagua και την κολοκύθα και το γουδί. <em>Και το μελλοντικό επίπεδο</em>: μια γυναίκα που ήδη γνωρίζει αυτό που δεν μπορεί να γίνει γνωστό ακόμη, ντυμένη προς τα εμπρός σε έναν κόσμο που δεν έχει φτάσει.</p>
+</div>
+
+<p style="margin-top:24px;">Μια σημείωση για τη <strong>νεαρότερη Κριστοφίν</strong> που θα δούμε στα flashbacks της παιδικής ηλικίας. Θα χρησιμοποιήσουμε έναν συνδυασμό <strong>διακριτικής μείωσης ηλικίας</strong> στην ηθοποιό και <em>φωτισμό / μαλλιά / κοστούμι</em> να κουβαλάει τη χρονική διαφορά. Δεν χρειάζεται να πιέσουμε το μακιγιάζ μόνο του να κάνει αυτή τη δουλειά, ο φωτισμός είναι στο πλευρό μας, τα μαλλιά μπορούν να είναι ελαφρώς λιγότερο ώριμα στο δέσιμό τους, το φόρεμα μπορεί να είναι παλαιότερης εποχής. Ο ρόλος του HMUA είναι μικρός, προσεκτικός, συμπληρωματικός. <strong>Σχεδίασε αυτό μαζί μου και με τον Μπενουά στην προετοιμασία.</strong></p>
+
+<p style="margin-top:18px;">Συγκεκριμένα σημεία αναφοράς από το σενάριο. Σκηνή 11, "βαριά χρυσά σκουλαρίκια, μεταξωτό τουρμπάνι δεμένο επιμελώς." Σκηνή 26, που δουλεύει στο Αφρικανικό γουδί στην κουζίνα της, ολόκληρο το βάρος του σώματος στο γουδοχέρι. Σκηνή 45, τραβώντας βάμμα από την πτυχή της δικής της φούστας και τρίβοντάς το στο κόψιμο της Νεαρής Αντουανέτ μέχρι το κόψιμο να εξαφανιστεί. Σκηνή 49, βούρτσισμα μαλλιών της Νεαρής Αντουανέτ ζωηρά και θυμωμένα. Σκηνή 71, κρατάει την Αντουανέτ μετά τον καβγά. Σκηνή 74, "έχεις μεγάλη παρουσία πνεύματος, Κριστοφίν." <em>Το φόρεμα, τα μαλλιά, τα σκουλαρίκια, το δέρμα είναι το πνεύμα.</em> Σκηνή 76, η τελετουργία του ποταμού: λευκό sarong, χρυσά κοσμήματα, αργό πλύσιμο, υποβρύχια κραυγή. Σκηνή 79, σηκώνει τη φούστα της Αντουανέτ για να αποκαλύψει τα κοψίματα. Σκηνή 85, καβαλάει μέσα από το σκοτεινό δάσος μουσκεμένη αλλά μόνο "προσθέτει στη μεγαλοπρεπή αξιοπρέπειά της." <em>Μουσκεμένη δεν είναι ξεφτισμένη γι' αυτήν. Μουσκεμένη είναι προστιθέμενη αξιοπρέπεια.</em></p>
+
+<p style="margin-top:18px;">Διάβασε δίπλα στην <strong>Ενότητα 06 της Όλα (Κριστοφίν)</strong> και την <strong>Πρόκληση Έκτη της Νόρα (Το Στυλ της Κριστοφίν ως Χωρικό Επιχείρημα)</strong>. Η τάξη γύρω από το σώμα της είναι μια συνέχεια της τάξης πάνω στο σώμα της. Οι χρωματικές και απτές επιλογές για το δέρμα, τα μαλλιά, το κοστούμι και τα δωμάτια της Κριστοφίν πρέπει να αντηχούν. <em>Είναι το ίδιο επιχείρημα γινόμενο σε τρεις επιφάνειες.</em></p>
+
+<p style="margin-top:18px;">Νήματα ανάγνωσης και αναφοράς για να ξεκινήσεις: <strong>Patricia Mohammed</strong> για την Καραϊβική ένδυση, το φύλο και την πολιτιστική πολιτική της αυτο-παρουσίασης. <strong>Honor Ford-Smith</strong> για την πολιτιστική παραγωγή Καραϊβίων γυναικών. Carolyn Cooper για την αυτο-μόρφωση Τζαμαϊκανών γυναικών. <em>The Language of Dress</em> του Steeve O. Buckridge. Γραφή για το <em>tête calendée</em>, το <em>foulard</em>, και τις στρωματωμένες παραδόσεις μαντηλιών κεφαλιού της Μαρτινίκας. Η φωτογραφία του <strong>Seydou Keïta</strong> και του <strong>Malick Sidibé</strong> για την αξιοπρέπεια της αυτο-παρουσίασης. <strong>Roy DeCarava</strong> για βαθύ φως και την απορρόφηση του φωτός από Μαύρο δέρμα. <strong>Carrie Mae Weems</strong> και <strong>Lorna Simpson</strong>. <strong>Sonia Boyce</strong> και <strong>Lubaina Himid</strong>. Πίεσε αυτά τα νήματα πιο πέρα. Φέρε μου ό,τι βρεις.</p>
+
+<div class="script-note"><p><strong>Από το σενάριο:</strong> "Φοράει βαριά χρυσά σκουλαρίκια που τραβούν προς τα κάτω τους λοβούς της. Το μεταξωτό τουρμπάνι της είναι δεμένο επιμελώς," Σκηνή 11. Η δουλειά στο γουδί, Σκηνή 26. Το βάμμα από την πτυχή της φούστας της, Σκηνή 45. Το βούρτσισμα, Σκηνή 49. Η τελετουργία του ποταμού, Σκηνή 76. Το σήκωμα της φούστας της Αντουανέτ, Σκηνή 79. Το καβαλικά στο δάσος, Σκηνή 85. "Έχω δει αρκετά ήδη παιδί. Έχω δικαίωμα στην ξεκούρασή μου," Σκηνή 24.</p></div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 09 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">09</span>
+<h2 class="section-title">Η Ευρύτερη Διανομή / <em>Σημειώσεις HMUA για το Σύνολο</em></h2>
+<span class="section-sub">Αννέτ, Πιέρ, Τία, Ντάνιελ, Μπατίστ, Χίλντα, Αμελί, οι Μέισον, Παλιός Κύριος Ρότσεστερ, Γκόντφρι, η μαγείρισσα, οι φύλακες, Γκρέις και Λία, Τζέιν Έιρ</span>
+</div>
+<div class="section-body">
+<ul class="threads">
+<li><strong>Αννέτ.</strong> Η μητέρα της Αντουανέτ και προοικονομία της κόρης σε κάθε επίπεδο. <em>Μακριά σκούρα μαλλιά, μεγάλα κρίκοι σκουλαρίκια</em> (Σκηνή 52, η αντίθεση με τον πίνακα της Κόρης του Μυλωνά). Το συνοφρύωμα ανάμεσα στα σκούρα φρύδια της στη Σκηνή 47 "τόσο βαθύ που θα μπορούσε να είχε κοπεί με μαχαίρι." <em>Η σιλουέτα στη βεράντα, μαλλιά να πετάνε πίσω της στον άνεμο</em>, η προοικονομία της Αντουανέτ στις επάλξεις. Μετά τη φωτιά στο Κουλιμπρί: <strong>μαλλιά και χέρια καμένα</strong>, μετά γονατιστή στη λάσπη με λευκό νυχτικό, "τα μαλλιά της άγρια," να κλαίει και να ουρλιάζει. Το flashback στη Σκηνή 59 της δικής της φυλάκισης: <strong>δύο πλεξούδες, η μία μακρύτερη από την άλλη</strong> (η προοικονομία των πλεξουδών της Αντουανέτ στη σοφίτα). <em>Η Αννέτ είναι ένα σώμα του οποίου η εσωτερικότητα έχει αφαιρεθεί.</em> Το THE MISSING διαβάζεται στο πρόσωπό της. Μαλλιά που κάποτε ήταν φωτεινά τώρα πεσμένα. Δέρμα κάποτε ζεστό τώρα στραγγισμένο. Η στιγμή που η Αντουανέτ ρίχνεται στην αγκαλιά της μητέρας της και η Αννέτ τραβιέται, "Πιέρ;", αυτό είναι το πρόσωπο μιας γυναίκας που έχει χάσει την ικανότητα να αναγνωρίζει ακόμη και την ίδια της την κόρη. Κράτα αυτό με προσοχή.</li>
+<li><strong>Πιέρ.</strong> Ο αδελφός της Αντουανέτ. <em>Εύθραυστος, αρρωστιάρης, "λεπτά χλωμά χέρια"</em> να γραπώνουν τον τοίχο καθώς προσπαθεί να κάνει ένα βήμα στη Σκηνή 42. Ένα μικρό σώμα, βαθιά τρυφερό, που πεθαίνει στη φωτιά του Κουλιμπρί. Η δουλειά του HMUA είναι να τον κάνει να φαίνεται <strong>πραγματικά εύθραυστος χωρίς να τον στυλάρει με τη γλώσσα του τρόμου</strong>. Δέρμα χλωμό και ελαφρώς ημιδιαφανές, χείλη με πολύ λίγο χρώμα, βλεφαρίδες μακριές και σκούρες ενάντια στην ωχρότητα, μαλλιά λεπτά και μαλακά, η ελαφρά λεβάντινη σκιά κάτω από τα μάτια ενός σώματος που δεν τρέφεται αρκετά. <em>Ομορφιά στη μικρότητά του.</em> Είναι μισο-φροντισμένος από ένα νοικοκυριό που δεν του δίνει εντελώς προσοχή, και αυτό πρέπει να διαβάζεται και στο σώμα του, τα μαλλιά ελαφρώς αχτένιστα στο πίσω μέρος, το μικρό σημάδι από χώμα στον καρπό που κανείς δεν σκούπισε. Ευθραυστότητα με τρυφερότητα, όχι παθολογία.</li>
+<li><strong>Τία.</strong> Το Μαύρο κορίτσι που είναι η πρώτη φίλη και η πρώτη πληγή της Νεαρής Αντουανέτ. Δέρμα σε φυσική αρμονία με την Καραϊβική, σώμα ενός παιδιού του κλίματος. <em>Μαλλιά συχνά υγρά</em> (το ξάδερφο των στιγμών υγρών μαλλιών της Αντουανέτ). Γυμνά πόδια πάντα. Η σκηνή βράχου-αίμα στη φωτιά του Κουλιμπρί (Σκηνή 58) είναι η ηρωική της στιγμή HMUA: ρίχνει την πέτρα, αίμα τρέχει στο πρόσωπο της Αντουανέτ, μετά <strong>η ίδια η Τία αρχίζει να κλαίει, η Τία σηκώνει το δικό της χέρι και αγγίζει τα δάκρυά της</strong>. <em>Τα δύο κορίτσια καθρέφτης, και τα δύο αγγίζουν τα ίδια τους τα πρόσωπα.</em> Κράτα την ισοτιμία της πληγής και του δακρύου. Το αίμα της Αντουανέτ, τα δάκρυα της Τία, και τα δύο υγρά, και τα δύο να τρέχουν στα πρόσωπα, και τα δύο κρατημένα με το χέρι. Το σώμα της Τία πρέπει να διαβάζεται ως το παιδί της χώρας που η Αντουανέτ εύχεται να ήταν αλλά της απαγορεύεται να είναι.</li>
+<li><strong>Κύριος Μέισον.</strong> Ο Άγγλος που παντρεύεται την Αννέτ. <em>Το πρόσωπο του Άγγλου αποικιστή</em>: ηλιοκαμένο, ελαφρώς σπασμένα τριχοειδή στα μάγουλα, Αγγλικό δέρμα που δεν προσαρμόζεται. Μαλλιά πομαδωμένα στο στυλ της εποχής. <strong>Το σώμα ενός άνδρα που δεν μπορεί να δεχτεί ότι το κλίμα είναι μεγαλύτερο από αυτόν.</strong> Επιδερμίδα γάμου στη Σκηνή 50 (ελαφρώς ζεστή από την επίσημη ένδυση), επιδερμίδα αυτοπεποίθησης στη Σκηνή 52 (χτυπώντας το τραπέζι, ελεγχόμενη έκρηξη), επιδερμίδα φωτιάς Κουλιμπρί στις Σκηνές 56–58 (αγγιγμένος από καπνό, μαλλιά τσουρουφλισμένα, η αποικιακή βεβαιότητα να σπάει βραχέως).</li>
+<li><strong>Ρίτσαρντ Μέισον.</strong> Ο γιος του Κυρίου Μέισον και πατρικός αδελφός της Αντουανέτ. Νεότερος, ντυμένος με το Αγγλικό στυλ της επόμενης γενιάς. <em>Το δέρμα ενός άνδρα που χειρίζεται γραφειοκρατία.</em> Ελαφρώς πιο κρύα επιδερμίδα από τον γηραιότερο Μέισον, λιγότερος ήλιος πάνω του. Μαλλιά πιο κοντοκουρεμένα, πιο σύγχρονα στην περιποίησή τους. Εμφανίζεται στην αρχή (η συναλλαγή της προίκας με τον Παλιό Κύριο Ρότσεστερ) και στο τέλος (η επίσκεψη στη σοφίτα, Σκηνή 97). Όταν επισκέπτεται τη σοφίτα, το πρόσωπό του πάνω από το μικρό μαντήλι που μπλοκάρει τη δυσοσμία είναι <em>κρύο, ευγενικό, Αγγλικό</em>, το σώμα της γραφειοκρατίας του εγκλεισμού.</li>
+<li><strong>Παλιός Κύριος Ρότσεστερ.</strong> Ο πατέρας του Ρότσεστερ. Το πρόσωπο της πατριαρχικής γραμμής. <em>Βαρύς, αυτοπεποιθημένος, έτοιμος για ελαιογραφία.</em> Δέρμα που έχει φροντιστεί από μια παράδοση. Μαλλιά επαγγελματικά περιποιημένα. Διάβασε το ζωντανό του πρόσωπο απέναντι στα ζωγραφισμένα πατριαρχικά πορτρέτα στο Θόρνφιλντ στη Σκηνή 101 (Παλιός Κύριος Ρότσεστερ, ο πατέρας του, και ο πατέρας του πριν από αυτόν, όλοι κρεμασμένοι σε λάδι). <strong>Το πρόσωπό του στη ζωή και το πρόσωπό του σε ζωγραφική πρέπει να ομοιοκαταληκτούν</strong>, συντόνισε με τη Νόρα στο brief του πίνακα.</li>
+<li><strong>Ντάνιελ.</strong> Μία από τις πιο ιδιαίτερες μορφές HMUA στην ταινία. <strong>Ο Ντάνιελ είναι αυτό που στις Δυτικές Ινδίες λέγεται "κόκκινο δέρμα"</strong>: ανοιχτόδερμος, φλογερά κοκκινωπά μαλλιά, με φακίδες. Οι φακίδες, η κοκκινωπότητα, το ρόδισμα κάτω από τη ζέστη, αυτά κάνουν δουλειά πάνω στο νήμα της φυλετικής ταξινομίας (το "κόκκινο" στο δέρμα και τα μαλλιά του είναι το ίδιο μια κατηγορία στο Καραϊβικό χρωματικό λεξιλόγιο, και η κοινωνική του θέση βασίζεται σε αυτό). <em>Δύο επιδερμίδες γι' αυτόν σε δύο σκηνικά.</em> <strong>Κυριακάτικος Ντάνιελ</strong> όταν φτάνει στην πισίνα: κόκκινα μαλλιά περιποιημένα, φακίδες πασπαλισμένες ή απλώς παρούσες, δέρμα ελαφρώς πιο κρύο, να εκτελεί ευπρέπεια. <strong>Σπιτικός Ντάνιελ στη Σκηνή 37</strong>: στο σφραγισμένο κουτί ζέστης του σπιτιού του, ιδρωμένος, ζαλισμένος, σε φθαρμένη λευκή φανέλα, ξυλάκι μάσησης στο στόμα, δέρμα να ροδίζει κάτω από τη φανέλα, μαλλιά υγρά στους κροτάφους. Το ξυλάκι μάσησης είναι ένα αντικείμενο <strong>στόματος-και-χεριού</strong>, το ροκανίζει και το δουλεύει ανάμεσα στα δάχτυλά του. Παρακολούθησε τα δόντια του, τις γωνίες του στόματος, το ρόδισμα στο στήθος πάνω από τη φανέλα. <em>Η μνησικακία του ζει στο πρόσωπό του όσο και στα λόγια του.</em></li>
+<li><strong>Μπατίστ.</strong> Η μορφή του νοικοκυριού με αθόρυβη εξουσία, που χαστουκίζεται από τον Ρότσεστερ στη Σκηνή 89. <strong>Φωτεινό δέρμα, όχι ιδρωμένο</strong>, σε ομάδα με την Κριστοφίν και τη Χίλντα. Η ζέστη ανήκει και σε αυτόν. <em>Σταθερός, αξιοπρεπής, προσεκτικός.</em> Μαλλιά περιποιημένα σε Καραϊβική παράδοση. <strong>Κηλοειδείς ουλές</strong> αποκαλύπτονται στη Σκηνή 84 όταν το πουκάμισό του κρέμεται ανοιχτό πάνω από τον γυμνό κορμό του, μαρτυρία παλαιότερων φρικαλεοτήτων. Αντιμετώπισε τις ουλές με <strong>ακρίβεια και αξιοπρέπεια</strong>. Είναι ιστορική μαρτυρία πάνω σε ένα σώμα, όχι διακόσμηση. Πιθανώς απαιτούν προσεκτική προσθετική / stipple δουλειά. Συντόνισε με τον ηθοποιό και με την ευαισθησία της στιγμής. <em>Οι ουλές είναι το σιωπηλό μισό της ψυχραιμίας του.</em> Χέρια σταθερά. Μάτια σταθερά.</li>
+<li><strong>Γκόντφρι.</strong> Η μορφή με το ματσέτε και τη Βίβλο, παρούσα στις αρχειακές παρεμβολές της Αντουανέτ στη Σκηνή 102 ως μία από τις εμβληματικές εικόνες του αποικιακού νου σε κατάρρευση. <em>Εργαζόμενο πρόσωπο, εργαζόμενα χέρια.</em> Δέρμα που έχει γνωρίσει χωράφι και εκκλησία και τα δύο. Μαλλιά απλά, Καραϊβικής εποχής, πιθανώς κοντοκουρεμένα. Χέρια που κρατάνε και ένα εργαλείο και ένα βιβλίο. <em>Το πρόσωπο που κρατάει και τις δύο ερωτήσεις χωρίς να προνομοιάζει καμία.</em></li>
+<li><strong>Αμελί.</strong> Η πειραχτική, ξύπνια υπηρέτρια. <strong>Κάπως φωτεινή</strong>, δέρμα στο Καραϊβικό επίπεδο, σώμα που γνωρίζει ότι το κοιτάνε και αποφασίζει να κοιτάξει πίσω. Μαλλιά σε μια <em>αχρονολογική παράδοση πλεξίματος</em>: πλεξούδες που είναι ειλικρινείς στην εποχή επειδή η γλώσσα πλεξίματος είναι παλαιότερη από την εποχή και ακόμα ζωντανή σήμερα. (<strong>Τίμησε το πλέξιμο ως συνεχιζόμενη Μαύρη παράδοση μαλλιών, όχι ως κοστούμι εποχής.</strong>) Μάτια ζωντανά, στόμα έτοιμο για το χαμόγελο. Χείλη με δικό τους χρώμα. Η στιγμή τραβήγματος μαλλιών της Σκηνής 28 είναι μια στιγμή σώματος-πάνω-σε-σώμα και για εκείνη, δεν φτιάχνει απλώς τα μαλλιά της Αντουανέτ, χρησιμοποιεί τα μαλλιά για να κάνει μια δήλωση, και το δικό της πρόσωπο σε αυτή τη στιγμή πρέπει να κρατάει την ακρίβεια αυτής της πρόθεσης.</li>
+<li><strong>Χίλντα.</strong> Νεότερη, που παρακολουθεί, ως επί το πλείστον σιωπηλή. <strong>Φωτεινό δέρμα</strong>, σώμα σε αρμονία με το κλίμα. Μαλλιά σε μια <em>αχρονολογική παράδοση πλεξίματος</em> δίπλα στης Αμελί, και οι δύο γυναίκες κουβαλάνε παραδόσεις μαλλιών παλαιότερες από την εποχή και συνεχείς μέχρι σήμερα. Το γέμισμα του στόματος με μαντήλι (το ύφασμα που πιέζει στο ίδιο της το στόμα για να σταματήσει το γέλιο) είναι μια μικρή αλλά συγκεκριμένη στιγμή σταυρώματος HMUA-και-κοστουμιού: παρακολούθησε την ελαφρή ερυθρότητα στη γωνία του στόματος όπου πιέστηκε το ύφασμα, την υγρασία στο ύφασμα μετά. Συντόνισε με την Όλα.</li>
+<li><strong>Η μαγείρισσα</strong> στη Σκηνή 73, που φεύγει από το Γκρανμπουά ισορροπώντας ένα στρώμα στο κεφάλι της και σέρνοντας μια υπερμεγέθη σπασμένη βαλίτσα. <em>Το δέρμα και τα μαλλιά μιας εργαζόμενης γυναίκας στην πράξη της αναχώρησης.</em> Λίγος ιδρώτας στον κρόταφο, μαλλιά μερικώς λυτά κάτω από το κουβάλημα, μάτια καρφωμένα μπροστά. Το HMUA διαβάζει: αξιοπρέπεια εν φυγή.</li>
+<li><strong>Οι δύο φύλακες</strong> στο flashback φυλάκισης της Αννέτ (Σκηνή 59). Ο άνδρας και η γυναίκα στο γυμνό δωμάτιο, που στέκονται πολύ κοντά της. <em>Τα πρόσωπα του θεσμού.</em> Δέρμα και μαλλιά γκρι, ουδέτερα, ντυμένα για τον μηχανισμό στον οποίο ανήκουν. Μαλλιά τραβηγμένα πίσω. Στόματα ελαφρώς σφιγμένα. Τα πρόσωπα δεν πρέπει να είναι καρτουνίστικα σκληρά. Είναι <strong>χειρότερα</strong> επειδή είναι συνηθισμένα.</li>
+<li><strong>Τα παιδιά της απελευθερωμένης κοινότητας</strong> στη Σκηνή 44. Κουρελιάρικα, ηλιοκαμένα, ζωντανά. Μαλλιά σε παραδόσεις εργαζόμενων παιδιών. Δέρμα ζωντανό με την ημέρα. Μάτια λαμπερά. <em>Το Καραϊβικό σώμα στην παιδική ηλικία, σε αρμονία με τη χώρα.</em> Η Αντουανέτ παίζει ανάμεσά τους. Καθρεφτίζουν το σώμα που της επιτρέπεται να είναι στην παιδική ηλικία και δεν της επιτρέπεται να είναι στην ενηλικίωση.</li>
+<li><strong>Γκρέις και Λία.</strong> Οι Αγγλίδες υπηρέτριες στο Θόρνφιλντ. <strong>Το σκληρό πρόσωπο υπηρεσίας.</strong> Δέρμα κλειστό, κριτικό, θαμπό. Μαλλιά συγκρατημένα κάτω από σκούφους, τραβηγμένα πίσω. <em>Το σώμα του μηχανισμού που κρατάει την Αντουανέτ στη σοφίτα.</em> Η Γκρέις πιο ηλικιωμένη, πιο σκληρή, η φύλακας των κλειδιών. Η Λία νεότερη, όχι ακόμη πλήρως σκληραγωγημένη, η ζεστασιά δεν έχει φύγει εντελώς από το πρόσωπό της αλλά φεύγει. Η σκηνή τριψίματος περιττωμάτων (Σκηνή 96) είναι μία από τις HMUA-φορτισμένες στιγμές τους: πρόσωπα γυρισμένα, ένα χέρι πάνω από το στόμα, να αηδιάζουν, ενώ η Αντουανέτ κρατάει αξιοπρέπεια. <strong>Τα πρόσωπά τους είναι η απάντηση του δωματίου. Το πρόσωπο της Αντουανέτ είναι η άρνηση του σώματος.</strong></li>
+<li><strong>Τζέιν Έιρ.</strong> Εμφανίζεται στο Θόρνφιλντ στη Σκηνή 90, στη γραμμή υποδοχής του προσωπικού, καθώς η Αντουανέτ βγαίνει από την άμαξα. <em>Η εικόνα που η Αντουανέτ έβλεπε από την παιδική ηλικία.</em> Ο πίνακας της Κόρης του Μυλωνά στο Κουλιμπρί δείχνει μια γυναίκα με <strong>καστανές μπούκλες, μπλε μάτια, φόρεμα που πέφτει ελαφρώς από τον ώμο</strong>. Συντόνισε με το υπάρχον brief του πίνακα. Η Τζέιν Έιρ στο Θόρνφιλντ πρέπει να ευθυγραμμίζεται με την εικόνα του πίνακα: μαλλιά, παλέτα, συγκράτηση, Αγγλική ευπρέπεια εποχής. <strong>Ο στόχος είναι μια βαθιά οπτική ομοιοκαταληξία, ώστε όταν εμφανίζεται η Τζέιν να μοιάζει σαν η ζωγραφισμένη εικόνα να μπαίνει σε ζωντανή μορφή.</strong> Συντόνισε με τη Νόρα (ο πίνακας υπό την αρμοδιότητα του τμήματός της), με την Όλα στη σιλουέτα κοστουμιού, με τον Μπενουά στο κάδρο, και φέρε το brief του πίνακα στο δωμάτιο νωρίς ώστε να είμαστε όλοι ευθυγραμμισμένοι.</li>
+</ul>
+
+<p style="margin-top:24px;">Μια σημείωση για την <strong>ομάδα του φωτεινού δέρματος</strong>. Η Κριστοφίν, ο Μπατίστ, η Χίλντα, και κάπως η Αμελί μοιράζονται μια γραμματική δέρματος σε όλη την ταινία: δέρμα που απορροφά το φως, που κρατάει τη ζέστη χωρίς να σπάει, που δεν καταρρέει σε ιδρώτα. <em>Αντιμετώπισέ τους ως ένα αθόρυβο σύνολο σωματικής κυριαρχίας.</em> Το δέρμα τους κάνει την ίδια δουλειά-επιχείρημα ακόμη και όταν δεν είναι στην ίδια σκηνή. Κράτα τους συλλογικά στη δουλειά αναφοράς σου, όχι μόνο μεμονωμένα.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 10 -->
+<div class="section section-careful">
+<div class="section-header">
+<span class="section-number">10</span>
+<h2 class="section-title">Αυτοτραυματισμός και Σημάδια Αγωνίας / <em>Ελαφρά, με Φροντίδα</em></h2>
+<span class="section-sub">Μια σύντομη, προσεκτική ενότητα, η συγκράτηση είναι το επίπεδο</span>
+</div>
+<div class="section-body">
+<p>Η ταινία κρατάει το γεγονός του αυτοτραυματισμού της Αντουανέτ χωρίς να το κάνει το θέμα οποιασδήποτε μεμονωμένης σκηνής. <strong>Η ελαφρότητα είναι το επίπεδο.</strong> Σηκώνουμε άμεσα από αυτό που το σενάριο ήδη μας δείχνει, και επεκτείνουμε μόνο με μια αθόρυβη χούφτα ελαφρών προτάσεων στις οποίες μπορείς να χτίσεις. Τίποτα εδώ δεν πρέπει ποτέ να γίνει εντυπωσιαστικό. <em>Το σώμα δεν είναι εδώ για να τιμωρηθεί από την εικόνα. Το σώμα είναι εδώ για να πει την αλήθεια.</em></p>
+
+<p style="margin-top:18px;">Οι δύο σταθερές που είναι ήδη στη σελίδα:</p>
+<ul class="threads">
+<li><strong>Η σκηνή του ματσέτε νωρίς.</strong> Όπου το ματσέτε μπαίνει στον κόσμο της ταινίας ως εργαλείο που γίνεται όργανο. Καθιερώνει την παρουσία αιχμηρών αντικειμένων στο νοικοκυριό και στο χέρι της, χωρίς καμία ρητή ενέργεια αυτοτραυματισμού. Ο θεατής καταγράφει τη δυνατότητα.</li>
+<li><strong>Σκηνή 79, η Κριστοφίν σηκώνει τη φούστα της Αντουανέτ.</strong> "Μακριές λευκές γραμμές που τρέχουν κατά μήκος του μηρού της Αντουανέτ, φρέσκες." Αυτή είναι η μοναδική αποκάλυψη του ίδιου του αυτοτραυματισμού στη σελίδα. <em>Η Κριστοφίν είναι η μόνη στην οποία επιτρέπεται να τις δει.</em> Η αξιοπρέπεια του δείγματος είναι το νόημα. Τις βλέπουμε μία φορά. Δεν εκτίθενται ξανά.</li>
+</ul>
+
+<p style="margin-top:18px;">Ένα μικρό σύνολο <strong>περαιτέρω ελαφρών προτάσεων</strong>, που προτείνονται για ανάγνωσή σου. Αφαίρεσε, αντάλλαξε ή πρόσθεσε. Η αρχή είναι η ίδια: αχνή, ιδιωτική, μη προβεβλημένη, παρούσα.</p>
+<ul class="threads">
+<li><strong>Αχνές παλαιότερες επουλωμένες ουλές στους καρπούς.</strong> Λίγες λεπτές γραμμές, εδώ και καιρό κλεισμένες, αναγνώσιμες μόνο σε close-up και μόνο όταν ο καρπός φαίνεται. <em>Παλιές πληγές, όχι πια φρέσκες.</em> Επικοινωνεί ότι τα σημάδια στον μηρό στη Σκηνή 79 δεν είναι τα πρώτα.</li>
+<li><strong>Μια μισοδαγκωμένη επωνυχίδα στο ίδιο το χέρι της Αντουανέτ.</strong> Αδελφικός νευρωτικός μηχανισμός με τον αντίχειρα του Ρότσεστερ. Μικρός. Συγκεκριμένος. Διαβάζεται ως σώμα που γυρίζει προς τα μέσα κάτω από πίεση. Διαφορετικός σε τόνο από τον δικό του, ο δικός του είναι αγωνία, ο δικός της είναι το πιο αθόρυβο γεγονός ενός σώματος εκπαιδευμένου να βρίσκει την ίδια του την επιφάνεια όταν ο κόσμος είναι υπερβολικός.</li>
+<li><strong>Το σήμα που μόλις διακρίνεται στους αστραγάλους.</strong> Όταν είναι ξυπόλητη στη σοφίτα στη Σκηνή 99, βραχέως, πριν δέσει το σχοινί τους καρπούς της, οι αστράγαλοί της μπορούν να κουβαλάνε τα πιο αχνά παλιά σημάδια. Διάβασέ το μία φορά και όχι ξανά. <em>Το σώμα θυμάται.</em></li>
+<li><strong>Ένα μοναδικό μικρό σημάδι που αγγίζει όταν είναι αναστατωμένη.</strong> Μια χειρονομία αυτο-κατευνασμού περισσότερο από ενεργό αυτοτραυματισμό, ένα δάχτυλο που επιστρέφει σε μια επουλωμένη γραμμή στον καρπό ή στο εσωτερικό του πήχη όταν είναι ανήσυχη. Το χέρι πάει στο ίδιο μικρό σημείο κάθε φορά. <em>Το σώμα να βρίσκει τη δική του μαρτυρία.</em> Αυτή είναι η πιο εσωτερική από τις προτάσεις και μπορεί να είναι η πιο δυνατή.</li>
+</ul>
+
+<p style="margin-top:18px;">Μερικές αρχές που πρέπει να κρατήσεις σε όλες αυτές.</p>
+<ul class="threads">
+<li><strong>Ακρίβεια και αξιοπρέπεια, ποτέ θέαμα.</strong> Τα σημάδια είναι ιδιωτικές πληγές, αρχείο σώματος, οικεία μαρτυρία μιας εσωτερικότητας που δεν εκθέτουμε. Δεν είναι τρόμος. Δεν είναι κοσμητικό. Είναι η αλήθεια του σώματος που κουβαλιέται διακριτικά.</li>
+<li><strong>Δείξε μία φορά, μην εκθέσεις ξανά.</strong> Η Σκηνή 79 είναι η μοναδική πλήρης αποκάλυψη. Άλλες στιγμές είναι ματιές, μισο-αναγνώσεις, υπαινιγμοί σε close-up που το κοινό μπορεί ή όχι να καταγράψει συνειδητά.</li>
+<li><strong>Καμία ανάγνωση τρέλας.</strong> Όλη η παρέμβαση της ταινίας είναι να αρνηθεί το πλαίσιο της "τρελής στη σοφίτα". <em>Τα σημάδια δεν είναι μαρτυρία τρέλας.</em> Είναι μαρτυρία ενός σώματος που έχει κουβαλήσει περισσότερα από όσα μπορεί να αντέξει, σε έναν κόσμο που δεν του έδωσε άλλους τρόπους να κουβαλήσει.</li>
+<li><strong>Ηθική φροντίδας γύρω από την ηθοποιό.</strong> Συντόνισε προσεκτικά μαζί της, με την υποστήριξη οικειότητας και τη συνέχεια. Τα σημάδια είναι μια πράξη που κάνουμε μαζί μαζί της, όχι ένα εφέ που εφαρμόζουμε πάνω της.</li>
+</ul>
+
+<p style="margin-top:18px;">Πέρα από τον αυτοτραυματισμό της Αντουανέτ, κράτα τα σχετικά <strong>σημάδια αγωνίας</strong> με την ίδια φροντίδα: <em>η ευθραυστότητα του Πιέρ, τα καμένα μαλλιά και χέρια της Αννέτ, το αίμα της Αντουανέτ μετά την πέτρα της Τία, οι κηλοειδείς ουλές του Μπατίστ, τα δαγκώματα στον βραχίονα του Ρότσεστερ, τα σημάδια σχοινιού στους καρπούς της Αντουανέτ στη Σκηνή 99, ο μώλωπας ή η ωχρότητα από το βίαιο τάισμα στις Σκηνές 94–95.</em> Όλα τα σημάδια αγωνίας, ουλές, εγκαύματα, σημάδια συγκράτησης και θεσμικά σήματα αντιμετωπίζονται με ακρίβεια και αξιοπρέπεια, ποτέ ως θέαμα. <strong>Το σώμα δεν είναι εδώ για να τιμωρηθεί από την εικόνα. Το σώμα είναι εδώ για να πει την αλήθεια.</strong></p>
+
+<div class="script-note"><p><strong>Από το σενάριο:</strong> Σκηνή 44, "Η Νεαρή Αντουανέτ σέρνει την παλάμη της κατά μήκος ενός κοφτερού φύλλου… κοιτάζει κάτω στο αίμα με ικανοποίηση." Σκηνή 50, η Νεαρή Αντουανέτ πιέζει νύχια στον πήχη. Σκηνή 79, "μακριές λευκές γραμμές που τρέχουν κατά μήκος του μηρού της Αντουανέτ, φρέσκες." Σκηνή 78, ιδρώτας και μάσκα χώματος Ρότσεστερ. Σκηνή 84, κηλοειδείς ουλές Μπατίστ. Σκηνή 99, χέρια δεμένα με σχοινί, καμένα πάνω από το κερί.</p></div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 11 -->
+<div class="section section-atlantians">
+<div class="section-header">
+<span class="section-number">11</span>
+<h2 class="section-title">Οι Ατλάντιοι / <em>Βαμμένα Σώματα, Δεύτερα Βλέφαρα, Βαθύς Ωκεανός Γενόμενος Σάρκα</em></h2>
+<span class="section-sub">Ουσιαστική ξεχωριστή προσέγγιση, το μεγάλο σου πείραμα</span>
+</div>
+<div class="section-body">
+<p>Οι Ατλάντιοι είναι το μεγαλύτερο μεμονωμένο δημιουργικό πείραμα του HMUA στην ταινία. Εμφανίζονται στις <strong>Σκηνές 62 και 63</strong>, μέσα στην ακολουθία του φίλτρου αγάπης, ως μορφές που αναδύονται από τον υποβρύχιο κόσμο των Σαργασσών. <em>Εμφανίζονται γυμνοί, κατορθωμένοι μέσω μπογιάς όλου του σώματος σε μπλε-μαύρο.</em> Το "κοστούμι" είναι το ίδιο το βαμμένο δέρμα. Δεν υπάρχει ύφασμα. Δεν υπάρχει styling μαλλιών με τη Δυτική έννοια. Υπάρχει σώμα, μπογιά, μαλλιά όπως είναι, και μία συγκεκριμένη επεξεργασία: τα δεύτερα βλέφαρα.</p>
+
+<p style="margin-top:18px;">Το επίπεδο είναι <strong>Αφρο-σουρεαλιστικό και Αφρο-φουτουριστικό ταυτόχρονα</strong>. Είναι μορφές στις οποίες παρελθόν, παρόν και μέλλον συνυπάρχουν. Ο βαθύς ωκεανός γενόμενος σάρκα. Πρόγονοι πριν το σώμα και πρόγονοι που δεν έχουν φτάσει ακόμη. Η Ατλαντίδα ως προγονική μνήμη και μπροστά-αφικνούμενη μορφή. <em>Αυτό είναι ένα από τα λίγα μέρη στην ταινία όπου παρεκκλίνουμε πλήρως και σκόπιμα από τον νατουραλισμό, και η παρέκκλιση πρέπει να κερδίσει τον εαυτό της με φόρτιση και πειθαρχία.</em></p>
+
+<p style="margin-top:18px;"><strong>Το σωστό μπλε-μαύρο σε διαφορετικές αποχρώσεις σκούρου δέρματος.</strong> Αυτή είναι η βασική πρόκληση HMUA της ενότητας, και μία από τις πιο σημαντικές ρυθμίσεις που θα κάνεις στην προετοιμασία. Οι Ατλάντιοι παίζονται από ερμηνευτές σε μια γκάμα σκούρων τόνων δέρματος, και το <em>ίδιο εννοιολογικό μπλε-μαύρο</em> πρέπει να προσγειωθεί με ισοδύναμο βάθος και ζωή στον καθένα τους. Ένα μπλε-μαύρο που διαβάζεται ως ωκεανός-βαθύς σε ένα σώμα μπορεί να διαβαστεί ως επίπεδο ή πολύ-ζεστό σε άλλο. <strong>Φτιάξε ειδικές αποχρώσεις για τον υποτόνο κάθε ερμηνευτή.</strong> Δοκίμασε καθεμία στον φακό του Μπενουά κάτω από πολλούς κόσμους φωτός. Ο βαθύς ωκεανός δεν είναι ένα μοναδικό χρώμα. Έχει λουλάκια μέσα του, μαύρα μέσα του, υπερθαλάσσια μπλε, και το ελαφρύ πράσινο-μπλε που έρχεται όταν το φως διεισδύει λίγα μέτρα κάτω. Χτίσε ένα λεξιλόγιο από μπλε-μαύρα που μοιράζονται μια οικογένεια αλλά μιλάνε σε διαφορετικά σώματα.</p>
+
+<p style="margin-top:18px;"><strong>Τα δεύτερα βλέφαρα, το δεύτερο σετ ματιών.</strong> Ζωγραφισμένα στα κλειστά βλέφαρα. Ανοίγουν και κλείνουν με τα κανονικά μάτια, ή μπορούν να ζωγραφιστούν με τρόπο που υπαινίσσεται ότι παραμένουν ανοιχτά ακόμη και όταν τα κανονικά μάτια κλείνουν. <em>Η πρόκληση είναι να φαίνονται και μυστικιστικά ΚΑΙ πιστευτά ως δεύτερα βλέφαρα.</em> Όχι σκηνογραφικά. Όχι σαν μάσκα. Τα μάτια ζωγραφισμένα στα βλέφαρα πρέπει να φαίνονται σαν να ήταν πάντα μέρος αυτών των σωμάτων, όχι σαν να έχουν προστεθεί. Σχεδίασε δοκιμές με τους ερμηνευτές, με λεπτομερές πινελιάσμα, με πιθανές τεχνικές appliqué ή μεταφοράς. <strong>Δοκίμασε νωρίς κάτω από τον φακό του Μπενουά</strong>, δεύτερα βλέφαρα που δουλεύουν στο τρέιλερ μπορεί να καταρρεύσουν στην οθόνη, και αντιστρόφως. Το μυστικιστικό-και-πιστευτό επίπεδο είναι κάτι που μπορεί να ρυθμιστεί μόνο μέσα από πραγματικές γυρισμένες δοκιμές, όχι μέσα από δουλειά εργαστηρίου.</p>
+
+<p style="margin-top:18px;"><strong>Χρόνος εφαρμογής και συνέχεια.</strong> Η μπογιά όλου του σώματος είναι μακρά διαδικασία. Σχεδίασε για πρώιμες ώρες κλήσης. Σχεδίασε για ειδικούς body paint δίπλα στην βασική σου ομάδα. Σχεδίασε για μπογιά που αντέχει κάτω από νερό (η ακολουθία είναι πραγματική ακολουθία στο νερό) και που αντέχει κάτω από την <em>κατάσταση γυρισμάτων ημέρα-για-νύχτα</em> που πιθανότατα χρησιμοποιούμε για τους Ατλαντίους, όπου εξωτερικό φως ημέρας υφίσταται grade και επεξεργασία για να προσγειωθεί ως βαθύ νυχτερινό νερό. Η μπογιά πρέπει να διαβάζεται ως ωκεανός-βαθιά κάτω από αυτόν τον συγκεκριμένο συνδυασμό φωτισμού και grade, όχι κάτω από ωμό ήλιο. Σχεδίασε για στάδια ξεφτίσματος, μπογιά που έχει στεγνώσει και ραγίσει έναντι μπογιάς που είναι φρεσκο-εφαρμοσμένη έναντι μπογιάς που είναι μισο-ξεπλυμένη. Συντόνισε με stunt και ασφάλεια νερού.</p>
+
+<p style="margin-top:18px;"><strong>Αναφορές που πρέπει να ξεπεράσεις, όχι ως λίστα μιμήσεων αλλά ως βαθύτερες πηγές για συζήτηση.</strong></p>
+
+<ul class="threads">
+<li><strong>Ιθαγενής Καραϊβική σωματογραφία.</strong> <em>Αυτή είναι η βαθύτερη και πιο γεωγραφικά ριζωμένη αναφορά για τους Ατλαντίους μας.</em> Οι παραδόσεις Ταΐνο, Καραϊβίων και Αραουάκ σωματικής σήμανσης χρησιμοποιώντας <strong>roucou</strong> / annatto (κόκκινο, από το <em>Bixa orellana</em>) και <strong>jagua</strong> / genipa (μπλε-μαύρο, από το <em>Genipa americana</em>). Το jagua είναι, χημικά και ιστορικά, μία από τις πιο κοντινές φυτικές πηγές στο μπλε-μαύρο που φανταζόμαστε. Είναι το χρώμα με το οποίο το ιθαγενές Καραϊβικό σώμα έχει βαφτεί για αιώνες. <strong>Αυτό δεν είναι παράθεση, είναι συνέχεια.</strong> Οι Ατλάντιοι κάθονται μέσα σε μια ιθαγενή Καραϊβική γραμμή βαμμένου σώματος, και αυτή η γραμμή έχει σημασία για το βαθύτερο επιχείρημα της ταινίας για το ποιος ήταν εδώ πριν.</li>
+<li><strong>Αρχαία Αιγυπτιακή νεκρική εικονογραφία.</strong> Ιδιαίτερα το βαμμένο μπλε-μαύρο δέρμα ορισμένων θεοτήτων (Όσιρης στο πράσινο-και-μαύρο επίπεδο, τα λαζουρί-μπλε ζωγραφισμένα δέρματα διαφόρων μορφών στη Βίβλο των Νεκρών). <em>Βαμμένο σώμα ως θεότητα, ως πρόγονος, ως αναστημένη μορφή.</em> Οι Αιγυπτιακές παραδόσεις kohl επίσης σχετικές για τα μάτια.</li>
+<li><strong>Γιορούμπα λουλάκι και Adire-σχετική σωματική δουλειά, μασκαρέματα Gelede και Egungun.</strong> Δυτικοαφρικανικές παραδόσεις λουλάκι και βαμμένου-σώματος μασκαρέματος ως συνάντηση-προγόνων. Το βαμμένο σώμα ως σημείο συνάντησης με τους νεκρούς και τους αγέννητους. Τα συγκεκριμένα βαθιά μπλε του Adire βρίσκονται στην ίδια χρωματική οικογένεια στην οποία δουλεύουμε.</li>
+<li><strong>Μάγια σωματογραφία και Maya blue (Bonampak).</strong> Οι τοιχογραφίες Bonampak δείχνουν σώματα Μάγια ζωγραφισμένα σε βαθιά τελετουργικά μπλε, το χημικά αξιοσημείωτο "Maya blue" που έχει κρατήσει το χρώμα του για πάνω από χίλια χρόνια. <em>Μια δεύτερη ιθαγενής-Αμερικανική αναφορά για σώμα σε βαθύ μπλε, παράλληλη με την Καραϊβική.</em></li>
+<li><strong>Νούμπα και Σούρμα σωματογραφία (Σουδάν και Αιθιοπία).</strong> Εξαιρετικές ιστορικές παραδόσεις βαμμένου δέρματος ως τελετουργία, ταυτότητα, ομορφιά και τελετή. Οι Νούμπα ιδιαίτερα για εφαρμογή μπογιάς όλου του σώματος ως καθημερινή και ως τελετουργική.</li>
+<li><strong>Βαμμένα πρόσωπα Gerewol των Wodaabe και παράδοση ώχρας <em>Otjize</em> των Himba.</strong> Παραδόσεις σωματογραφίας ποιμενικών λαών της Δυτικής και Κεντρικής Αφρικής όπου το βαμμένο σώμα είναι το σώμα. Η Otjize συγκεκριμένα για την κόκκινη πάστα ώχρας που τρίβεται στο δέρμα (χρωματικό ξάδερφο του roucou).</li>
+<li><strong>Drexciya.</strong> Το techno project από το Detroit που έχτισε μια Αφρο-φουτουριστική μυθολογία για <em>Μαύρους Ατλαντίδιους κατεβαίνοντες από έγκυες Αφρικανές γυναίκες που πετάχτηκαν στη θάλασσα κατά τη διάρκεια του Περάσματος της Μέσης και έμαθαν να αναπνέουν κάτω από το νερό</em>. Άκουσε τη μουσική. Διάβασε τις σημειώσεις, τη μυθολογία, τους χάρτες. Αυτή είναι μία από τις πνευματικές πηγές των Ατλαντίων ως έννοια σε αυτή την ταινία. <strong>Οι Ατλάντιοι είναι εν μέρει παιδιά της Drexciya.</strong></li>
+<li><strong>Το μακρύ Αφρο-φουτουριστικό έργο του Sun Ra.</strong> Το βαμμένο πρόσωπο, το κοσμικό κοστούμι, ο πρόγονος-που-έρχεται-από-τον-Κρόνο. Κρατημένο ως επίπεδο, όχι αντιγραφή.</li>
+<li><strong>Ellen Gallagher.</strong> Η Drexciya-σχετική δουλειά της με το νερό και τα βαμμένα σώματα. <em>Κρατημένη ελαφρά ως μία παραπόταμος ανάμεσα σε αρκετές</em>, όχι υπερ-επεκταμένη. Μία αναφορά ανάμεσα σε πολλές.</li>
+<li><strong>Music videos της Missy Elliott.</strong> Σημαντική σύγχρονη αναφορά για Αφρο-σουρεαλιστική σωματική εικονογραφία. <em>"She's a Bitch," "Get Ur Freak On," "Pass That Dutch," "Sock It 2 Me," "Lose Control," "We Run This,"</em> και άλλα σε όλη τη δισκογραφία της, υπήρξε μία από τις σπουδαίες αρχιτέκτονες του βαμμένου, προσθετικού, σουρεαλιστικού Μαύρου σώματος στη δημοφιλή εικόνα. Τα σχήματα, οι στιγμές body-paint, τα προσθετικά μάτια και άκρα, τα βαμμένα κοστούμια, ο φουτουρισμός διαποτισμένος με χιούμορ και παιχνίδι. <em>Δες τα όλα.</em> Πολλές από τις κινήσεις Ατλαντίων που κυνηγάμε ζουν στη γραμματική των videos της.</li>
+</ul>
+
+<p style="margin-top:24px;">Σε όλα αυτά, η επικεφαλίδα είναι: <strong>οι Ατλάντιοι δεν είναι ένα εφέ κοστουμιού. Είναι μια παρουσία.</strong> Βαμμένο σώμα ως συνεχές με τις βαθύτερες ιστορίες της Καραϊβικής, της Δυτικής Αφρικής, των αρχαίων Αμερικανών, και ως μπροστά-αφικνούμενο από Detroit techno μυθολογία και σύγχρονο Μαύρο σουρεαλιστικό video. <em>Ο ωκεανός γενόμενος σάρκα, που κρατάει παρελθόν και μέλλον μέσα σε ένα σώμα.</em> Αυτό είναι το brief.</p>
+
+<p style="margin-top:18px;">Συντόνισε με την <strong>Όλα</strong> για την απουσία υφάσματος (το έγγραφό της παραπέμπει τους αναγνώστες εδώ για τη βαθύτερη αντιμετώπιση), με τον <strong>Μπενουά</strong> για φακό και grade και υποβρύχια συμπεριφορά, και με την ομάδα SFX για ασφαλείς για νερό συστάσεις μπογιάς. <strong>Αυτό είναι ένα από τα πειράματα σε αυτή την ταινία που ανυπομονώ περισσότερο να κάνω μαζί σου.</strong> Φέρε προτάσεις. Φέρε δοκιμές. Φέρε μεθόδους που δεν έχω σκεφτεί ακόμη.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 12 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">12</span>
+<h2 class="section-title">Μεγάλες Σύνθετες Σκηνές / <em>Όπου η Σωματική Δουλειά Μοιράζεται</em></h2>
+<span class="section-sub">Πολυ-χαρακτήρες, πολυ-στοιχεία ακολουθίες που κάθονται πέρα από μια μεμονωμένη γραμμή</span>
+</div>
+<div class="section-body">
+<p>Οι χαρακτηριστικές γραμμές στις Ενότητες 06, 07, 08 και 09 καλύπτουν τα μεγάλα σημεία για κάθε πρωταγωνιστή. Μια χούφτα <strong>μεγάλες σύνθετες ακολουθίες</strong> κάθονται ελαφρώς έξω από οποιονδήποτε μεμονωμένο χαρακτήρα και θέλουν να κρατηθούν συλλογικά. Τις κρατάω εδώ ώστε να διαβάζονται ως σύνθετες προκλήσεις σχεδιασμού, όχι μόνο ως σημειώσεις χαρακτήρα.</p>
+
+<ul class="threads">
+<li><strong>Η φωτιά στο Κουλιμπρί (Σκηνές 56–58).</strong> Η μεγαλύτερη μεμονωμένη ακολουθία HMUA στο πρώτο μισό της ταινίας. Καμένα μαλλιά και χέρια της Αννέτ. Η Αννέτ με λευκό νυχτικό, μαλλιά άγρια, λάσπη, γονατιστή, να ουρλιάζει. Το μικρό εύθραυστο σώμα του Πιέρ χαμένο στη φωτιά. <strong>Το βράχος-αίμα</strong>, η Τία ρίχνει την πέτρα, αίμα τρέχει στο πρόσωπο της Νεαρής Αντουανέτ, η Τία αρχίζει να κλαίει, το ίδιο της το χέρι στα δάκρυά της, τα δύο κορίτσια καθρέφτης, ο ήχος ρουφιέται από τη σκηνή. <em>Κράτα την ισοτιμία της πληγής και του δακρύου.</em> Μετά ο παπαγάλος Κόκο στη φωτιά στις κιγκλίδες, η σιωπή του πλήθους, ο Κύριος Μέισον που σπρώχνει την Αννέτ και τον Πιέρ στην άμαξα. Καπνός, στάχτη, αιθάλη, εγκαύματα, μαλλιά τσουρουφλισμένα στις άκρες, πρόσωπα σκουραμένα από καπνό, το λευκό νυχτικό βρώμικο από λάσπη και στάχτη. <strong>Συντόνισε με τη Νόρα (το καιόμενο σπίτι), τον Μπενουά (το φως της φωτιάς σε πρόσωπα), την Όλα (το νυχτικό και τη μετά-καμένη-μαλλιά μετα-έπακο), και την ομάδα SFX.</strong> Πολλαπλά σώματα σε μια ακολουθία, καθένα να κουβαλάει διαφορετικό επίπεδο του ίδιου γεγονότος. Σχεδίασε τη συνέχεια προσεκτικά στο κάψιμο, η τσουρουφλισμένη-μαλλιά Αννέτ, η αιματο-πρόσωπη Αντουανέτ, τα στάχτη-καλυμμένα παιδιά του νοικοκυριού, τα αιθαλο-αγγιγμένα πρόσωπα στο εσωτερικό της άμαξας μετά.</li>
+<li><strong>Η ακολουθία πριν-το-φίλτρο / Ατλάντιοι / λευκή σκόνη (Σκηνές 61–64).</strong> Μια σύνθετη HMUA σκηνή. Λευκή σκόνη στο πάτωμα του υπνοδωματίου. Ο Ρότσεστερ μουσκεμένος στο όραμα της θάλασσας (ιδρώτας ή θαλασσινό νερό ή και τα δύο, βλ. ταξινομία υγρότητας στην Ενότητα 13). <strong>Οι Ατλάντιοι εμφανίζονται στις Σκηνές 62 και 63</strong> με σφραγισμένα μάτια και το δεύτερο σετ ματιών ζωγραφισμένο στα βλέφαρα. Μετά στη Σκηνή 64, ο Ρότσεστερ ξερνάει βίαια, πατάει μέσα από τη λευκή σκόνη, βλέπει την κατσαρίδα λευκασμένη από αυτήν, καλύπτει το πρόσωπο της Αντουανέτ με το σεντόνι. <strong>Έξι επίπεδα HMUA σε αυτό το σύνθετο:</strong> (1) τα βαμμένα σώματα (Ατλάντιοι), (2) τα δεύτερα βλέφαρα, (3) η λευκή σκόνη στα γυμνά πέλματα και χέρια του Ρότσεστερ, (4) η μετά-εμετική ωχρότητα, (5) η λευκασμένη κατσαρίδα (μια μικρή αλλά συγκεκριμένη εικόνα χρώματος-θανάτου), (6) το κοιμώμενο πρόσωπο της Αντουανέτ έτοιμο να καλυφθεί από το σεντόνι. Σχεδίασε ως σύνθετο.</li>
+<li><strong>Η μάσκα χώματος στο δάσος (Σκηνή 78).</strong> Η μεγαλύτερη μεμονωμένη μεταμόρφωση HMUA του Ρότσεστερ στην ταινία. Ήδη στη γραμμή του (Ενότητα 07). Αξίζει να επανα-σημανθεί ως ακολουθία σε επίπεδο σύνθετου: η προσέγγιση από-πίσω-του-κάδρου, τα χέρια που σκάβουν, το μουσκεμένο πουκάμισο, το χώμα που συσσωρεύεται στα χέρια πρώτα μετά στους βραχίονες μετά στο πρόσωπο, μετά η κάμερα φτάνει στο πρόσωπο και ανακαλύπτουμε τη μάσκα. <em>Η μάσκα είναι μια διαδικασία, όχι ένα εφέ.</em></li>
+<li><strong>MASTER OF NONE (Σκηνή 86).</strong> Ήδη στη γραμμή του Ρότσεστερ. Ως σύνθετο: το σώμα μέσα στον κορσέ κάτω από το κολλαρισμένο πουκάμισο, ιδρώτας να διαπερνά, στόμα πολύ γεμάτο, πολλαπλές φωνές, κεριά τριγύρω, σκόροι να πέφτουν στα κεριά, το καφέ ζυμαρικό της πίτας να ξεφλουδίζει κάτω από υγρασία. <strong>Το HMUA διαβάζεται δίπλα στην Όλα (κορσές και ημιδιαφάνεια πουκαμίσου), την ομάδα SFX (οι σκόροι και τα κεριά), και τον Μπενουά (η κοντινή δουλειά σε πρόσωπο και στόμα).</strong></li>
+<li><strong>Η τελετουργία του ποταμού της Κριστοφίν (Σκηνή 76).</strong> Λευκό sarong, χρυσά κοσμήματα, αργό τελετουργικό πλύσιμο στο ποτάμι, μετά η υποβρύχια κραυγή. <em>Μία από τις πιο αθόρυβα υπερβατικές HMUA στιγμές της ταινίας.</em> Υγρό δέρμα, νερό στα μαλλιά, πρόσωπο που εξαφανίζεται κάτω από την επιφάνεια, μάτια κλειστά, στόμα ανοιχτό κάτω από το νερό. Συντόνισε με ασφάλεια νερού. Δοκίμασε τα χρυσά κοσμήματα και το λευκό sarong μαζί κάτω από νερό με τον Μπενουά.</li>
+<li><strong>Η ακολουθία φωτιάς στο τέλος (Σκηνές 99–103).</strong> Κρατημένη στη δική της οριοθετημένη Ενότητα 14 παρακάτω.</li>
+</ul>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 13 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">13</span>
+<h2 class="section-title">Συστήματα Προσοχής / <em>Οι Πειθαρχίες που Διασχίζουν Όλα τα Σώματα</em></h2>
+<span class="section-sub">Μάτια, χέρια, στόμα, υγρότητα, φως, το ξεφτισμένο πρόσωπο, μυρωδιά, αφή</span>
+</div>
+<div class="section-body">
+<p>Πέρα από τις μεγάλες στιγμές, θέλω να σκέφτεσαι σε επίπεδο <strong>συστημάτων</strong>. Αυτές είναι οι πειθαρχίες που διασχίζουν κάθε χαρακτήρα και κάθε σκηνή, και τα πράγματα που, στην εμπειρία μου, ξεχωρίζουν την καλή δουλειά HMUA από την πλήρη συγγραφή ενός σώματος-κόσμου. Καθένα είναι ένας εργαζόμενος άξονας που μπορείς να χτίσεις και να κατέχεις.</p>
+
+<div class="system-block">
+<span class="system-label">Μάτια / Δικό τους Σύστημα</span>
+<p>Όχι πρόσωπο. <strong>Μάτια.</strong> Ποιος κοιτάει άμεσα. Ποιος αποτραβιέται. Ποιον παρακολουθούν. Ποιος βλέπει υπερβολικά πολλά. Ποιον δεν μπορούν πια να δουν σωστά. <em>Υγρασία γύρω από τα μάτια, ερυθρότητα, αϋπνία, διαστολή, σκιά, το ξερό-μάτι κοίταγμα, το διογκωμένο μετά-κλάμα μάτι, το μάτι που έκλαιγε αλλά αρνείται να το δείξει.</em> Η Αντουανέτ στην άμαξα στη Σκηνή 89, μάτια που έχουν ήδη αρχίσει να φεύγουν. Ο Ρότσεστερ στο δωμάτιο ντυσίματος στη Σκηνή 75, μάτια που δεν παραδέχονται πια αυτό που έχουν δει. Η Κριστοφίν στη Σκηνή 24, "Έχω δει αρκετά ήδη παιδί", τα μάτια της είναι όργανο κρίσης και φροντίδας ταυτόχρονα. Η Αννέτ στο flashback στη Σκηνή 59, μάτια "ερμητικά κλειστά, σφιχτό κράτημα στις κιγκλίδες." <strong>Κάθε πρωταγωνιστής έχει διαφορετικό κόσμο-ματιών.</strong> Χτίσε έναν ιδιωτικό χάρτη της κατάστασης ματιών του καθενός σε όλη την ταινία.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Χέρια / Η Σιωπηλή Κατηγορία Σχεδιασμού</span>
+<p>Αυτή μπορεί να είναι η μεγαλύτερη χαμένη ευκαιρία σε πολλές ταινίες και αυτό που θέλω περισσότερο να το πετύχουμε. <strong>Αυτή η ταινία είναι γεμάτη χέρια.</strong> Χέρια κρατάνε νομικά βιβλία (Ρότσεστερ, ο δικαστής). <strong>Χέρια κάνουν συμφωνίες</strong> (Παλιός Κύριος Ρότσεστερ και Ρίτσαρντ Μέισον στη συναλλαγή της προίκας στην αρχή της ταινίας, η χειραψία που κλείνει τη ζωή της Αντουανέτ σε ένα συμβόλαιο πριν συναντήσει τον άνδρα που την αγόρασε). <strong>Χέρια χαιρετάνε</strong> (Ρότσεστερ στη γραμμή υποδοχής στο Θόρνφιλντ στη Σκηνή 90, το προσωπικό που προσφέρει τα χέρια του, η κοινωνική τελετουργία του Αγγλικού νοικοκυριού). Χέρια ιχνηλατούν κύκλους στην παλάμη ενός παιδιού (η Κριστοφίν στη Νεαρή Αντουανέτ, Σκηνή 45). Χέρια τσιμπάνε νύχια (ο αντίχειρας του Ρότσεστερ, η πλάγια πτύχωση του νυχιού). Χέρια πλένουν λινά (η Κριστοφίν και οι γυναίκες, Σκηνή 39). Χέρια κοπανάνε σε γουδί (η Κριστοφίν, Σκηνή 26). Χέρια γραπώνουν μαχαίρια (η Αντουανέτ, Σκηνή 93 να γλιστράει το μαχαίρι από το τραπέζι). Χέρια δένουν καρπούς (η Αντουανέτ στη σοφίτα, Σκηνή 99). Χέρια καλύπτουν στόματα (Ρότσεστερ, Αντουανέτ, Χίλντα με το μαντήλι). Χέρια τραβάνε ύφασμα (ο Ρότσεστερ που τραβάει το σεντόνι πάνω από το πρόσωπο της Αντουανέτ). Χέρια καίνε σχοινί (η Αντουανέτ πάνω από το κερί). Χέρια τρίβουν περιττώματα (Γκρέις και Λία, Σκηνή 96). Χέρια κουβαλάνε φωτιά (η Αντουανέτ στις σκάλες, Σκηνή 102). <em>Τα χέρια είναι όπου η γνώση, το συμβόλαιο και η βία συνεχίζουν να εμφανίζονται.</em></p>
+<p>Τα χέρια πρέπει να είναι μια μεγάλη κατηγορία σχεδιασμού από μόνα τους. <strong>Νύχια, επωνυχίδες, χώμα, αίμα, ξηρότητα, μαλακότητα, σημάδια πίεσης, τρεμούλιασμα, τσίμπημα, ερυθρότητα, στάχτη, νερό, βάμμα, εγκαύματα σχοινιού.</strong> Τα χέρια κάθε πρωταγωνιστή σε όλη την ταινία. Τα χέρια κάθε εργαζόμενου στις σκηνές νοικοκυριού. <em>Τα χέρια κουβαλάνε την πιο οικεία μαρτυρία που κρατάει το σώμα.</em></p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Στόμα / Λαιμός / Αναπνοή / Φωνή</span>
+<p>Το ηχητικό επίπεδο της ταινίας ζει εν μέρει στο HMUA. <strong>Το στόμα δεν είναι μόνο διάλογος.</strong> Είναι όρεξη, άρνηση, κατοχή, τραγούδι, ξόρκι, κραυγή, σιωπή, αναπνοή και ελευθερία. Παρακολούθησε <em>το ξυλάκι μάσησης του Ντάνιελ</em> στο στόμα και ανάμεσα στα δάχτυλα (Σκηνή 37). <em>Τον ξερό λαιμό του Ρότσεστερ</em> όταν ανεβαίνει ο πυρετός και σπάει ο έλεγχός του. <em>Τα χείλη της Αντουανέτ</em> στη ζέστη (γεμάτα, ελαφρώς ανοιχτά, ζωντανά) έναντι κρύου (σκασμένα, μπλε, ξεθωριασμένα). <em>Το στόμα της Κριστοφίν</em> ως εξουσία, τραγούδι, ξόρκι, προειδοποίηση, ευλογία, φιλί. <em>Το βίαιο τάισμα</em> στη σοφίτα στη Σκηνή 94, το κουτάλι ανάμεσα στα χείλη της Αντουανέτ, ο καφέ ζωμός που φτύνεται πίσω στη λευκή ποδιά της Γκρέις. <em>Η υποβρύχια κραυγή</em> στη Σκηνή 76, το στόμα ανοιχτό κάτω από το νερό, ο ήχος που απελευθερώνεται στο νερό σαν τραγούδι φάλαινας. <em>Ο Ρότσεστερ που φωνάζει "Μπέρθα"</em> στη Σκηνή 103 από μέσα στη φωτιά, το στόμα που την έχει μετονομάσει. <em>Το τελευταίο γέλιο της Αντουανέτ</em> καθώς πετάει σπίτι. <strong>Χείλη, δόντια, γλώσσα, η γωνία του στόματος, η γραμμή της γνάθου, ο λαιμός πάνω από την κλείδα.</strong> Το στόμα είναι το κατώφλι ανάμεσα στο σώμα και τον κόσμο.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Μια Ταξινομία Υγρότητας</span>
+<p>Δεν είναι όλο το υγρό ίδιο. Χτίσε την ταξινομία και κράτησέ την. <em>Ιδρώτας. Θαλασσινό νερό. Νερό ποταμού. Βροχή. Δάκρυα. Πυρετικός ιδρώτας. Σεξουαλικός ιδρώτας. Φόβου ιδρώτας. Τελετουργικό νερό. Κρύα υγρασία. Υγρασία σοφίτας. Ιδρώτας φωτιάς.</em> <strong>Καθένα φαίνεται διαφορετικό στο δέρμα και διαβάζεται διαφορετικά στον φακό του Μπενουά.</strong> Ο ιδρώτας είναι λεπτότερος από τη βροχή. Το θαλασσινό νερό αφήνει αλάτι, το νερό του ποταμού όχι. Τα δάκρυα ιχνηλατούν από τη γωνία του ματιού στο μάγουλο και ξεραίνονται σε ένα συγκεκριμένο αλμυρό υπόλειμμα. Ο πυρετικός ιδρώτας είναι πιο κρύος από τον ιδρώτα κόπου. Ο σεξουαλικός ιδρώτας είναι πιο ζεστός και πιο αργός. Ο φόβου ιδρώτας είναι γρήγορος και σταγονωτός. Το τελετουργικό νερό είναι σκόπιμο, εφαρμοσμένο και αργό. Η κρύα υγρασία ζει στην επιφάνεια, η υγρασία σοφίτας ζει στα μαλλιά. Ο ιδρώτας φωτιάς κουβαλάει αιθάλη.</p>
+<p><strong>Ο ιδρώτας του Ρότσεστερ είναι προδοσία. Η υγρότητα της Αντουανέτ μπορεί να είναι περιβαλλοντικός συντονισμός. Το νερό της Κριστοφίν μπορεί να είναι τελετουργία. Η υγρασία της Αγγλίας μπορεί να είναι καταστολή.</strong> Το ίδιο υγρό δεν σημαίνει το ίδιο σε διαφορετικά σώματα σε διαφορετικές σκηνές. Χτίσε την ταξινομία πρακτικά, τι λάδι, τι σπρέι, τι νερό, τι υπόλειμμα παράγει το καθένα.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Δέρμα Κάτω από Διαφορετικούς Κόσμους Φωτός</span>
+<p>Αυτός είναι ο πρακτικός άξονας του δοκιμαστηρίου Μπενουά που βάλαμε εξαρχής. <strong>Το δέρμα δεν θα διαβάζεται το ίδιο κάτω από Καραϊβικό ήλιο, φως κεριού, φως φεγγαριού, θερμική λογική, κόκκινο φως φωτιάς, κρύο Αγγλικό φως ημέρας, σκιά σοφίτας, και αρχειακή/παρεμβολική αφαίρεση.</strong> Σχεδίασε να δοκιμάσεις κάθε πρωταγωνιστή κάτω από κάθε κόσμο φωτός μέσα στον οποίο τους βάζει η ταινία. Το χρώμα που αναμειγνύεις στο τρέιλερ δεν είναι το χρώμα που βρίσκει ο Μπενουά στο grade. <em>Το μακιγιάζ δοκιμασμένο σε απομόνωση θα μας παραπλανήσει. Το μακιγιάζ δοκιμασμένο κάτω από τις πραγματικές γλώσσες φωτός της ταινίας θα μας πει την αλήθεια.</em> Χτίσε ένα ημερολόγιο δοκιμών κάμερας που καλύπτει κάθε μεγάλο κόσμο φωτός πριν ξεκινήσουμε τα κύρια γυρίσματα, και ξανά καθώς πλησιάζουμε κάθε block.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Το Ξεφτισμένο Πρόσωπο</span>
+<p>Μια κανονική ιδέα που αξίζει να κρατηθεί συνειδητά. <em>Μερικές φορές το πιο δυνατό μακιγιάζ είναι το πρόσωπο που έχει χάσει την ικανότητα να εκτελεί τον εαυτό του.</em> Η Αννέτ μετά το Κουλιμπρί. Η Αντουανέτ στη σοφίτα. Ο Ρότσεστερ μετά τον Ντάνιελ. Η Γκρέις μέσα στο καθήκον. <strong>Η ερώτηση γίνεται: πότε ένας χαρακτήρας έχει ακόμη ένα κοινωνικό πρόσωπο, και πότε έχει πέσει αυτό το πρόσωπο;</strong> Το ξεφτισμένο πρόσωπο δεν είναι "χωρίς μακιγιάζ". Είναι η απουσία της κοινωνικής σύνθεσης που κρατούσε ο χαρακτήρας. Το πρόσωπο που έχει σταματήσει να προσπαθεί. Το HMUA κάνει το ξεφτίσιμο σκόπιμα, είναι η δική του κατάσταση, με τους δικούς του κανόνες, και είναι τουλάχιστον τόσο φορτισμένο όσο οποιοδήποτε ενισχυμένο σημείο.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Μυρωδιά ως Αόρατο HMUA</span>
+<p>Αυτό δεν είναι κυριολεκτικά μακιγιάζ, αλλά διαμορφώνει το πώς οι ηθοποιοί ενσωματώνουν τον κόσμο. <strong>Ιδρώτας, καπνός, ρούμι, ποτάμι, μούχλα, λουλούδια, λάδι, μαλλιά, μέταλλο, αίμα, σαπούνι, κόλλα, υγρό μαλλί.</strong> Το κοινό μπορεί να μην το μυρίζει. Οι ηθοποιοί μπορούν. <em>Η μυρωδιά επηρεάζει την ερμηνεία, την οικειότητα και την απέχθεια.</em> Η κουζίνα της Κριστοφίν έχει μυρωδιά. Το σπίτι του Ντάνιελ έχει μυρωδιά. Η σοφίτα έχει μυρωδιά. Το δάσος όπου σκάβει ο Ρότσεστερ έχει μυρωδιά. Μπορούμε να χτίσουμε την οσφρητική ατμόσφαιρα των δωματίων που γυρίζουμε, ελαφρά, σε συντονισμό με τους ηθοποιούς και την ομάδα παραγωγής. <strong>Σκέψου με τη μυρωδιά.</strong> Είναι ένα από τα αθόρυβα εργαλεία σχεδιασμού και αλλάζει πώς ένα σώμα κρατάει τον εαυτό του.</p>
+</div>
+
+<div class="system-block">
+<span class="system-label">Αφή ως Μακιγιάζ / Το Σώμα Καταγράφει την Επαφή</span>
+<p>Κάθε σημείο όπου το σώμα έχει αγγιχτεί, κρατηθεί, αρπαχτεί, βουρτσιστεί, συγκρατηθεί, πλυθεί, θεραπευτεί, ταϊστεί, χαστουκιστεί, δαγκωθεί, ή καλυφτεί. <strong>Το σώμα καταγράφει την επαφή.</strong> Ένας χάρτης αφής της ταινίας, σκηνή προς σκηνή. Η Αμελί που τραβάει τα μαλλιά της Αντουανέτ (Σκηνή 28). Η Κριστοφίν που ιχνηλατεί κύκλους στο χέρι της Νεαρής Αντουανέτ (Σκηνή 45). Ο Ρότσεστερ που καλύπτει το στόμα της Αντουανέτ, μετά η Αντουανέτ που καλύπτει το στόμα του Ρότσεστερ στην ίδια σειρά σκηνών. Ο Ρότσεστερ που σηκώνει τα μανίκια της Αντουανέτ. Σχοινί στους καρπούς της (Σκηνή 99). Η Γκρέις που ταΐζει με τη βία (Σκηνή 94). Η Κριστοφίν που σηκώνει τη φούστα της Αντουανέτ (Σκηνή 79). Η πληγή από την πέτρα της Τία (Σκηνή 58). Η μάσκα χώματος του Ρότσεστερ (Σκηνή 78). Το ξυλάκι μάσησης του Ντάνιελ. Οι κηλοειδείς ουλές του Μπατίστ (Σκηνή 84). Το χαστούκι του Ρότσεστερ στον Μπατίστ (Σκηνή 89). <em>Το HMUA πρέπει να κρατάει έναν χάρτη αφής της ταινίας.</em> Κάποια αγγίγματα αφήνουν ορατά σημάδια, κάποια αφήνουν μόνο μια ελαφρά ερυθρότητα ή ζεστασιά που διαρκεί τη σκηνή, κάποια αφήνουν ένα υπόλειμμα αόρατο στην κάμερα αλλά πραγματικό στο σώμα του ηθοποιού. <strong>Το σώμα θυμάται ότι αγγίχτηκε ακόμα και όταν η κάμερα δεν το βλέπει.</strong></p>
+</div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 14 -->
+<div class="section section-fire">
+<div class="section-header">
+<span class="section-number">14</span>
+<h2 class="section-title">Η Σοφίτα και η Φωτιά / <em>Στραγγισμένη, Απογυμνωμένη, Τυλιγμένη σε Κόκκινο, Απελευθερωμένη</em></h2>
+<span class="section-sub">Η τελευταία κίνηση στο σώμα</span>
+</div>
+<div class="section-body">
+<p>Το τέλος της ταινίας είναι, σε όρους HMUA, ένα ταξίδι <strong>προοδευτικού στραγγίσματος ακολουθούμενου από χρωματική απελευθέρωση</strong>. Η Αντουανέτ σταδιακά αδειάζει από ζεστασιά, λάμψη και Καραϊβικό χρώμα από το κρύο της Αγγλικής σοφίτας. Μετά, καθώς η φωτιά παίρνει το σπίτι, το χρωματικό φως γύρω της επιστρέφει χρώμα στο δέρμα της, αλλά το χρώμα έρχεται τώρα από έξω, από το καιόμενο σπίτι και το κόκκινο φως που την τυλίγει, όχι από την εσωτερική αρμονία του σώματος. Το σώμα γεμίζει με φως στο οποίο έχει επιλέξει να μπει.</p>
+
+<p style="margin-top:18px;"><strong>Το σώμα της σοφίτας, Σκηνές 91–99.</strong></p>
+<ul class="threads">
+<li><strong>Σκηνή 91.</strong> Σπρωγμένη στη σοφίτα από τη Γκρέις και τη Λία. Μώλωπες ή σημάδια πίεσης ορατά στον μηρό, βραχίονα, λαιμό όπου την έχουν αρπάξει. Μαλλιά μερικώς να ξεφεύγουν από το ταξιδιωτικό της σκουφί. Μάτια διάπλατα.</li>
+<li><strong>Σκηνή 93.</strong> Λευκή από το κρύο, χείλη μπλε. Καραϊβικό σώμα μέσα στην Αγγλική κρύα. <strong>Η ωχρότητα εδώ δεν είναι στυλαρισμένη, είναι στραγγισμένη.</strong> Μαλλιά πεσμένα. Δέρμα σαν χαρτί. Το σάλι τοποθετείται και τινάζεται. Το γεγονός της άρνησής της κρατιέται στο πρόσωπο.</li>
+<li><strong>Σκηνή 94.</strong> <strong>Δύο πλεξούδες, η μία μακρύτερη από την άλλη.</strong> Η ομοιοκαταληξία με την Αννέτ από το flashback φυλάκισης στη Σκηνή 59. Μαλλιά ως κληρονομιά, μαλλιά ως κλείσιμο ενός κύκλου. Οι πλεξούδες είναι το ορατό σημάδι ότι η κόρη είναι τώρα στο ίδιο δωμάτιο που ήταν η μητέρα.</li>
+<li><strong>Σκηνές 94–95.</strong> Βίαιο τάισμα. Χείλη που αναγκάζονται να ανοίξουν από το κουτάλι. Ζωμός πιτσιλισμένος στη λευκή ποδιά της Γκρέις. Η Αντουανέτ επώδυνα αδύνατη, χείλη ξερά, δόντια ξερά, μάτια άδεια. <em>Σκληρά, μη ρομαντικά, θεσμικά.</em></li>
+<li><strong>Σκηνή 96.</strong> Τρίψιμο περιττωμάτων. <strong>Η Αντουανέτ κρατάει αξιοπρέπεια</strong> ενώ οι υπηρέτριες αηδιάζουν. Απόφυγε να κάνεις αυτό μια εικόνα "βρώμας τρελής". Η αντίθεση είναι ο εξευτελισμός του δωματίου ενάντια στην αθόρυβη άρνηση του σώματός της. <em>Το πρόσωπό της είναι το σώμα της αντίστασης.</em></li>
+<li><strong>Σκηνή 97.</strong> Επίσκεψη Ρίτσαρντ Μέισον. Επώδυνα αδύνατη και εύθραυστη. Μετά βρίσκει εσωτερική δύναμη και επιτίθεται στον Ρίτσαρντ. Αίμα. Ευθραυστότητα σε δύναμη μέσα σε μία σκηνή. Το αίμα ζει στο πρόσωπό της, στο πρόσωπό του και στο τραπέζι.</li>
+<li><strong>Σκηνή 99.</strong> Λευκό νυχτικό, χέρια δεμένα με σχοινί. Περπατάει την περίμετρο. <strong>Καίει το σχοινί πάνω από το κερί.</strong> Παρακολούθησε τα σημάδια σχοινιού στους καρπούς μετά, αυτά είναι υπόλειμμα (Ενότητα 04). Οι καρποί κουβαλάνε τη σύντομη βιογραφία του σχοινιού. Το δωμάτιο υποχωρεί στη σκιά γύρω της. <em>Το στραγγισμένο σώμα έτοιμο να γεμίσει με φως.</em></li>
+</ul>
+
+<p style="margin-top:18px;"><strong>Το σώμα της φωτιάς, Σκηνές 100–103.</strong></p>
+<ul class="threads">
+<li><strong>Σκηνή 100–101.</strong> Περπατάει μέσα από τον διάδρομο των πινάκων. Ανάβει την άκρη του κόκκινου τραπεζομάντηλου. <em>Η πρώτη ζεστή ερυθρότητα επιστρέφει στο δέρμα της.</em> Όχι λάμψη, αλλά ζέστη. Το σώμα που ήταν κρύο για όλο το Αγγλικό μέρος αρχίζει να παίρνει χρώμα ξανά από έξω.</li>
+<li><strong>Σκηνή 102.</strong> Μεγάλη σκάλα, φωτισμένη σε πορφυρό. Lady Liberty, κρατώντας μια φλεγόμενη δάδα. <strong>Τυλιγμένη σε κόκκινο φως.</strong> Το πρόσωπο τρεμοπαίζει ανάμεσα σε κόκκινο και πορτοκαλί. Μαλλιά φωτισμένα από κάτω. Χείλη επιτέλους ξαναχρωματισμένα. <em>Το δέρμα της παίρνει το χρώμα της φωτιάς.</em> Η χρωματική ανάκαμψη είναι ολοκληρωτική. Δοκίμασε κάτω από πορφυρό φως νωρίς με τον Μπενουά ώστε να ξέρουμε από τι λευκό ξεκινάμε και τι κόκκινο παίρνει το δέρμα.</li>
+<li><strong>Σκηνή 103.</strong> Επάλξεις. <strong>Μαλλιά να πετάνε πίσω της στον άνεμο.</strong> Lady Liberty. Το σώμα γίνεται ουρανός. Πρόσωπο φωτισμένο από τη φωτιά από κάτω και το βαθύ πορτοκαλί φεγγάρι από πάνω. <em>Αυτή είναι η τελική HMUA ηρωική εικόνα, όχι τρέλα, όχι θάνατος, αλλά απελευθέρωση.</em> Τα μαλλιά που πετάνε είναι το κλείσιμο της μητρικής γραμμής, τα μαλλιά της Αννέτ που πετάγονταν πίσω της στη βεράντα γίνονται τα μαλλιά της Αντουανέτ που πετάγονται πίσω της στις επάλξεις. <strong>Η πτήση είναι μητέρα και κόρη ταυτόχρονα.</strong></li>
+<li><strong>Μέσα στη φωτιά.</strong> Ο Ρότσεστερ που βήχει, που φωνάζει Μπέρθα. Θερμικός κορεσμός: ο Ρότσεστερ γίνεται λευκή σιλουέτα ενάντια στο πιο σκούρο φόντο, μετά το φόντο γίνεται λευκό και τον καταπίνει. <em>Η τελευταία ανάγνωση του HMUA για αυτόν είναι ιδρώτας, αιθάλη, και ένα πρόσωπο που ξεφτίζει από τη ζέστη.</em></li>
+<li><strong>Η πτήση σπίτι.</strong> Μετά το πήδημα, η Αντουανέτ πετάει σπίτι μέσα από το βαθύ πορτοκαλί φεγγάρι, την καρδιά του δάσους, τον κήπο του Κουλιμπρί, τη φυσική πισίνα, το δέντρο φλαμπουαγιάν. <strong>Είμαστε στην POV της εδώ, δεν την κοιτάμε.</strong> Το κοινό δεν βλέπει το σώμα της σε αυτή την τελική σύνθεση, το κοινό βλέπει αυτό που βλέπει εκείνη καθώς επιστρέφει. <em>Η τελευταία ανάγνωση HMUA γι' αυτήν είναι επομένως η στιγμή στις επάλξεις, πριν το πήδημα.</em> Το μακιγιάζ της απελευθέρωσης ζει εκεί: χείλη επιτέλους ακίνητα, μάτια επιτέλους ακίνητα, το σώμα που κουβαλούσε τα πάντα για δύο ώρες φτάνει επιτέλους σε ξεκούραση. Μετά από αυτό, το σώμα είναι έξω από το κάδρο, αυτό που παραμένει είναι ο κόσμος μέσα από τον οποίο πετάει πίσω.</li>
+</ul>
+
+<p style="margin-top:18px;"><strong>Πρακτικές παρατηρήσεις.</strong> Πυρασφαλείς εκδοχές οποιωνδήποτε στοιχείων HMUA (λάδια, υπολείμματα, μπογιές, προϊόντα μαλλιών) που χρησιμοποιούνται στις ακολουθίες της σκάλας και των επάλξεων. Συντόνισε στενά με SFX, με stunt, και με τη συνάντηση ασφάλειας για τη δουλειά με το κερί στη Σκηνή 99 (αληθινή φλόγα, αληθινό κάψιμο σχοινιού). Σχεδίασε μια ειδική δοκιμή κάμερας κάτω από πορφυρό φως νωρίς στην προετοιμασία, η χρωματική μεταμόρφωση είναι μία από τις πιο επικίνδυνες HMUA ακολουθίες και πρέπει να ξέρουμε ακριβώς πώς συμπεριφέρεται το δέρμα πριν την κλειδώσουμε.</p>
+
+<div class="script-note"><p><strong>Από το σενάριο:</strong> Σκηνή 93, "Η ΑΝΤΟΥΑΝΕΤ είναι λευκή από το κρύο, χείλη μπλε." Σκηνή 94, "Τα μαλλιά της έχουν δεθεί σε 2 πλεξούδες, η μία μακρύτερη από την άλλη." Σκηνή 97, "Είναι τώρα επώδυνα αδύνατη και εύθραυστη." Σκηνή 99, "Η ΑΝΤΟΥΑΝΕΤ, με ένα λευκό νυχτικό, περπατάει την περίμετρο του δωματίου… Τα χέρια της είναι τώρα δεμένα μαζί με σχοινί." Καίει το σχοινί πάνω από το κερί. Σκηνή 102, μεγάλη σκάλα φωτισμένη σε πορφυρό, "Lady Liberty," κρατώντας μια φλεγόμενη δάδα. Σκηνή 103, επάλξεις, "μια γραμμή από φλόγες στέκεται προσοχή πίσω της," "τα μαλλιά της να πετάνε πίσω της στον άνεμο." Πηδάει. Πετάει σπίτι μέσα από το βαθύ πορτοκαλί φεγγάρι και το δέντρο φλαμπουαγιάν.</p></div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 15 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">15</span>
+<h2 class="section-title">Πρακτική Συνέχεια / <em>Το Τόξο Επιδερμίδας, ο Χάρτης Σώματος, Πολλαπλασιασμός, Γήρανση</em></h2>
+<span class="section-sub">Τα εργαζόμενα πλαίσια να χτίσεις και να κατέχεις</span>
+</div>
+<div class="section-body">
+<p>Το σώμα σε αυτή την ταινία κάνει τόσο συγκεκριμένη δουλειά, και το ίδιο σώμα κινείται μέσα από τόσες συνθήκες, που ένα σύνολο εργαζόμενων πλαισίων συνέχειας πέρα από τη στάνταρ συνέχεια HMUA παραγωγής θα είναι χρήσιμο. Χτίσε το στο πρόγραμμα και τον προϋπολογισμό προετοιμασίας νωρίς.</p>
+
+<p style="margin-top:18px;"><strong>1. Το τόξο επιδερμίδας, γεγονός προγραμματισμού και πλαίσιο παρακολούθησης.</strong> Γυρίζουμε το <strong>Αγγλικό τέλος πρώτα</strong> και το <strong>Καραϊβικό μέρος μετά, στα Μπαρμπάντος</strong>. Η ηθοποιός που παίζει την Αντουανέτ θα είναι μαζί μας στην Αγγλία στην αρχή, πιο χλωμή και πιο κρύα στο σώμα, και στα Μπαρμπάντος αργότερα, πιο ζεστή και πιο ηλιοκαμένη. <em>Η φυσική μετατόπιση χαρτογραφείται πάνω στο αφηγηματικό τόξο σχεδόν ακριβώς.</em> Η δουλειά μας είναι να την παρακολουθήσουμε και να την χαρτογραφήσουμε. Χτίσε έναν χάρτη συνέχειας της επιδερμίδας της σε όλο το σενάριο (κάθε σκηνή, με σημειώσεις HMUA για το τι θα προσθέσουμε ή θα αφαιρέσουμε από τη φυσική της κατάσταση για να προσγειώσουμε κάθε σκηνή στο σωστό σημείο του τόξου). <strong>Εξίσου αυτό πρέπει να γίνεται για κάθε χαρακτήρα του οποίου το ταξίδι διασχίζει τη γεωγραφία.</strong> Ο Ρότσεστερ, η Κριστοφίν, ο Μπατίστ, η Αμελί, η Χίλντα, ο Ντάνιελ, όλοι έχουν έναν ελαφρώς διαφορετικό χάρτη, και κάθε χάρτης έχει σημασία.</p>
+
+<p style="margin-top:18px;"><strong>2. Ο σωματικός χάρτης συνέχειας.</strong> Κάθε πρωταγωνιστής χρειάζεται έναν ιδιωτικό χάρτη (μόνο εσύ και η ομάδα σου) του <em>τι συνέβη στο δέρμα χθες, τι έχει επουλωθεί, τι σημάδι παραμένει, τι είναι κρυμμένο, τι χειροτερεύει, τι καλύπτεται, τι ο χαρακτήρας προσποιείται ότι δεν αισθάνεται</em>. Ιδιαίτερα σημαντικό για τον Ρότσεστερ, την Αντουανέτ, την Αννέτ και τον Ντάνιελ. Ο χάρτης είναι η ιδιωτική σου νοημοσύνη, θα κρατήσει τη συνέχεια συνεκτική σε γυρίσματα εκτός σειράς και θα κρατήσει την ερμηνεία ριζωμένη για τους ηθοποιούς. <strong>Ενημέρωνέ τον καθημερινά.</strong></p>
+
+<p style="margin-top:18px;"><strong>3. Πολλαπλασιασμός και καταστάσεις ξεφτίσματος.</strong> Κάθε πρωταγωνιστής θα χρειαστεί εκδοχές του εαυτού του σε διαφορετικές υλικές καταστάσεις. Κάποιες θα χρειαστούν προ-χτισμένα στρώματα, κάποιες θα χρειαστούν εφαρμογή την ημέρα, κάποιες και τα δύο. <em>Σχεδίασε εκ των προτέρων για:</em></p>
+<ul class="threads">
+<li><strong>Καθαρό.</strong> Ηρωική εκδοχή, μόλις τελειωμένη, το σώμα όπως "υποτίθεται" ότι είναι.</li>
+<li><strong>Υγρό.</strong> Δοκιμασμένο για νερό. Οι σκηνές της πισίνας, το ποτάμι, η βροχή, η υποβρύχια δουλειά.</li>
+<li><strong>Ιδρώτα-σημαδεμένο.</strong> Προ-εφαρμοσμένο και ανανεώσιμο. Ο χρόνιος ιδρώτας του Ρότσεστερ. Η περιβαλλοντική υγρότητα της Αντουανέτ. Ο παγιδευμένος στη ζέστη ιδρώτας του Ντάνιελ.</li>
+<li><strong>Λάσπη-σημαδεμένο.</strong> Χέρια, στριφώματα μαλλιών, πρόσωπα. Το φόρεμα του ορεινού χωριού, το λεκιασμένο από την Τία ντύσιμο, το χώμα του δάσους.</li>
+<li><strong>Κατάσταση μάσκας χώματος.</strong> Το πλήρες χτίσιμο της Σκηνής 78, σχεδιασμένο με αφιερωμένο χρόνο και πρόβα.</li>
+<li><strong>Καπνός / αιθάλη.</strong> Η φωτιά στο Κουλιμπρί (παιδική ηλικία) και η φωτιά στο Θόρνφιλντ (τέλος). Διαφορετικοί καπνοί. Διαφορετικά υπολείμματα.</li>
+<li><strong>Βαμμένη κατάσταση.</strong> Οι Ατλάντιοι. Πολλαπλές αποχρώσεις. Πολλαπλές συνεδρίες εφαρμογής. Ασφαλές για νερό.</li>
+<li><strong>Στραγγισμένο / κρύο.</strong> Το σώμα της σοφίτας. Χτισμένο σε πολλαπλά στάδια εξέλιξης καθώς χειροτερεύει η Αντουανέτ.</li>
+<li><strong>Τελική φωτιά / φασματική.</strong> Πορφυρά φωτισμένη, ερυθρότητα από ζέστη, μαλλιά να πετάνε. Δοκιμασμένο κάτω από το πορφυρό φως του Μπενουά.</li>
+<li><strong>Επανεκκίνηση συνέχειας.</strong> Πολλαπλές πανομοιότυπες βασικές καταστάσεις για σκηνές που γυρίζονται σε πολλαπλές ημέρες, όπου η φθορά πρέπει να παραμείνει σταθερή.</li>
+</ul>
+
+<p style="margin-top:18px;"><strong>4. Γήρανση και προσθετικά όπου χρειάζεται.</strong></p>
+<ul class="threads">
+<li><strong>Νεαρότερη Κριστοφίν</strong> στα flashbacks της παιδικής ηλικίας. Διακριτική μείωση ηλικίας χρησιμοποιώντας έναν ελαφρύ συνδυασμό τεχνικής HMUA <em>συν</em> φωτισμό / μαλλιά / κοστούμι, ρυθμισμένα μαζί με τον Μπενουά. Όχι βαριά προσθετική δουλειά. Διάβασε δίπλα στην Ενότητα 08.</li>
+<li><strong>Η ευθραυστότητα του Πιέρ.</strong> Διάβασε δίπλα στην Ενότητα 09. Τρυφερή ωχρότητα, λεπτά μαλλιά, η λεβάντινη σκιά κάτω από το μάτι. Ομορφιά στη μικρότητα, όχι την αρρώστια.</li>
+<li><strong>Οι κηλοειδείς ουλές του Μπατίστ.</strong> Διάβασε δίπλα στην Ενότητα 09. Προσεκτική προσθετική / stipple δουλειά. Συντόνισε με τον ηθοποιό και με την ιστορική ευαισθησία της στιγμής.</li>
+<li><strong>Καμένα μαλλιά και χέρια της Αννέτ</strong> (μετά τη φωτιά Κουλιμπρί). Πρακτικό κάψιμο / θεραπευμένα μαλλιά, προσεκτική δουλειά χεριών. Το κάψιμο δεν χρειάζεται να στυλάρεται με τη γλώσσα του τρόμου για να προσγειωθεί.</li>
+<li><strong>Γκρι στους κροτάφους του Ρότσεστερ</strong> στο τελικό Αγγλικό μέρος. Μικρό, υποβλητικό, όχι στυλαρισμένο γήρανση.</li>
+<li><strong>Επιδείνωση της Αντουανέτ στη σοφίτα.</strong> Πολλαπλά στάδια. Χτισμένη σε όλη την ακολουθία της σοφίτας ως εξέλιξη.</li>
+<li><strong>Body paint Ατλαντίων.</strong> Πολλαπλές ειδικές αποχρώσεις για διαφορετικούς υποτόνους ερμηνευτών. Ασφαλής για νερό σύσταση. Μακριές κλήσεις εφαρμογής.</li>
+</ul>
+
+<p style="margin-top:18px;"><strong>5. Ηθική φροντίδας στο δωμάτιο.</strong> Σημάδια αγωνίας, ουλές, εγκαύματα, σημάδια συγκράτησης, body paint, οικεία δουλειά, όλα προσεγγίζονται με συγκατάθεση, αξιοπρέπεια και σαφή πρωτόκολλα. <em>Το σώμα δεν είναι εδώ για να τιμωρηθεί από την εικόνα.</em> Συντόνισε με υποστήριξη οικειότητας, με τις προτιμήσεις των ίδιων των ηθοποιών, με την ομάδα παραγωγής. Χτίσε μια εργαζόμενη κουλτούρα στο τρέιλερ σου όπου οι ηθοποιοί ξέρουν ότι έχουν εξουσία πάνω στα δικά τους σώματα και όπου τα σημάδια που κάνουμε γίνονται μαζί τους.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 16 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">16</span>
+<h2 class="section-title">Σταυρώματα / <em>Το HMUA μέσα στην Ολική Mise en Scène</em></h2>
+<span class="section-sub">Το σώμα σε ενεργή συζήτηση με κάθε άλλο τμήμα</span>
+</div>
+<div class="section-body">
+<p>Δουλεύω σε <strong>mise en scène</strong>, που σημαίνει ότι κάθε στοιχείο στο κάδρο συνθέτει το επιχείρημα μαζί. <strong>Το HMUA δεν μπορεί να κάθεται ξεχωριστά.</strong> Οι επιλογές σου προσγειώνονται άμεσα στη δουλειά όλων των άλλων. Οι επιλογές τους προσγειώνονται άμεσα στη δική σου. Το σώμα είναι μία φωνή σε ένα στενά-ακούον σύνολο.</p>
+
+<p><strong>HMUA και Κοστούμι (Όλα).</strong> Το πιο κοντινό από όλα τα τμήματα στο δικό σου. <em>Η Όλα κι εσύ συν-σχεδιάζετε ουσιαστικά το σώμα.</em> Οι επιλογές σου επηρεάζουν το ύφασμά της (ο ιδρώτας που σκουραίνει το λινό, το αλάτι που αφήνει αχνό περίγραμμα, το χώμα κάτω από τα νύχια που καταλήγει σε μια μανσέτα, το σημάδι που αφήνει ένας κορσές σε έναν θώρακα). Οι επιλογές της επηρεάζουν το δέρμα σου (η ερυθρότητα στο πίσω μέρος του λαιμού όπου κάθεται το μαντήλι, το ελαφρύ τέντωμα των λοβών της Κριστοφίν από τα σκουλαρίκια της, τα σημάδια που αφήνει το σχοινί στους καρπούς της Αντουανέτ, ο μώλωπας όπου την άρπαξαν η Λία και η Γκρέις στη Σκηνή 91, η μάσκα χώματος συντονισμένη με το μουσκεμένο πουκάμισο). Ηρωικά αντικείμενα σημαδεμένα στα δύο έγγραφα και που πρέπει να παρακολουθηθούν μαζί: <strong>το μαντήλι λαιμού, ο κορσές, τα σκουλαρίκια και το μαντήλι κεφαλιού της Κριστοφίν, το ξυλάκι μάσησης του Ντάνιελ, το σχοινί στους καρπούς της Αντουανέτ, η καμπάνα, το ματσέτε, το λευκό νυχτικό, η λευκή σκόνη.</strong> Σχεδίασε μαζί, σκηνή προς σκηνή, τι δείχνει το σώμα στην κάμερα. Τα όρια ανάμεσά μας είναι εργαζόμενα όρια, όχι σιλό. Λεπτομερίζουμε δια μέσου, στο πνεύμα των τμημάτων που είναι σε συζήτηση.</p>
+
+<p><strong>HMUA και Σχεδιασμός Παραγωγής (Νόρα).</strong> Οι εσωτερικοί χώροι, οι επιφάνειες, οι τοίχοι, τα κρεβάτια, τα γουδιά, τα κεριά, η λάσπη, η στάχτη, τα κατώφλια και τα δωμάτια που χτίζει η Νόρα είναι τα περιβάλλοντα μέσα από τα οποία περνάνε τα σώματά σου, και το υπόλειμμα αυτών των περιβαλλόντων μένει στα σώματα. Το σφραγισμένο κουτί ζέστης του Ντάνιελ αφήνει ζέστη στο δέρμα του. Η κρύα της σοφίτας αφήνει μπλε στα χείλη της Αντουανέτ. Ο αέρας καφέ-και-γουδιού της κουζίνας αφήνει τη συγκεκριμένη εργαζόμενη φωτεινότητα της Κριστοφίν. <em>Συντόνισε με τη Νόρα ιδιαίτερα σε:</em> τον πίνακα της Κόρης του Μυλωνά (δούλεψε με το brief του πίνακα), την κουζίνα και το υπνοδωμάτιο της Κριστοφίν (η τάξη γύρω από το σώμα της ταιριάζει με την τάξη πάνω στο σώμα της, διάβασε την Πρόκληση Έκτη της), το κερί και το κηροπήγιο της σοφίτας (που φωτίζει το κάψιμο σχοινιού στη Σκηνή 99), το κόκκινο τραπεζομάντηλο του Ντάνιελ και τη χρωματική σχέση με τη φανέλα του, τα κοκκινωπά μαλλιά του, και το ροδίζον δέρμα του, τα πατριαρχικά πορτρέτα στο Θόρνφιλντ (το ζωγραφισμένο πρόσωπο του Παλιού Κυρίου Ρότσεστερ και το ζωντανό στην ίδια χρωματική οικογένεια).</p>
+
+<p><strong>HMUA και Φωτογραφία (Μπενουά).</strong> <em>Ο Μπενουά είναι το δοκιμαστήριο.</em> Βλ. τη σημείωση εξαρχής. Διαβάζει <strong>υφή, βάρος, απορρόφηση φωτός, θερμοκρασία χρώματος</strong> μέσα από δέρμα και μαλλιά πριν τα διαβάσει μέσα από οτιδήποτε άλλο. Το λευκό που επιλέγεις για την ωχρότητα της Αντουανέτ θα φαίνεται διαφορετικό κάτω από το φως του από ό,τι στο εργαστήριό σου. Το μπλε-μαύρο στους Ατλαντίους δεν είναι το μπλε-μαύρο που αναμειγνύεις, είναι το μπλε-μαύρο που βρίσκει στο grade. Σχεδίασε να δοκιμάσετε στην κάμερα μαζί, νωρίς. Χτίσε το ημερολόγιο δοκιμών κάμερας ως αδιαπραγμάτευτο κομμάτι της προετοιμασίας. Το ίδιο για τα κόκκινα, τα καφέ, το χρυσό των σκουλαρικιών της Κριστοφίν, τη μάσκα χώματος, το φασματικό λευκό της σκηνής της φωτιάς. <strong>Δοκίμασε το HMUA στην κάμερα πριν το κλειδώσεις.</strong> Οι αποφάσεις που κλειδώνουμε πρέπει να είναι αυτές που έχουν δει μέσα από τον φακό του Μπενουά, όχι μόνο σε ένα μοντέλο.</p>
+
+<p><strong>HMUA και Κίνηση.</strong> Οι ηθοποιοί. <em>Το πώς κινείται ένα σώμα αλλάζει το πώς διαβάζεται η επιφάνειά του.</em> Το βάδισμα του Ρότσεστερ κάτω από τον κορσέ δεν είναι το βάδισμά του στην πισίνα. Η στάση της Αντουανέτ στη Σκηνή 4 δεν είναι η στάση της στη σοφίτα. Η δρασκελιά της Κριστοφίν από την κουζίνα δεν είναι η δρασκελιά της στην τελετουργία του ποταμού. <strong>Το HMUA και η κίνηση είναι συνεχή.</strong> Σχεδίασε με τους ηθοποιούς και με την κατεύθυνση κίνησης ώστε το σώμα μέσα στην επιφάνεια να κατοικεί και τα δύο πλήρως. Συντόνισε ιδιαίτερα γύρω από σκηνές όπου η σωματική δουλειά είναι βαριά (η μάσκα χώματος, η κατάρρευση του κορσεταρισμένου MASTER OF NONE, οι βαμμένοι Ατλάντιοι, η επιδείνωση της σοφίτας). Το σώμα που προσφέρει ο ηθοποιός είναι το σώμα με το οποίο δουλεύουμε. Δεν επιβάλλουμε μακιγιάζ σε ένα σώμα που δεν έχει συμπεριληφθεί στον σχεδιασμό.</p>
+
+<p><strong>HMUA και η ευρύτερη ομάδα.</strong> SFX (νερό, φωτιά, η δουλειά κεριού στη Σκηνή 99, η πρακτική λάσπη στη Σκηνή 78, το καιόμενο σχοινί, ο καπνός). VFX (όπου είναι χρήσιμο, το κόψιμο που εξαφανίζεται στη Σκηνή 45 μπορεί να ωφεληθεί από υποστήριξη VFX, ο θερμικός κορεσμός του Ρότσεστερ στη Σκηνή 103 ζει εν μέρει στην μετα-παραγωγή). Stunt και ασφάλεια νερού (οι υποβρύχιοι Ατλάντιοι, η τελετουργία του ποταμού, η ακολουθία φωτιάς, οι επάλξεις). Ομάδα συνέχειας (ο σωματικός χάρτης μοιρασμένος και κρατημένος). Υποστήριξη οικειότητας (οι σκηνές υπνοδωματίου, η τελετουργία του ποταμού, το body paint, τα σημάδια αυτοτραυματισμού). <strong>Το HMUA κάθεται μέσα σε μια στενά-ακούουσα ομάδα. Χρησιμοποίησε το δωμάτιο.</strong></p>
+
+<p style="margin-top:18px;">Ο στόχος είναι ότι <strong>τίποτα στο κάδρο δεν κάνει τη δουλειά του μόνο</strong>. Το σώμα είναι μέρος της ολικής mise en scène. Ακούμε ο ένας τον άλλον.</p>
+<p style="margin-top:14px;">Μια σημείωση για το τι σημαίνει πραγματικά αρμονία εδώ. <strong>Το HMUA να είναι σε αρμονία με τα άλλα τμήματα δεν σημαίνει οπτική συμφωνία σε κάθε στροφή.</strong> Μερικές φορές το σώμα και το ύφασμα, το σώμα και το δωμάτιο, το σώμα και το φως διαφωνούν σκόπιμα, και αυτή η διαφωνία είναι η σκηνή. Η φωτεινότητα της Κριστοφίν δίπλα στην ερυθρότητα του Ρότσεστερ. Το λευκό νυχτικό της Αντουανέτ ενάντια στη βρώμικη θεσμική σοφίτα. Το βαμμένο δέρμα των Ατλαντίων ενάντια στην απουσία υφάσματος. <em>Αρμονία εδώ σημαίνει συντονισμένη πρόθεση, συμπεριλαμβανομένης της σκόπιμης παραφωνίας.</em> Όταν το σώμα πρέπει να παλέψει με το ύφασμα, να παλέψει με το φως, να παλέψει με το δωμάτιο, η πάλη πρέπει να σχεδιάζεται διασχίζοντας τα τμήματα, όχι να συναντιέται κατά λάθος. Πείτε ο ένας στον άλλον όταν στήνετε μια παραφωνία. Χτίστε την μαζί.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 17 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">17</span>
+<h2 class="section-title">Χρώμα και η Κόκκινη Γραμμή / <em>Μια Σύντομη Σημείωση για το Σώμα</em></h2>
+<span class="section-sub">Σταυρώματα με την πλήρη ενότητα χρωματικής θεωρίας της Νόρα και τη χρωματική σπονδυλική στήλη της Όλα</span>
+</div>
+<div class="section-body">
+<p>Η ταινία κρατάει μια <strong>χρωματική σπονδυλική στήλη</strong>. Το έγγραφο BEDROCK της Νόρα πάει βαθιά στη θεωρία του χρώματος, της Όλα κρατάει το επιχείρημα από την πλευρά του υφάσματος. Αυτή είναι μια σύντομη σημείωση από την πλευρά του HMUA που σηκώνει τα ίδια νήματα στο σώμα.</p>
+<ul class="threads">
+<li><strong>Λευκό</strong> ως φυλετική ταξινομία στο δέρμα. Η αρχή του πάντα-λευκού στην Αντουανέτ είναι το φόντο, το δέρμα της είναι το επιχείρημα που γίνεται ενάντια και μέσα στη λευκότητα του υφάσματος. Βλ. Πρόκληση Πρώτη. Το πρόσωπό της κάτω από πέντε λευκά σε όλη την ταινία είναι πέντε χρωματικές θέσεις στο ίδιο σώμα.</li>
+<li><strong>Καφέ</strong> ως το χρώμα του σημαδιού της γης πάνω στο σώμα. Λάσπη στο στρίφωμα και λάσπη στο πόδι. Χώμα κάτω από το νύχι. Ο καφέ ζωμός στα χείλη της Αντουανέτ και στην ποδιά της Γκρέις στη Σκηνή 94. Το καφέ αίμα στεγνωμένο πολύ ώρα μετά τη Σκηνή 58. Η μάσκα χώματος στη Σκηνή 78. <em>Το καφέ είναι ντροπή σε μια ανάγνωση και μυστήριο σε άλλη.</em> Κράτα τη διπλή φύση στο σώμα.</li>
+<li><strong>Μαύρο</strong> ως <strong>το χρώμα αυτού που δεν μπορεί να ανήκει στο αποικιακό βλέμμα</strong>. Η ψυχραιμία της Κριστοφίν. Τα βαμμένα σώματα των Ατλαντίων. Οι μαύρες σιλουέτες στο άνοιγμα φωτιάς του Κουλιμπρί. Η μαυρότητα της οθόνης όταν μιλάει η Αραουάκ πρόγονος. <em>Στο σώμα: το βαθύτερο δέρμα κάτω από το βαθύτερο φως, να κρατάει το δικό του.</em></li>
+<li><strong>Χρυσό</strong> ως αμφισβητούμενο έδαφος. Τα σκουλαρίκια της Κριστοφίν (κληρονομιά Akan) στους λοβούς της απέναντι από τα κηροπήγια και τα μαχαιροπίρουνα του Θόρνφιλντ (αποικιακή συσσώρευση) στο τραπέζι. Ίδιο μέταλλο, δύο επίπεδα. <em>Στο σώμα, αυτό ζει στα αυτιά της ειδικά, οι λοβοί τραβηγμένοι κάτω από ένα μέταλλο του οποίου η ιστορία ταξιδεύει.</em></li>
+<li><strong>Κόκκινο</strong> ως η χρωματική σπονδυλική στήλη. Το αίμα της Αντουανέτ κάτω από την πέτρα της Τία (Σκηνή 58), το αίμα της Αντουανέτ από το φύλλο (Σκηνή 44), τα κοψίματα στον μηρό της (Σκηνή 79), σημάδια δαγκωμάτων και αιματωμένες παλάμες στη Σκηνή 70, το κόκκινο τραπεζομάντηλο του Ντάνιελ ενάντια στη φανέλα του (Σκηνή 37), τα βαθιά-κόκκινα γεμίσματα οθόνης (Σκηνές 60, 70, 77), το τραπεζομάντηλο Θόρνφιλντ (Σκηνή 101), η πορφυρή σκάλα (Σκηνή 102), η Αντουανέτ τυλιγμένη σε κόκκινο φως (Σκηνές 101–103), ο τοίχος φωτιάς στις επάλξεις, το βαθύ πορτοκαλί φεγγάρι, το δέντρο φλαμπουαγιάν στο τέλος. <strong>Το κόκκινο ταξιδεύει από προοικονομία σε ελευθερία.</strong> Ο ρόλος του σώματος στην κόκκινη σπονδυλική στήλη: <em>πάρε χρώμα καθαρά όταν ο κόσμος γίνεται κόκκινος γύρω του.</em> Το δέρμα και τα μαλλιά πρέπει να κρατήσουν το κόκκινο χωρίς να ξεφτίσουν από αυτό. Το λευκό που φοράει η Αντουανέτ όλη της τη ζωή είναι η επιφάνεια που κάνει το κόκκινο να ταξιδεύει πιο δυνατά διασχίζοντας το σώμα της στην τελική κίνηση.</li>
+</ul>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 18 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">18</span>
+<h2 class="section-title">Η Πειραματική Πρόσκληση / <em>Όπου το Συμβατικό HMUA Εποχής Καταρρέει</em></h2>
+<span class="section-sub">Φέρε προτάσεις. Πράγματα που δεν έχουμε δοκιμάσει.</span>
+</div>
+<div class="section-body">
+<p>Αυτή η ταινία είναι μια ευκαιρία να δοκιμάσουμε πράγματα που συνήθως δεν έχουμε την ευκαιρία να δοκιμάσουμε. Θέλω η διαδικασία μας να είναι πειραματική με τη σωστή έννοια. <strong>Πράγματα που μπορεί να αποτύχουν. Πράγματα που μπορεί να ανοίξουν. Πράγματα που δεν ξέρουμε ακόμη πώς να κάνουμε.</strong></p>
+<p>Σκέφτομαι συγκεκριμένα τις στιγμές στο σενάριο που <strong>ξεπερνούν εντελώς το συμβατικό HMUA εποχής</strong>:</p>
+<ul class="threads">
+<li><strong>Οι Ατλάντιοι.</strong> Η Ενότητα 11 κρατάει την ειδική αντιμετώπιση. Φέρε δοκιμές, ειδικές αποχρώσεις για κάθε υποτόνο ερμηνευτή, περάσματα δοκιμής δεύτερων βλεφάρων, και μελέτες υποβρύχιας συμπεριφοράς. Ο μεγαλύτερος μεμονωμένος πειραματικός τόπος της ταινίας για το HMUA.</li>
+<li><strong>Το παραισθησιογόνο-επίπεδο ταξίδι στο δάσος (Σκηνή 31).</strong> Η Ενότητα 07 καλύπτει το σωματικό επίπεδο. Το HMUA πείραμα εδώ είναι το τρίτο επίπεδο υγρότητας, όχι ιδρώτας ως προδοσία, όχι ιδρώτας ως περιβάλλον, αλλά ιδρώτας σε αλλοιωμένη συνείδηση. Σχεδίασέ το με τον Μπενουά. Μάτια διεσταλμένα, χείλη ελαφρώς ανοιχτά, ερυθρότητα που ανεβαίνει στον λαιμό, η ελαφρή λάμψη στο δέρμα. Το κορίτσι με το λευκό φόρεμα που ουρλιάζει και τρέχει είναι η ίδια μια στιγμή HMUA, το παιδί στην ονειρική κατάσταση πρέπει να φαίνεται και πραγματικό και όχι. Συντόνισε με την ευαισθησία βαμμένων-σωμάτων των Ατλαντίων ως συγγενικό επίπεδο.</li>
+<li><strong>Η μάσκα χώματος (Σκηνή 78).</strong> Ενότητα 07 και Ενότητα 12. Η πιο ρητή χρωματική μεταμόρφωση του σώματος. <em>Η μάσκα είναι μια διαδικασία, όχι ένα εφέ.</em> Χτίσε την ακολουθία καταστάσεων.</li>
+<li><strong>Οι θερμικές ακολουθίες.</strong> Ο Ρότσεστερ ως λευκή σιλουέτα ενάντια στο πιο σκούρο φόντο στη Σκηνή 103. Το δέρμα και τα μαλλιά κάτω από τη θερμική λογική δεν συμπεριφέρονται όπως κάτω από νατουραλιστικό φως. Σχεδίασε με τον Μπενουά και την μετα-παραγωγή, το πρακτικό σώμα είναι ένα κομμάτι, το post-grade είναι το άλλο. <em>Η δουλειά του HMUA είναι να δώσει στο πρακτικό σώμα αυτό που το post-grade μπορεί να ενισχύσει.</em></li>
+<li><strong>Οι παρεμβολές μαύρο-και-άσπρο και οι αρχειακές ακολουθίες.</strong> Σκηνές 99 έως 102, οι στιγμές FLASH OF ARCHIVE FOOTAGE όπου το ίδιο το αρχειακό υλικό μπαίνει στην ταινία. Το σώμα της Αντουανέτ διαβάζεται απέναντι στο αρχείο σε αυτές τις στιγμές. Σχεδίασε πώς το λευκό νυχτικό και το σώμα μέσα του κάθονται σε διάλογο με πραγματική αρχειακή εικονογραφία.</li>
+<li><strong>Το σύνθετο τοπίο στο τέλος.</strong> Η Αντουανέτ που πετάει σπίτι μέσα από την καρδιά του δάσους, τον κήπο του Κουλιμπρί, τη φυσική πισίνα, το δέντρο φλαμπουαγιάν, όλα σε ένα μέρος σε ένα χρόνο. <strong>Σημαντικό να κρατηθεί: είμαστε στην POV της εδώ, δεν την κοιτάμε.</strong> Το κοινό δεν βλέπει το σώμα της σε αυτή την τελική σύνθεση, το κοινό βλέπει αυτό που βλέπει εκείνη καθώς επιστρέφει. <em>Ο ρόλος του HMUA επομένως δεν είναι στο πρόσωπό της σε αυτή τη στιγμή, είναι όλα όσα έχουν προηγηθεί, κάθε σημάδι, κάθε απόχρωση, κάθε ερυθρότητα, κάθε ωχρότητα, που κάνουν την απουσία της από το κάδρο να γίνει αισθητή ως το σώμα που έχει κερδίσει την απελευθέρωσή του.</em> Σχεδίασε ως τελικό ηρωικό σύνθετο, αντιμετωπισμένο με φροντίδα.</li>
+<li><strong>Το κόψιμο που εξαφανίζεται (Σκηνή 45).</strong> Το πιο ασυνήθιστο σταύρωμα HMUA-και-VFX-και-πνευματικής-γνώσης στην ταινία. Η Κριστοφίν τρίβει βάμμα στο κόψιμο και το κόψιμο εξαφανίζεται. Η πρακτική εκδοχή μπορεί να είναι η πιο αληθινή. <em>Φέρε μια μέθοδο.</em></li>
+</ul>
+<p style="margin-top:24px;">Φέρε προτάσεις για αυτές τις στιγμές. Φέρε μεθόδους που δεν έχω σκεφτεί. Φέρε το παράξενο. Χρησιμοποίησε υλικά που συνήθως δεν συναντιούνται σε ένα κινηματογραφικό σετ. Δοκίμασε πράγματα στην προετοιμασία για τα οποία δεν είμαστε σίγουροι ακόμα. Το πνεύμα αυτής της δουλειάς είναι παιχνίδι με την πιο σοβαρή έννοια: η προθυμία να φτιάξουμε κάτι που δεν μπορούμε ακόμη να φανταστούμε ώστε να ανακαλύψουμε τι είναι.</p>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 19 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">19</span>
+<h2 class="section-title">Δεξαμενή Ανάγνωσης και Αναφοράς / <em>Αρχικά Νήματα</em></h2>
+<span class="section-sub">Πίεσε πέρα από αυτά. Φέρε πίσω αυτό που πυροδοτούν.</span>
+</div>
+<div class="section-body">
+<p>Μια αρχική δεξαμενή ανάγνωσης και αναφοράς για να επεκτείνεις. Πίεσε πέρα από αυτή. Φέρε πίσω αυτό που πυροδοτούν. Φέρε πίσω αυτό που δεν πυροδοτούν. Πραγματικά σκοτεινές αναφορές είναι ευπρόσδεκτες.</p>
+<ul class="threads">
+<li><strong>Frantz Fanon, <em>Black Skin, White Masks</em>.</strong> Κρατημένο άμεσα λόγω της Σκηνής 78 ("Λευκό δέρμα, Μαύρη μάσκα") και του ευρύτερου φυλετικού-αντιληπτικού άξονα της ταινίας. Διάβασε για τη σχέση ανάμεσα στο δέρμα, την αντίληψη και την αποικιακή εσωτερικότητα. Η μάσκα χώματος είναι ο τίτλος που μπαίνει στην οθόνη ως εικόνα.</li>
+<li><strong>Tina Campt, <em>Listening to Images</em>.</strong> Η μεθοδολογία ανάγνωσης δημοτικών και αρχειακών φωτογραφιών ενάντια στο νόημα της παραγωγής τους. Άμεσα σχετική με το πώς προσεγγίζουμε τη φωτογραφική καταγραφή της Καραϊβικής ένδυσης, μαλλιών και αυτο-παρουσίασης στην εποχή. Η Τίνα είναι φίλη και μπορεί να είναι διαθέσιμη για μια συζήτηση καθώς μπαίνουμε στην προετοιμασία.</li>
+<li><strong>Patricia Mohammed</strong> για την Καραϊβική ένδυση, το φύλο και την πολιτιστική πολιτική της αυτο-παρουσίασης. <strong>Honor Ford-Smith</strong> για την πολιτιστική παραγωγή Καραϊβίων γυναικών. <strong>Carolyn Cooper</strong> για την αυτο-μόρφωση Τζαμαϊκανών γυναικών. <strong>Steeve O. Buckridge, <em>The Language of Dress: Resistance and Accommodation in Jamaica, 1760–1890</em>.</strong></li>
+<li><strong>Καραϊβικές και Αφρικανικές διασπορικές παραδόσεις μαλλιών.</strong> Η βαθιά ιστορία του πλεξίματος ως φορέα γεωγραφίας, συγγένειας και σηματοδότησης ελευθερίας. <em>Lyle Ashton Harris</em>, <em>Sonya Clark</em>, <em>Lorraine O'Grady</em> για τα μαλλιά ως υλική, πολιτική και προγονική επιφάνεια. Η δουλειά της Carolyn White στις Καραϊβικές ιστορίες κομμωτικής. Πρακτική έρευνα στις ονομασμένες παραδόσεις πλεξίματος που συνδέουν τα μαλλιά της Χίλντα και της Αμελί με τη Δυτικοαφρικανική γραμμή και με τη συνεχιζόμενη διασπορική πρακτική.</li>
+<li><strong>Οι ονομασμένες Μαρτινικανές παραδόσεις μαντηλιών κεφαλιού.</strong> Γραφή για το <em>tête calendée</em>, το <em>foulard</em>, το <em>douillette</em>, τα στρωματωμένα Μαρτινικανά δεσίματα όπου κάθε πτυχή κουβαλάει συγκεκριμένο νόημα. Η γραφή της Ina Césaire. Το <em>Two Years in the French West Indies</em> του Lafcadio Hearn (με προσοχή, ως αποικιακή πηγή) για λεπτομέρειες υφάσματος και παρουσίασης.</li>
+<li><strong>Ιθαγενείς Καραϊβικές παραδόσεις σωματογραφίας.</strong> Ταΐνο, Καραϊβίοι και Αραουάκ, ιδιαίτερα η χρήση <em>roucou</em> / annatto (κόκκινο, από το <em>Bixa orellana</em>) και <em>jagua</em> / genipa (μπλε-μαύρο, από το <em>Genipa americana</em>). Ανθρωπολογική και αρχαιολογική γραφή για το σώμα ως τελετουργική επιφάνεια διασχίζοντας τους προ-Κολομβιανούς Καραϊβικούς πολιτισμούς. <em>Η βαθύτερη γεωγραφική ρίζα για τους Ατλαντίους.</em></li>
+<li><strong>Αρχαία Αιγυπτιακή νεκρική εικονογραφία και kohl.</strong> Βαμμένο μπλε-μαύρο δέρμα ορισμένων θεοτήτων (Όσιρης). Παραδόσεις kohl. <em>Βαμμένο σώμα ως θεότητα, πρόγονος, αναστημένη μορφή.</em></li>
+<li><strong>Γιορούμπα λουλάκι, Adire, μασκαρέματα Gelede και Egungun.</strong> Δυτικοαφρικανικές παραδόσεις βαμμένου-σώματος. Το βαμμένο σώμα ως σημείο συνάντησης με προγόνους και τους αγέννητους.</li>
+<li><strong>Μάγια σωματογραφία και Maya blue (τοιχογραφίες Bonampak).</strong> Ιθαγενείς Αμερικές σε βαθύ τελετουργικό μπλε.</li>
+<li><strong>Νούμπα και Σούρμα σωματογραφία (Σουδάν / Αιθιοπία).</strong> Σωματογραφία πλήρους σώματος και προσώπου ως συνεχιζόμενη πρακτική, όχι ως φολκλορικό αντικείμενο.</li>
+<li><strong>Wodaabe Gerewol βαμμένα πρόσωπα και Himba <em>Otjize</em> ώχρα.</strong> Ποιμενικές Δυτικοαφρικανικές και Κεντροαφρικανικές παραδόσεις σωματογραφίας όπου το βαμμένο σώμα είναι το σώμα.</li>
+<li><strong>Drexciya.</strong> Το techno project από το Detroit και Αφρο-φουτουριστική μυθολογία Μαύρων Ατλαντίδιων. Σημειώσεις, μουσική, μυθολογία, χάρτες. <em>Πνευματική πηγή για τους Ατλαντίους ως έννοια.</em></li>
+<li><strong>Sun Ra.</strong> Το μακρύ Αφρο-φουτουριστικό έργο. Βαμμένο πρόσωπο, κοσμικό κοστούμι, ο πρόγονος-που-έρχεται-από-αλλού. Κρατημένο ως επίπεδο, όχι αντιγραφή.</li>
+<li><strong>Ellen Gallagher.</strong> Drexciya-σχετική δουλειά βαμμένων σωμάτων. <em>Μία παραπόταμος ανάμεσα σε αρκετές</em>, κρατημένη ελαφρά.</li>
+<li><strong>Music videos της Missy Elliott.</strong> Σημαντική σύγχρονη αναφορά για Αφρο-σουρεαλιστική σωματική εικονογραφία. <em>"She's a Bitch," "Get Ur Freak On," "Pass That Dutch," "Sock It 2 Me," "Lose Control," "We Run This,"</em> και σε όλη τη δισκογραφία της. Το βαμμένο, προσθετικό, σουρεαλιστικό Μαύρο σώμα στη δημοφιλή εικόνα. Δες τα όλα.</li>
+<li><strong>Ana Mendieta.</strong> Το σώμα και η γη. Σωματικά σημάδια στη γη και η γη σημαδεμένη στο σώμα. Χρήσιμο για τον άξονα υπολείμματος και εδάφους-του-σώματος στον οποίο δουλεύουμε (λάσπη, χώμα, μάσκα χώματος, το σώμα ζωγραφισμένο με ό,τι έχει ο κόσμος στο χέρι).</li>
+<li><strong>Wangechi Mutu.</strong> Δουλειά βαμμένου, κολάζ, σουρεαλιστικού Μαύρου σώματος. Το σώμα ως σύνθετο, ως πρόγονος, ως όχι-ακόμα-πλήρως-διαμορφωμένη μορφή.</li>
+<li><strong>Carrie Mae Weems και Lorna Simpson.</strong> Φωτογραφία που διαβάζει ύφασμα, σώμα, μαλλιά και ιστορία. Η αξιοπρέπεια και η επιτήρηση των Μαύρων γυναικών σε παραδόσεις εικόνας.</li>
+<li><strong>Sonia Boyce και Lubaina Himid.</strong> Μαύρες Βρετανίδες καλλιτέχνιδες που δουλεύουν με ύφασμα, ένδυση, μαλλιά και το αποικιακό αρχείο.</li>
+<li><strong>Roy DeCarava.</strong> Βαθύ φως και η απορρόφηση του φωτός από Μαύρο δέρμα. <em>Η μοναδική πιο σημαντική αναφορά για το επίπεδο φωτεινότητας της Κριστοφίν.</em></li>
+<li><strong>Seydou Keïta, Malick Sidibé, Sanlé Sory.</strong> Δυτικοαφρικανική στούντιο πορτραιτογραφία και η αξιοπρέπεια της αυτο-παρουσίασης που τη διατρέχει. Πώς το ύφασμα, τα μαλλιά και το δέρμα κουβαλάνε αυτο-σεβασμό.</li>
+<li><strong>Zanele Muholi.</strong> Σύγχρονη Νοτιοαφρικανική πορτραιτογραφία Μαύρων σωμάτων σε βαθιά παρουσία. Ξάδερφος του Roy DeCarava στη φωτεινή ένταση.</li>
+<li><strong>Λεξιλόγιο περιποίησης και καλλυντικών εποχής 1830ς/40ς.</strong> Αγγλικές και Καραϊβικές παραλλαγές. Διάβασε για το τι είναι και τι δεν είναι ειλικρινές στην εποχή, μετά πίεσε αχρονολογικά όπου η αλήθεια το απαιτεί.</li>
+<li><strong>Ταινίες.</strong> <em>Chocolat</em> της Claire Denis για το σωματικό επιχείρημα Ευρωπαϊκών σωμάτων σε τροπικά κλίματα. <em>Beau Travail</em> για σώμα ως σύνθεση κάτω από ζέστη. <em>Sambizanga</em> της Sarah Maldoror. <em>West Indies</em> του Med Hondo. <em>Rue Cases-Nègres / Sugar Cane Alley</em> της Euzhan Palcy για Μαρτινικανή ένδυση και παρουσίαση διασχίζοντας τάξεις. Υλικό Vodou Haiti της Maya Deren για τελετουργικό σώμα.</li>
+<li><strong>Αναφορά για τον νευρωτικό μηχανισμό.</strong> <em>Black Swan</em> (Aronofsky), η πλάγια πτύχωση του νυχιού, η δερματοφαγία, η αγωνία που αναδύεται μέσα από το δέρμα στα άκρα. Κρατημένο ελαφρά ως επίπεδο, όχι παράθεση. Δανείσου το με φειδώ ακριβές close-up της μισοδαγκωμένης επωνυχίδας και της μικρής χρόνιας ερυθρότητας, όχι τον τρόμο.</li>
+<li><strong>Η έκθεση <a href="https://www.michaelwerner.com/exhibitions/postures-jean-rhys-in-the-modern-world" target="_blank" rel="noopener">Postures: Jean Rhys in the Modern World στην γκαλερί Michael Werner</a>.</strong> Είμαστε σε επαφή και συνεργασία με την γκαλερί. Αν η έκθεση ή τα υλικά της είναι χρήσιμα, πες μου και μπορούμε να σε συνδέσουμε άμεσα.</li>
+<li><strong>Χειροχρωματισμένες φωτογραφίες της Καραϊβικής από τα τέλη του 19ου και αρχές του 20ού αιώνα.</strong> Η πολιτική του χρώματος που προστίθεται σε αποικιακά αρχεία. Χρήσιμο και για παλέτα και για τον τρόπο που το Μαύρο δέρμα και τα Μαύρα μαλλιά αποδίδονταν (και αποδίδονταν λανθασμένα) από τις φωτογραφικές συμβάσεις της αποικιακής εποχής. <em>Αυτό που η προσθήκη αποκαλύπτει για το τι κατέστειλε το πρωτότυπο.</em></li>
+</ul>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 20 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">20</span>
+<h2 class="section-title">Συνοδευτικά Έγγραφα / <em>Διασχίζοντας τα Τμήματα</em></h2>
+<span class="section-sub">Διάβασε δίπλα</span>
+</div>
+<div class="section-body">
+<p>Αυτό το BEDROCK είναι ένα από έναν αστερισμό εγγράφων που χτίζω για τους συνεργάτες μας. Η ανάγνωση διασχίζοντάς τα θα σε βοηθήσει να δεις πώς ζει το επιχείρημα του HMUA μέσα στην ευρύτερη ταινία.</p>
+<div class="companion-grid">
+<div class="companion-row">
+<div class="who">Ντάρολ</div>
+<div class="what"><a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_visualresearchbrief/" target="_blank" rel="noopener">Brief Οπτικής Έρευνας — για τον Ντάρολ Όλου Κάε</a>. Το ευρύτερο, εκτεινόμενο σε όλη την ταινία ερευνητικό έγγραφο που κρατάει τους φιλοσοφικούς, θεωρητικούς και οπτικούς ορίζοντες μέσα στους οποίους κάθεται η ταινία. Διάβασε αυτό για τον ευρύ κόσμο. Η Ενότητα 03 (Χρώμα, Φυλή, Ορατότητα, Υπόλειμμα) και η Ενότητα 04 (Τι Μένει και Τι Λείπει) αντλούνται άμεσα από το πλαίσιο του Ντάρολ και προωθούνται μέσα από το HMUA. Η ανάγνωση του πρωτότυπου πλαισίου του δίπλα σε αυτό θα βαθύνει την κατανόησή σου και για τα δύο.</div>
+</div>
+<div class="companion-row">
+<div class="who">Νόρα</div>
+<div class="what"><a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_productiondesignbrief/" target="_blank" rel="noopener">BEDROCK Σχεδιασμού Παραγωγής — για τη Νόρα Μέντις</a>. Διάβασε δίπλα σε αυτό. Ιδιαίτερα την Πρόκληση Έκτη (Το Στυλ της Κριστοφίν ως Χωρικό Επιχείρημα), την Ενότητα 04 (Ο Υλικός Κόσμος), την Ενότητα 06 (Ιθαγενής Παρουσία / Ίχνη Ταΐνο, Αραουάκ, Καραϊβίων), την Ενότητα 08 (Αγγλία και Θόρνφιλντ), το brief του πίνακα της Κόρης του Μυλωνά, και την ενότητα χρωματικής θεωρίας. Πολλές από τις αποφάσεις HMUA μας ζουν σε συζήτηση με τους χώρους της Νόρα, πολλοί από τους χώρους της αγγίζουν με τη σειρά τους το σώμα.</div>
+</div>
+<div class="companion-row">
+<div class="who">Όλα</div>
+<div class="what"><a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_costumedesignbriefeng/?v=5" target="_blank" rel="noopener">BEDROCK Σχεδιασμού Κοστουμιών — για την Όλα Σταζκό</a>. Το πιο κοντινό αδελφό σου έγγραφο. Το κοστούμι και το HMUA συν-σχεδιάζουν το σώμα. Διάβασε όλο το έγγραφο, ιδιαίτερα την Πρόκληση Πρώτη (Αποχρώσεις Λευκού, και το Πάντα-Λευκό της Αντουανέτ), την Ενότητα 04 (Η γραμμή κοστουμιού της Αντουανέτ), την Ενότητα 05 (Η παρτιτούρα κοστουμιού του Ρότσεστερ), την Ενότητα 06 (Κριστοφίν), την Ενότητα 09 (Παρακολούθηση Ηρωικών Αντικειμένων), και την Ενότητα 10 (Η Σοφίτα και η Φωτιά). Πολλά από τα διασταυρωμένα αντικείμενα ανάμεσα στο έγγραφο της Όλα και το δικό σου χρειάζεται να παρακολουθηθούν μαζί: το μαντήλι λαιμού, ο κορσές, τα σκουλαρίκια και το μαντήλι κεφαλιού της Κριστοφίν, το ξυλάκι μάσησης του Ντάνιελ, το σχοινί στους καρπούς της Αντουανέτ, το λευκό νυχτικό, η λευκή σκόνη.</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ΕΝΟΤΗΤΑ 21 -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">21</span>
+<h2 class="section-title">Μια Σημείωση για τη Μέθοδο / <em>Το HMUA ως Σώμα Γενόμενο Γνώση</em></h2>
+<span class="section-sub">Η διάθεση που θα ήθελα να κρατήσουμε</span>
+</div>
+<div class="section-body">
+<p>Το HMUA σε αυτή την ταινία είναι <strong>σώμα γενόμενο γνώση</strong>. Πρέπει να μιλάει μέσα από δέρμα, μαλλιά, αναπνοή, ιδρώτα, υπόλειμμα, συγκράτηση, κατοχή, ελευθερία και το αόρατο. Τα σημάδια πρέπει να κάνουν τη φιλοσοφική δουλειά χωρίς να την ανακοινώνουν ποτέ. Το κοινό πρέπει να νιώθει το επιχείρημα πριν το καταλάβει, και πρέπει να το νιώθει μέσα από το σώμα του ηθοποιού που φοράει την επιφάνεια.</p>
+<p>Κράτα τα τρία επίπεδα σε κάθε απόφαση. Δοκίμασε κάθε επιλογή ενάντια στο υλικό, το πνευματικό, το προγονικό. Κράτα τα τέσσερα στοιχεία ως το λειτουργικό περιβάλλον. Άσε το δέρμα να γίνει μάρτυρας του νερού και της φωτιάς και του αέρα και της γης. Κράτα τη διπλή οπτική γωνία, τον κόσμο της Αντουανέτ και τον κόσμο του Ρότσεστερ, μέσα στη βιωμένη ζωή κάθε σώματος. Κράτα την αχρονολογική ρίζα. Κράτα το σωματικό επιχείρημα. Κράτα τη μέθοδο κωδικοποίησης. Κράτα το πάντα-λευκό φόντο για την Αντουανέτ, τη γραμματική φωτεινός-όχι-ιδρωμένος για την Κριστοφίν και την ομάδα της, τη γραμματική προδομένος-από-τη-ζέστη για τον Ρότσεστερ.</p>
+<p>Κράτα το σώμα που κρατάει τη βαθμολογία, τι μένει και τι λείπει στην επιφάνεια. Κράτα το νήμα της φυλετικής ταξινομίας προσεκτικά και άφησέ το να ζυγίσει τις χρωματικές σου αποφάσεις. Κράτα το δοκιμαστήριο: <em>τίποτα δεν είναι αληθινό μέχρι να δοκιμαστεί μέσα από τον φακό του Μπενουά</em>. Κράτα την ηθική φροντίδας γύρω από σημάδια αγωνίας, οικεία δουλειά και συγκατάθεση. Κράτα τη διάθεση: <strong>πάντα νατουραλιστικό, η ομορφιά στη λεπτότητα, χτίσιμο κόσμου όχι editorial</strong>.</p>
+<p>Και μετά, πέρα από όλα αυτά, <strong>παίξε</strong>. Διάβασέ το, πίεσέ το, αντίφασέ το, επέκτεινέ το, και φέρε πίσω πράγματα που δεν έχω σκεφτεί ακόμη. Όλα εδώ είναι προσωρινά. Η ταινία θα βρει αυτό που χρειάζεται μέσα από τη δουλειά που κάνουμε μαζί, σε δοκιμές και πρόβες και στο σετ, και στις συζητήσεις που ακτινοβολούν προς τα έξω από αυτόν τον προσανατολισμό.</p>
+</div>
+</div>
+
+<div class="divider"><span class="divider-mark">Κλείσιμο</span></div>
+
+<div class="closing">
+<p>Μια τελευταία γραμμή να κρατήσουμε σε όλα αυτά.</p>
+<p><em>Το σώμα πρέπει πάντα να αποκαλύπτει αυτό που ο διάλογος δεν μπορεί.</em> Αυτό είναι το κέντρο. Αν μια επιλογή το υπηρετεί, ανήκει στην ταινία. Αν όχι, αναρωτήσου αν είναι στην υπηρεσία ενός σώματος ή στην υπηρεσία μιας εμφάνισης. <strong>Το σώμα είναι η αλήθεια εδώ.</strong></p>
+<div class="sign">
+<p class="name">JENN NKIRU</p>
+<p class="date">Δευτέρα 18 Μαΐου 2026</p>
+</div>
+</div>
+
+</div>
+</body>
+</html>
